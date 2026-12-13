@@ -1,10 +1,10 @@
 {
- "date": "2026-10-31T17:35:48.010Z",
+ "date": "2026-12-13T12:34:32.059Z",
  "pass": 24,
  "total": 24,
  "results": [
   {
-   "name": "[1100] all 45 drawn skins x 6 frames load",
+   "name": "[1100] all 54 drawn skins x 6 frames load",
    "pass": true,
    "info": []
   },
@@ -152,8 +152,8 @@
     "happy.png",
     "surprise.png",
     "sleep.png",
-    "idle0.png",
-    "idle1.png"
+    "idle1.png",
+    "idle0.png"
    ]
   },
   {

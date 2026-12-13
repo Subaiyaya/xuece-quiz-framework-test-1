@@ -24,6 +24,12 @@ const Store = (() => {
     ['petNames', 'petSkin', 'petAcc', 'daily'].forEach(k => { p[k] = p[k] || {}; });
     ['ownedSkins', 'ownedAcc', 'giftsClaimed'].forEach(k => { p[k] = p[k] || []; });
     p.streak = p.streak || { last: '', n: 0 };
+    return grantSpecial(p);
+  }
+  // 特別款夥伴（白襪子）：所有存檔免費擁有；每次讀檔、匯入、雲端下載都補，不靠一次性旗標
+  function grantSpecial(p) {
+    if (!p.pets || typeof p.pets !== 'object') p.pets = {};
+    C.PETS.filter(x => x.special && !p.pets[x.id]).forEach(x => { p.pets[x.id] = { lv: 1, xp: 0 }; });
     return p;
   }
   const rawProfile = load(K.profile, {});
@@ -232,7 +238,7 @@ const Store = (() => {
     }
     return s.n;
   }
-  function petName(id) { return (profile.petNames && profile.petNames[id]) || (C.pet(id) || {}).name || ''; }
+  function petName(id) { const d = C.pet(id) || {}; return (!d.fixedName && profile.petNames && profile.petNames[id]) || d.name || ''; }
   function petHTML(id, size = 48, cls = '', style = '', skinId, accId) {
     const sid = skinId === undefined ? profile.petSkin[id] : skinId;
     const sk = sid && (C.PET_SKINS[id] || []).find(x => x.id === sid);
@@ -272,7 +278,7 @@ const Store = (() => {
   function importAll(txt) {
     const d = JSON.parse(txt);
     if (!d.profile) throw new Error('格式不符');
-    profile = Object.assign(defProfile(), d.profile); migrateRelics(d.profile, profile); qs = d.qs || {}; wrong = d.wrong || {}; settings = Object.assign(settings, d.settings || {});
+    profile = grantSpecial(Object.assign(defProfile(), d.profile)); migrateRelics(d.profile, profile); qs = d.qs || {}; wrong = d.wrong || {}; settings = Object.assign(settings, d.settings || {});
     // 舊備份沒有收藏欄位時保留本機收藏；新版備份（包括空收藏）則完整還原。
     if (Object.hasOwn(d, 'favorites')) { favorites = normalizeFavorites(d.favorites); saveFavorites(); }
     save(K.profile, profile); saveQs(); saveWrong(); save(K.set, settings); saveRun(d.run || null); if (d.pomo) save(SKEY('pomo'), d.pomo); if (d.learn) save(SKEY('learn'), d.learn);

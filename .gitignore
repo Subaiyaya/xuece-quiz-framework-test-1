@@ -9,3 +9,4 @@ supabase/.branches/
 *.env
 
 docs/pet-skins/draft-sheets/
+output/playwright/rabbit/

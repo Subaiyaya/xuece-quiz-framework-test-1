@@ -1832,3 +1832,16 @@ html.read-light .nv-audio { background: rgba(0,0,0,.05); }
 .aip-page { flex-wrap: wrap; }
 .aip-quick { flex: 0 0 100%; display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .aip-quick button { flex: none; }
+/* 兔子夥伴與特別款「白襪子」（2026-12-13） */
+.pet-card.pet-special, .pet-pick.pet-special { position: relative; border-color: #ffcf4a; box-shadow: 0 0 12px 2px #ffcf4a88; background-image: linear-gradient(180deg, rgba(255, 207, 74, .14), rgba(255, 207, 74, 0) 55%); }
+.pet-card.pet-special.active { box-shadow: inset 0 0 0 3px var(--gold), 0 0 12px 2px #ffcf4a88; }
+.pet-special-tag { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 6px; font-size: 12px; line-height: 1.4; color: #3a2400; background: #ffcf4a; border: 2px solid #8a5a00; border-radius: 3px; box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.pet-story { color: #ffe3a6; }
+.pet-gal { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 6px 0 8px; }
+.pet-gal-b { width: 54px; padding: 2px 1px; display: flex; flex-direction: column; align-items: center; gap: 1px; font: inherit; font-size: 10px; line-height: 1.2; color: inherit; background: var(--bg2); border: 2px solid var(--line); border-radius: 3px; cursor: pointer; }
+.pet-gal-b:hover, .pet-gal-b:focus-visible { border-color: var(--gold); outline: none; }
+.pet-gal-b img { width: 44px; height: 44px; image-rendering: pixelated; }
+.pet-gal-b span { max-width: 52px; overflow-wrap: anywhere; }
+.news-pet { display: flex; justify-content: center; margin-bottom: 4px; }
+.news-gal { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; margin-top: 6px; }
+.news-gal img { width: 40px; height: 40px; image-rendering: pixelated; }

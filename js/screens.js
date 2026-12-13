@@ -269,18 +269,19 @@ const Screens = (() => {
   function starterModal() {
     let pick = 'cat';
     const m = U.modal({ title: '選擇你的第一隻夥伴', closable: false, body: `<p class="center dim">牠會陪你一起闖地牢、一起刷題。其他夥伴之後也能在寵物小屋解鎖。</p>
-      <div class="grid g3" id="stp">${C.PETS.filter(p => p.starter).map(p => `<div class="panel dark pet-pick ${p.id === pick ? 'sel' : ''}" data-id="${p.id}">
-        <div class="pet-stage">${SP.pet(p.id, 124, 'anim-float')}</div><b class="gold-t">${p.kind}</b><p class="small-t">${p.desc(1)}</p></div>`).join('')}</div>
+      <div class="grid g3" id="stp">${petOrder(C.PETS.filter(p => p.starter)).map(p => `<div class="panel dark pet-pick ${p.id === pick ? 'sel' : ''} ${p.special ? 'pet-special' : ''}" data-id="${p.id}">
+        ${p.special ? '<span class="pet-special-tag">💝 特別款</span>' : ''}<div class="pet-stage">${SP.pet(p.id, 124, 'anim-float')}</div><b class="gold-t">${p.special ? U.esc(p.name) + '・' : ''}${p.kind}</b>${p.story ? `<p class="small-t pet-story">${U.esc(p.story)}</p>` : ''}<p class="small-t">${p.desc(1)}</p></div>`).join('')}</div>
       <div class="row mt" style="justify-content:center">幫牠取名字：<input class="px-in" id="stn" maxlength="8" value="咪咪"></div>`,
       buttons: [{ label: '就決定是你了！', cls: 'gold', onClick: () => {
-        const p = P(); const name = (U.$('#stn').value || '').trim() || C.pet(pick).name;
+        const p = P(); const name = C.pet(pick).fixedName ? C.pet(pick).name : (U.$('#stn').value || '').trim() || C.pet(pick).name;
         p.pets[pick] = p.pets[pick] || { lv: 1, xp: 0 }; p.activePet = pick; p.petNames[pick] = name; p.starterPicked = true;
         Store.saveProfile(); SFX.play('level'); U.toast(`${name} 成為你的夥伴了！`); hub();
+        setTimeout(() => { if (U.$('#camp')) newsModal(); }, 500);   // 這個視窗關掉後再看更新公告（hub 裡那次會因視窗還開著而略過）
       } }] });
     U.$$('.pet-pick', m.el).forEach(el => el.onclick = () => {
       pick = el.dataset.id; SFX.play('pet');
       U.$$('.pet-pick', m.el).forEach(x => x.classList.toggle('sel', x === el));
-      U.$('#stn').value = C.pet(pick).name;
+      U.$('#stn').value = C.pet(pick).name; U.$('#stn').disabled = !!C.pet(pick).fixedName;
     });
   }
   function bubble(target, text, ms = 2600) {
@@ -310,6 +311,14 @@ const Screens = (() => {
   ];
   /* 更新公告：每個 id 每個存檔只彈出一次（記在 profile.newsSeen）；之後要再公告就加一筆新 id */
   const NEWS = [
+    // 排第一：新存檔也先看到這則（白襪子是特別款，一開始就要看得到）
+    { id: 'rabbit-pets-2026-12-13', title: '🐰 兔子夥伴登場！', go: 'pets', goLabel: '🐰 去寵物小屋', body: `
+      <div class="news-pet">${PetArt.html('socks', 112, 'anim-float')}</div>
+      <p class="center"><b class="gold-t">💝 特別款夥伴「白襪子」已經免費加入你的隊伍！</b></p>
+      <p class="small-t center dim">穿著四隻白襪子的藍灰小兔，鼻樑一道白，累了就讓你摸摸，陪你把每一題刷完。</p>
+      <p class="mt">寵物小屋來了新夥伴「兔兔」，有立耳、垂耳 10 種花色可以在衣櫃試穿。</p>
+      <div class="news-gal">${['white', 'black', 'agouti', 'orange', 'chocolate', 'dutch', 'spotted', 'himalayan', 'bluelop', 'lionhead'].map(k => `<img class="px" src="assets/pets/rabbit/${k}/idle0.png" alt="" loading="lazy">`).join('')}</div>
+      <p class="small-t dim mt">白襪子不會自動換掉你現在的夥伴，去寵物小屋按「出戰」就能帶牠一起冒險。</p>` },
     { id: 'decor-shop-2026-10-31', title: '🛍 更新公告：背景商店開張！', go: 'decor', goLabel: '🛍 去背景商店', body: `
       <p>營地可以自己布置了！用魂晶買物件、抽卡，把營地布置成你喜歡的樣子。</p>
       <p class="gold-t mt">📍 在哪裡？</p>
@@ -816,18 +825,23 @@ const Screens = (() => {
     scr().innerHTML = `<div class="panel"><h2>寵物小屋</h2><p class="dim">出戰的夥伴會陪你冒險，戰鬥中每答對一題獲得 1 點經驗；也可以用魂晶餵食。每隻夥伴都能換造型、戴配件、取名字。你的魂晶：<b class="purple-t">${p.gems}</b></p>
       <div class="grid g3" id="pl"></div></div>`;
     const pl = U.$('#pl');
-    C.PETS.forEach(pt => {
+    petOrder(C.PETS).forEach(pt => {
       const own = p.pets[pt.id], active = p.activePet === pt.id;
       const lv = own ? own.lv : 1;
       const feedCost = 5 + lv * 3;
-      const card = U.h(`<div class="panel pet-card ${active ? 'active' : ''} ${own ? '' : 'locked'} ${pt.rarity ? 'pet-rar-' + pt.rarity : ''}">
-        <div class="pet-stage">${Store.petHTML(pt.id, 108, own ? 'anim-float' : '')}</div>
+      const card = U.h(`<div class="panel pet-card ${active ? 'active' : ''} ${own ? '' : 'locked'} ${pt.rarity ? 'pet-rar-' + pt.rarity : ''} ${pt.special ? 'pet-special' : ''}">
+        ${pt.special ? '<span class="pet-special-tag">💝 特別款</span>' : ''}<div class="pet-stage">${Store.petHTML(pt.id, 108, own ? 'anim-float' : '')}</div>
         <b class="gold-t">${U.esc(Store.petName(pt.id))}</b> <span class="dim">${pt.kind}</span>${pt.rarity ? ` <span class="dc-rar r-${pt.rarity}">${pt.rarity}</span>` : ''}
         <div>${own ? `Lv.${lv}${lv >= C.PET_MAX ? '（滿級）' : ''}` : '未解鎖'}</div>
         ${own && lv < C.PET_MAX ? `<div class="bar xp" style="height:12px"><i style="width:${U.pct(own.xp, C.petNeed(lv))}%"></i></div>` : ''}
-        <p class="small-t">${pt.desc(lv)}</p>
+        ${pt.story ? `<p class="small-t pet-story">${U.esc(pt.story)}</p>` : ''}<p class="small-t">${pt.desc(lv)}</p>
+        ${pt.gallery ? petGallery(pt) : ''}
         <div class="row" style="justify-content:center"></div></div>`);
       const row = card.querySelector('.row');
+      U.$$('.pet-gal button', card).forEach(b => b.onclick = () => {
+        if (!own) { U.toast(`先解鎖${pt.kind}，就能在衣櫃試穿這些花色`); return; }
+        SFX.play('pet'); styleModal(pt.id, b.dataset.skin);
+      });
       const pst = card.querySelector('.pet-stage');
       if (own) pst.onclick = () => { SFX.play('pet'); PetArt.act(pst, U.pick(['love', 'hop', 'wave', 'wiggle', 'spin', 'wink'])); U.toast(`${Store.petName(pt.id)}：${U.pick(pt.voice)}`, 1500); };
       if (!own) {
@@ -837,7 +851,7 @@ const Screens = (() => {
       } else {
         if (!active) { const b = U.h('<button class="px-btn gold small">出戰</button>'); b.onclick = () => { p.activePet = pt.id; Store.saveProfile(); SFX.play('pet'); pets(); }; row.appendChild(b); }
         else row.appendChild(U.h('<span class="tag ok">出戰中</span>'));
-        const sk = U.h('<button class="px-btn small blue">造型</button>'); sk.onclick = () => styleModal(pt.id); row.appendChild(sk);
+        if (!pt.special) { const sk = U.h('<button class="px-btn small blue">造型</button>'); sk.onclick = () => styleModal(pt.id); row.appendChild(sk); }
         if (lv < C.PET_MAX) {
           const b = U.h(`<button class="px-btn small purple" ${p.gems < feedCost ? 'disabled' : ''}>餵食 ${feedCost}</button>`);
           b.onclick = () => {
@@ -852,12 +866,19 @@ const Screens = (() => {
     });
   }
   /* 造型／配件／取名 */
-  function styleModal(id) {
+  /* 特別款（白襪子）排第一，其餘照 C.PETS 原順序 */
+  const petOrder = list => list.filter(x => x.special).concat(list.filter(x => !x.special));
+  /* 有很多手繪花色的夥伴（兔子）：卡片下方一排花色小圖，點了開衣櫃試穿 */
+  function petGallery(pt) {
+    const looks = [{ id: '', name: '原色', img: pt.img }].concat((C.PET_SKINS[pt.id] || []).filter(s => s.img));
+    return `<div class="pet-gal" aria-label="${U.esc(pt.kind)}的 ${looks.length} 種花色">${looks.map(s => `<button type="button" class="pet-gal-b" data-skin="${s.id}" title="${U.esc(s.name)}"><img class="px" src="${s.img}idle0.png" alt="${U.esc(s.name)}" loading="lazy"><span>${U.esc(s.name)}</span></button>`).join('')}</div>`;
+  }
+  function styleModal(id, initSkin) {
     const p = P();
     const m = U.modal({ title: `${Store.petName(id)} 的衣櫃`, body: '<div id="sty"></div>', onClose: () => pets() });
     const box = U.$('#sty', m.el);
     // 試穿狀態：點任何造型/服裝都先試穿，不會直接購買
-    let trySkin = p.petSkin[id] || '', tryAcc = p.petAcc[id] || '';
+    let trySkin = initSkin === undefined ? p.petSkin[id] || '' : initSkin, tryAcc = p.petAcc[id] || '';
     const skinOwned = sid => !sid || p.ownedSkins.includes(id + ':' + sid);
     const accOwned = aid => !aid || p.ownedAcc.includes(aid);
     const skinName = sid => ([{ id: '', name: '原色' }].concat(C.PET_SKINS[id] || []).find(s => s.id === sid) || {}).name;
@@ -878,7 +899,7 @@ const Screens = (() => {
           <div class="small-t dim">點牠看動作</div>
         </div>
         <div class="grow">
-          <div class="row">名字：<input class="px-in" id="pnm" maxlength="8" value="${U.esc(Store.petName(id))}"><button class="px-btn small" id="pnb">改名</button></div>
+          ${(C.pet(id) || {}).fixedName ? '' : `<div class="row">名字：<input class="px-in" id="pnm" maxlength="8" value="${U.esc(Store.petName(id))}"><button class="px-btn small" id="pnb">改名</button></div>`}
           <div class="try-bar mt">
             <div><b class="gold-t">試穿中</b>：${skinName(trySkin)}${needSkin ? '<span class="tag ng">未擁有</span>' : ''}${isArt(trySkin) ? '' : `・${accInfo(tryAcc).name}${needAcc ? '<span class="tag ng">未擁有</span>' : ''}`}</div>
             ${isArt(trySkin) && (skinInfo(trySkin) || {}).desc ? `<div class="small-t dim">${U.esc(skinInfo(trySkin).desc)}</div>` : ''}
@@ -922,7 +943,7 @@ const Screens = (() => {
       };
       if (wear) wear.onclick = () => { apply(); U.toast('換好了！'); };
       if (undo) undo.onclick = () => { trySkin = p.petSkin[id] || ''; tryAcc = p.petAcc[id] || ''; SFX.play('click'); draw(); };
-      U.$('#pnb', box).onclick = () => { const v = U.$('#pnm', box).value.trim(); if (!v) return; p.petNames[id] = v; Store.saveProfile(); U.toast(`改名為「${v}」`); m.el.querySelector('h2').textContent = `${v} 的衣櫃`; };
+      if (U.$('#pnb', box)) U.$('#pnb', box).onclick = () => { const v = U.$('#pnm', box).value.trim(); if (!v) return; p.petNames[id] = v; Store.saveProfile(); U.toast(`改名為「${v}」`); m.el.querySelector('h2').textContent = `${v} 的衣櫃`; };
     };
     draw();
   }

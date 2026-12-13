@@ -82,13 +82,13 @@ def keep_main(arr):
     return arr[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
 
 
-def process(pet, theme):
+def process(pet, theme, body_h=BODY_H):
     src = os.path.join(SHEETS, f'{pet}-{theme}.png')
     im = np.array(Image.open(src).convert('RGBA'))
     segs = segments(im[:, :, 3] > 128)
     if len(segs) != 6: raise SystemExit(f'{pet}-{theme}: found {len(segs)} cells, expected 6')
     cells = [crop(im, a, b) for a, b in segs]
-    s = BODY_H / cells[0].shape[0]
+    s = body_h / cells[0].shape[0]
     tallest = max(c.shape[0] for c in cells) * s
     widest = max(c.shape[1] for c in cells) * s
     s *= min(1, (L - BOTTOM - 1) / tallest, (L - 2) / widest)
@@ -120,6 +120,10 @@ def process(pet, theme):
 
 def main():
     done, manifest = [], {'size': L * SCALE, 'logical': L, 'poses': POSES, 'pets': {}}
+    # keep pets this script does not draw (rabbit: tools/pet-skins/make_rabbit.py)
+    old = os.path.join(OUT, 'manifest.json')
+    if os.path.exists(old):
+        manifest['pets'].update({k: v for k, v in json.load(open(old, encoding='utf-8'))['pets'].items() if k not in PETS})
     for pet in PETS:
         for theme, pre, cost, desc in THEMES:
             if not os.path.exists(os.path.join(SHEETS, f'{pet}-{theme}.png')): continue
@@ -129,17 +133,21 @@ def main():
                 'id': 'art_' + theme, 'name': pre + KIND[pet], 'img': f'assets/pets/{pet}/{theme}/', 'cost': cost, 'desc': desc})
     with open(os.path.join(OUT, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
+    write_js(manifest)
+    contact(done)
+    print(f'{len(done)} skins, {len(done) * len(POSES)} frames')
+
+
+def write_js(manifest):
     js = ['/* 自動產生：python tools/pet-skins/make.py（勿手改）。手繪寵物造型，加在 C.PET_SKINS 原有換色造型後面。 */',
           '(function () {', '  const ADD = ' + json.dumps(manifest['pets'], ensure_ascii=False) + ';',
           '  Object.keys(ADD).forEach(p => { const a = C.PET_SKINS[p] = C.PET_SKINS[p] || []; ADD[p].forEach(s => { if (!a.some(x => x.id === s.id)) a.push(s); }); });',
           '})();', '']
     with open(os.path.join(ROOT, 'js', 'pet-skins-data.js'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(js))
-    contact(done)
-    print(f'{len(done)} skins, {len(done) * len(POSES)} frames')
 
 
-def contact(done):
+def contact(done, name='contact.png'):
     if not done: return
     cell, pad = 120, 6
     W = 160 + len(POSES) * (cell + pad); H = 30 + len(done) * (cell + pad)
@@ -154,7 +162,7 @@ def contact(done):
             x = 160 + i * (cell + pad)
             dr.rectangle([x, y, x + cell - 1, y + cell - 1], fill=(120, 170, 90) if r % 2 else (90, 140, 70))
             sheet.paste(Image.fromarray(f).resize((cell, cell), Image.NEAREST), (x, y), Image.fromarray(f).resize((cell, cell), Image.NEAREST))
-    sheet.save(os.path.join(ROOT, 'docs', 'pet-skins', 'contact.png'))
+    sheet.save(os.path.join(ROOT, 'docs', 'pet-skins', name))
 
 
 if __name__ == '__main__':

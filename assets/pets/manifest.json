@@ -10,6 +10,71 @@
   "surprise"
  ],
  "pets": {
+  "rabbit": [
+   {
+    "id": "art_black",
+    "name": "黑炭",
+    "img": "assets/pets/rabbit/black/",
+    "cost": 80,
+    "desc": "全身烏黑發亮，晚上只看得到兩顆亮亮的眼睛。"
+   },
+   {
+    "id": "art_agouti",
+    "name": "野兔灰",
+    "img": "assets/pets/rabbit/agouti/",
+    "cost": 80,
+    "desc": "和野兔一樣的灰褐毛色，耳朵一動就知道有人來了。"
+   },
+   {
+    "id": "art_orange",
+    "name": "橘子",
+    "img": "assets/pets/rabbit/orange/",
+    "cost": 90,
+    "desc": "暖暖的橘色毛，像剛曬過太陽的毛毯。"
+   },
+   {
+    "id": "art_chocolate",
+    "name": "可可垂耳",
+    "img": "assets/pets/rabbit/chocolate/",
+    "cost": 90,
+    "desc": "巧克力色的毛，耳朵軟軟地垂在臉頰兩邊。"
+   },
+   {
+    "id": "art_dutch",
+    "name": "荷蘭斑",
+    "img": "assets/pets/rabbit/dutch/",
+    "cost": 100,
+    "desc": "經典荷蘭兔花紋：前半身白、後半身黑，臉中間一道白。"
+   },
+   {
+    "id": "art_spotted",
+    "name": "乳牛斑",
+    "img": "assets/pets/rabbit/spotted/",
+    "cost": 100,
+    "desc": "白底黑斑的垂耳兔，像一頭會跳的小乳牛。"
+   },
+   {
+    "id": "art_himalayan",
+    "name": "喜馬拉雅",
+    "img": "assets/pets/rabbit/himalayan/",
+    "cost": 110,
+    "desc": "白身體配深色耳朵、鼻子和腳尖，像戴了小手套。"
+   },
+   {
+    "id": "art_bluelop",
+    "name": "霧灰垂耳",
+    "img": "assets/pets/rabbit/bluelop/",
+    "cost": 110,
+    "desc": "霧灰色的垂耳兔，總是一副還沒睡醒的樣子。"
+   },
+   {
+    "id": "art_lionhead",
+    "name": "獅子兔",
+    "img": "assets/pets/rabbit/lionhead/",
+    "cost": 120,
+    "desc": "頭上一圈蓬蓬的鬃毛，自以為是森林之王。"
+   }
+  ],
   "cat": [
    {
     "id": "art_strawberry",

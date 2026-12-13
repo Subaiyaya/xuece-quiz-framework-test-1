@@ -354,7 +354,13 @@ const C = (() => {
     { id: 'red_panda', name: '小紅', kind: '紅尾小貓熊', rarity: 'R', ability: 'fox', cost: 130, voice: ['嘰～', '（尾巴捲起來）', '躲到我後面！'] },
     { id: 'penguin', name: '圍圍', kind: '圍巾小企鵝', rarity: 'R', ability: 'dog', cost: 120, voice: ['嘎嘎！', '（搖搖晃晃走過來）', '滑過去撞牠！'] },
     { id: 'jade_kirin', name: '翠翠', kind: '翠玉麒麟', rarity: 'SR', ability: 'luckycat', cost: 180, voice: ['呦～', '（鬃毛閃著綠光）', '好運會來的。'] },
-    { id: 'solar_phoenix', name: '曜曜', kind: '曜日鳳凰', rarity: 'SSR', ability: 'dragon', cost: 240, voice: ['啾——！', '（翅膀燃起金焰）', '燒光這些難題！'] }
+    { id: 'solar_phoenix', name: '曜曜', kind: '曜日鳳凰', rarity: 'SSR', ability: 'dragon', cost: 240, voice: ['啾——！', '（翅膀燃起金焰）', '燒光這些難題！'] },
+    /* 兔子（2026-12-13）：原色＝白兔，另外 9 種花色是手繪造型（js/pet-skins-data.js 的 rabbit，tools/pet-skins/make_rabbit.py）。 */
+    { id: 'rabbit', name: '兔兔', kind: '小兔子', ability: 'fox', cost: 120, img: 'assets/pets/rabbit/white/', gallery: true, voice: ['噗噗～', '（鼻子動來動去）', '（開心地跳起來扭一下）'] },
+    /* 特別款「白襪子」：使用者真實養的兔子。所有存檔免費擁有（store.js normProfile 每次讀檔補上）、名字固定、不能換造型，
+       寵物小屋與第一次選夥伴都排第一。 */
+    { id: 'socks', name: '白襪子', kind: '藍灰白襪兔', ability: 'fairy', cost: 0, img: 'assets/pets/rabbit/socks/', special: true, fixedName: true, starter: true,
+      story: '穿著四隻白襪子的藍灰小兔，鼻樑一道白，累了就讓你摸摸，陪你把每一題刷完。', voice: ['噗～（蹭蹭你）', '（四隻白襪子踩踩踩）', '今天也一起加油！'] }
   ].forEach(n => {
     const base = PETS.find(b => b.id === n.ability);
     PETS.push(Object.assign({ sprite: n.id, img: `assets/pets/${n.id}/`, desc: lv => base.desc(lv) }, n));

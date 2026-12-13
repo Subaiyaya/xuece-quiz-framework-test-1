@@ -1,0 +1,488 @@
+{
+ "at": "2026-12-13T12:37:45.521Z",
+ "pass": 43,
+ "total": 43,
+ "results": [
+  {
+   "name": "[1100] fresh save: starter picker lists 白襪子 first with the special tag; it is already owned",
+   "pass": true,
+   "info": {
+    "ids": [
+     "socks",
+     "cat",
+     "dog",
+     "rat"
+    ],
+    "tag": true,
+    "owned": true
+   }
+  },
+  {
+   "name": "[1100] picking 白襪子 fixes the name field",
+   "pass": true,
+   "info": {
+    "v": "白襪子",
+    "dis": true
+   }
+  },
+  {
+   "name": "[1100] starting with 白襪子 keeps the fixed name",
+   "pass": true,
+   "info": {
+    "active": "socks",
+    "name": "白襪子",
+    "news": "🐰 兔子夥伴登場！"
+   }
+  },
+  {
+   "name": "[1100] first camp visit shows the rabbit news first",
+   "pass": true,
+   "info": {
+    "active": "socks",
+    "name": "白襪子",
+    "news": "🐰 兔子夥伴登場！"
+   }
+  },
+  {
+   "name": "[1100] news shows 白襪子 and the 10 rabbit looks (all images load)",
+   "pass": true,
+   "info": {
+    "n": 11,
+    "broken": []
+   }
+  },
+  {
+   "name": "[1100] all 11 rabbits x 6 poses load at 240px",
+   "pass": true,
+   "info": {
+    "n": 11,
+    "miss": []
+   }
+  },
+  {
+   "name": "[1100] 9 rabbit skins registered with price and folder; 3 lops",
+   "pass": true
+  },
+  {
+   "name": "[1100] old save loads: pets/skin/name/gems kept, 白襪子 granted, active pet unchanged",
+   "pass": true,
+   "info": {
+    "cat": {
+     "lv": 3,
+     "xp": 2
+    },
+    "socks": {
+     "lv": 1,
+     "xp": 0
+    },
+    "active": "cat",
+    "name": "小黑",
+    "skin": "art_moon",
+    "gems": 1000,
+    "runs": 5,
+    "news": true
+   }
+  },
+  {
+   "name": "[1100] old save sees the rabbit news once",
+   "pass": true,
+   "info": {
+    "cat": {
+     "lv": 3,
+     "xp": 2
+    },
+    "socks": {
+     "lv": 1,
+     "xp": 0
+    },
+    "active": "cat",
+    "name": "小黑",
+    "skin": "art_moon",
+    "gems": 1000,
+    "runs": 5,
+    "news": true
+   }
+  },
+  {
+   "name": "[1100] pet house: 白襪子 first with special tag and no style button",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[1100] rabbit card shows all 10 looks (images load)",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[1100] pet house has no horizontal scroll",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[1100] unlocking the rabbit costs 120",
+   "pass": true,
+   "info": {
+    "g0": 1000,
+    "unl": {
+     "own": true,
+     "gems": 880
+    }
+   }
+  },
+  {
+   "name": "[1100] gallery opens the wardrobe trying that look (9 drawn looks listed)",
+   "pass": true,
+   "info": {
+    "fit": "assets/pets/rabbit/spotted/idle0.png",
+    "buy": "購買並穿上（100 魂晶）",
+    "arts": 9,
+    "mhs": false
+   }
+  },
+  {
+   "name": "[1100] buying 乳牛斑 deducts 100 and wears it",
+   "pass": true,
+   "info": {
+    "gems": 780,
+    "owned": true,
+    "wear": "art_spotted"
+   }
+  },
+  {
+   "name": "[1100] switching looks: 原色 then 乳牛斑 again without paying",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "[1100] rabbit set as active pet",
+   "pass": true
+  },
+  {
+   "name": "[1100] camp shows the rabbit in its 乳牛斑 look",
+   "pass": true,
+   "info": "assets/pets/rabbit/spotted/idle0.png"
+  },
+  {
+   "name": "[1100] battle stage shows the rabbit look",
+   "pass": true,
+   "info": "assets/pets/rabbit/spotted/idle0.png"
+  },
+  {
+   "name": "[1100] camp shows 白襪子 with its fixed name",
+   "pass": true,
+   "info": {
+    "src": "assets/pets/rabbit/socks/idle0.png",
+    "name": "白襪子",
+    "info": false
+   }
+  },
+  {
+   "name": "[1100] battle stage shows 白襪子",
+   "pass": true,
+   "info": "assets/pets/rabbit/socks/idle1.png"
+  },
+  {
+   "name": "[1100] importing a backup without 白襪子 grants it, keeps the active pet",
+   "pass": true,
+   "info": {
+    "socks": true,
+    "active": "cat"
+   }
+  },
+  {
+   "name": "[390] fresh save: starter picker lists 白襪子 first with the special tag; it is already owned",
+   "pass": true,
+   "info": {
+    "ids": [
+     "socks",
+     "cat",
+     "dog",
+     "rat"
+    ],
+    "tag": true,
+    "owned": true
+   }
+  },
+  {
+   "name": "[390] picking 白襪子 fixes the name field",
+   "pass": true,
+   "info": {
+    "v": "白襪子",
+    "dis": true
+   }
+  },
+  {
+   "name": "[390] starting with 白襪子 keeps the fixed name",
+   "pass": true,
+   "info": {
+    "active": "socks",
+    "name": "白襪子",
+    "news": "🐰 兔子夥伴登場！"
+   }
+  },
+  {
+   "name": "[390] first camp visit shows the rabbit news first",
+   "pass": true,
+   "info": {
+    "active": "socks",
+    "name": "白襪子",
+    "news": "🐰 兔子夥伴登場！"
+   }
+  },
+  {
+   "name": "[390] news shows 白襪子 and the 10 rabbit looks (all images load)",
+   "pass": true,
+   "info": {
+    "n": 11,
+    "broken": []
+   }
+  },
+  {
+   "name": "[390] old save loads: pets/skin/name/gems kept, 白襪子 granted, active pet unchanged",
+   "pass": true,
+   "info": {
+    "cat": {
+     "lv": 3,
+     "xp": 2
+    },
+    "socks": {
+     "lv": 1,
+     "xp": 0
+    },
+    "active": "cat",
+    "name": "小黑",
+    "skin": "art_moon",
+    "gems": 1000,
+    "runs": 5,
+    "news": true
+   }
+  },
+  {
+   "name": "[390] old save sees the rabbit news once",
+   "pass": true,
+   "info": {
+    "cat": {
+     "lv": 3,
+     "xp": 2
+    },
+    "socks": {
+     "lv": 1,
+     "xp": 0
+    },
+    "active": "cat",
+    "name": "小黑",
+    "skin": "art_moon",
+    "gems": 1000,
+    "runs": 5,
+    "news": true
+   }
+  },
+  {
+   "name": "[390] pet house: 白襪子 first with special tag and no style button",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[390] rabbit card shows all 10 looks (images load)",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[390] pet house has no horizontal scroll",
+   "pass": true,
+   "info": {
+    "first": true,
+    "firstTag": true,
+    "socksStyleBtn": false,
+    "gal": 10,
+    "broken": 0,
+    "names": [
+     "原色",
+     "黑炭",
+     "野兔灰",
+     "橘子",
+     "可可垂耳",
+     "荷蘭斑",
+     "乳牛斑",
+     "喜馬拉雅",
+     "霧灰垂耳",
+     "獅子兔"
+    ],
+    "hs": false
+   }
+  },
+  {
+   "name": "[390] unlocking the rabbit costs 120",
+   "pass": true,
+   "info": {
+    "g0": 1000,
+    "unl": {
+     "own": true,
+     "gems": 880
+    }
+   }
+  },
+  {
+   "name": "[390] gallery opens the wardrobe trying that look (9 drawn looks listed)",
+   "pass": true,
+   "info": {
+    "fit": "assets/pets/rabbit/spotted/idle0.png",
+    "buy": "購買並穿上（100 魂晶）",
+    "arts": 9,
+    "mhs": false
+   }
+  },
+  {
+   "name": "[390] buying 乳牛斑 deducts 100 and wears it",
+   "pass": true,
+   "info": {
+    "gems": 780,
+    "owned": true,
+    "wear": "art_spotted"
+   }
+  },
+  {
+   "name": "[390] switching looks: 原色 then 乳牛斑 again without paying",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "[390] rabbit set as active pet",
+   "pass": true
+  },
+  {
+   "name": "[390] camp shows the rabbit in its 乳牛斑 look",
+   "pass": true,
+   "info": "assets/pets/rabbit/spotted/idle1.png"
+  },
+  {
+   "name": "[390] battle stage shows the rabbit look",
+   "pass": true,
+   "info": "assets/pets/rabbit/spotted/idle1.png"
+  },
+  {
+   "name": "[390] camp shows 白襪子 with its fixed name",
+   "pass": true,
+   "info": {
+    "src": "assets/pets/rabbit/socks/idle1.png",
+    "name": "白襪子",
+    "info": false
+   }
+  },
+  {
+   "name": "[390] battle stage shows 白襪子",
+   "pass": true,
+   "info": "assets/pets/rabbit/socks/idle0.png"
+  },
+  {
+   "name": "[390] importing a backup without 白襪子 grants it, keeps the active pet",
+   "pass": true,
+   "info": {
+    "socks": true,
+    "active": "cat"
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "pass": true,
+   "info": []
+  }
+ ],
+ "errors": [],
+ "shots": "E:\\NEWTEST\\_worktrees\\rabbit-pets-wt\\output\\playwright\\rabbit"
+}
