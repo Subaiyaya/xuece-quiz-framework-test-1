@@ -10,3 +10,13 @@ supabase/.branches/
 
 docs/pet-skins/draft-sheets/
 output/playwright/rabbit/
+
+# 暫存與自動產生的輸出（不入庫；要提交的證據截圖用 git add -f）
+tmp/
+__pycache__/
+.playwright-cli/
+output/*.log
+output/pdf/
+output/playwright/
+docs/midterm-views/*.png
+docs/drafts/

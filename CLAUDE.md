@@ -10,6 +10,7 @@
 - 純 HTML/JS、必須能用 file:// 開；改 JS/CSS 後把 index.html 的 `?v=N` 加一。
 - 在預覽測試前先備份 localStorage、測完還原。
 - `assets/music/u_*.mp3` 是使用者自備商業錄音，僅限個人使用，不可發布。
+- `tmp/`、`output/playwright/`、`output/pdf/`、`docs/drafts/`、`docs/midterm-views/*.png` 已列入 .gitignore；要提交的證據截圖用 `git add -f`。
 
 
 ## 114 大一下資源（2026-09-30）
