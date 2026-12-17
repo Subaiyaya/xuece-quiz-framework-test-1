@@ -1,0 +1,187 @@
+{
+ "schema": "xd-bank/1",
+ "set": {
+  "id": "optlab2-stereo-amsler-q",
+  "subject": "optometry",
+  "name": "【視光學實驗二】立體視與 Amsler 方格（自編練習）",
+  "order": 21100,
+  "path": [
+   "115 大二上",
+   "視光學實驗（二）"
+  ],
+  "source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal）；詳解自編"
+ },
+ "questions": [
+  {
+   "n": 1,
+   "type": "single",
+   "stem": "下列哪一種立體視檢查「不需要」配戴偏光或紅綠眼鏡？",
+   "choices": [
+    "Frisby stereotest",
+    "TNO",
+    "Titmus（Stereo Fly）",
+    "Randot"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A Frisby**（Lang 也不需要）：靠真實的深度差。TNO 用紅綠眼鏡；Titmus、Randot 用偏光眼鏡。（講義第 6～10 頁）"
+   ],
+   "tags": [
+    "立體視檢查"
+   ],
+   "level": 2
+  },
+  {
+   "n": 2,
+   "type": "single",
+   "stem": "TNO 立體視檢查需要搭配哪一種眼鏡？",
+   "choices": [
+    "紅綠眼鏡",
+    "偏光眼鏡",
+    "不需要眼鏡",
+    "針孔眼鏡"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A 紅綠眼鏡**（講義第 8 頁）。"
+   ],
+   "tags": [
+    "立體視檢查"
+   ],
+   "level": 2
+  },
+  {
+   "n": 3,
+   "type": "single",
+   "stem": "立體視檢查（以 Butterfly-S 為例）的標準設定，何者正確？",
+   "choices": [
+    "明亮照明（100 lux 以上，500～600 lux 較佳）、戴近用矯正、檢查本約 40 cm",
+    "暗室、6 m、不戴矯正",
+    "單眼遮蓋後測量",
+    "光源直射病人眼睛"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：立體視一定用**雙眼**；光源從病人後方或上方照視標，不可直射眼睛；距離 40 cm 以上（最遠 75 cm）。"
+   ],
+   "tags": [
+    "立體視檢查"
+   ],
+   "level": 2
+  },
+  {
+   "n": 4,
+   "type": "single",
+   "stem": "立體視檢查中，病人連續答錯 2 個時應記錄？",
+   "choices": [
+    "上一個答對的秒角",
+    "第一個答錯的秒角",
+    "平均值",
+    "直接記 No stereo"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：記錄最後答對的立體秒角（arcsec）。完全看不到立體才記 No stereo。"
+   ],
+   "tags": [
+    "立體視紀錄"
+   ],
+   "level": 2
+  },
+  {
+   "n": 5,
+   "type": "single",
+   "stem": "下列哪一個是正確的立體視紀錄寫法？",
+   "choices": [
+    "Stereo at N sc 40 arcsec, Titmus",
+    "Stereo 40/40 OU",
+    "Stereo OD 20 arcsec",
+    "Stereo WNL"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：寫 Stereo at N、sc／cc、最後答對秒角、測試本品牌。例：Stereo at N cc 20 arcsec, Randot butterfly。"
+   ],
+   "tags": [
+    "立體視紀錄"
+   ],
+   "level": 2
+  },
+  {
+   "n": 6,
+   "type": "single",
+   "stem": "成人正常的立體視敏度期望值約為？",
+   "choices": [
+    "20 arcsec",
+    "200 arcsec",
+    "2 arcsec",
+    "800 arcsec"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A** 約 20 秒角，老年人會下降；不同測試本的結果不能直接互相比較。"
+   ],
+   "tags": [
+    "立體視紀錄"
+   ],
+   "level": 2
+  },
+  {
+   "n": 7,
+   "type": "single",
+   "stem": "Amsler 方格的主要用途是？",
+   "choices": [
+    "自我檢查黃斑部病變（中央視野變形或缺損）",
+    "測立體視",
+    "測色覺",
+    "測周邊視野到 90°"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：Amsler grid 檢查中央約 10° 範圍有沒有線條扭曲、缺損、黑影——黃斑部病變。"
+   ],
+   "tags": [
+    "Amsler 方格"
+   ],
+   "level": 2
+  },
+  {
+   "n": 8,
+   "type": "single",
+   "stem": "Amsler 方格檢查的設定，何者正確？",
+   "choices": [
+    "單眼、30 cm、戴近用矯正、注視中央黑點",
+    "雙眼同時看、6 m",
+    "暗室、不戴矯正",
+    "40 cm、偏光眼鏡"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：一次測一眼（先右眼或視力較好的眼），30 cm，明亮照明，看著中央黑點回答四周線條。"
+   ],
+   "tags": [
+    "Amsler 方格"
+   ],
+   "level": 2
+  },
+  {
+   "n": 9,
+   "type": "single",
+   "stem": "Amsler 方格檢查正常時應如何記錄？",
+   "choices": [
+    "Amsler OD WNL / OS WNL",
+    "Amsler 20/20 OU",
+    "Amsler 40 arcsec",
+    "Amsler positive"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A** WNL（within normal limits）；有異常要寫出並畫出位置，例：OS scotoma 2–5° to left, 3° above and below fixation。"
+   ],
+   "tags": [
+    "Amsler 紀錄"
+   ],
+   "level": 2
+  }
+ ]
+}

@@ -1171,5 +1171,30 @@ optom2-exam-u4-114-vh-21	single	國考題、雙眼平衡、調節平衡	【114 �
 optom2-exam-u4-114-vh-23	single	國考題、雙眼平衡、稜鏡分離紅綠	【114 年第二次專技高考・驗光師《視光學》 第 23 題】 個案單眼驗光後，右眼-3.00（VA1.0），左眼-2.0	考點 ：右眼 −3.00（VA 1.0）、左眼 −2.00（VA 0.8）＝兩眼視力不等，選 稜鏡分離紅綠 。 - A 
 optom2-exam-u4-114-sp-32	single	國考題、雙眼平衡、垂直稜鏡分離、霧視、調節平衡	【114 年第二次專技普考・驗光生《驗光學概要》 第 32 題】 當執行雙眼平衡測試時，適度雲霧後，綜合驗光儀上的度數為	考點 ：垂直稜鏡分離時，先分清哪個影像屬於哪一眼。 - 稜鏡把影像推向 尖端 ：右眼 3 BU → 右眼看到的影像往 下
 optom2-exam-u4-114-sp-39	single	國考題、稜鏡分離紅綠、雙眼平衡	【114 年第二次專技普考・驗光生《驗光學概要》 第 39 題】 受測者右眼最佳矯正視力為20/20，左眼最佳矯正視力為	考點 ：兩眼最佳矯正視力不同時，不能用「哪眼較清楚」來平衡。 - 20/20 和 20/30 本來就不一樣清楚，比清晰度
+optom2-u9-q-1	single	Angle kappa	Angle kappa（κ 角）是哪兩條軸之間的夾角？	A ：視軸（visual axis）與瞳孔中心軸（pupillary axis）形成的角，單眼測量。 （講義第 2 頁；
+optom2-u9-q-2	single	Angle kappa	單眼注視筆燈（50 cm）時，正常的角膜反光位置應該是？	A ：正常為雙眼相等、略偏 鼻側 ＝positive angle kappa；反光偏 顳側 ＝negative angl
+optom2-u9-q-3	single	Hirschberg test、斜視	內斜視（esotropia）眼的角膜反光會偏向哪一側？	A 顳側 ：眼睛往鼻側偏，反光就落在角膜的顳側（angle kappa 呈負）。外斜視則反之。
+optom2-u9-q-4	single	Hirschberg test、Purkinje 影像	Hirschberg test 觀察的是哪一個 Purkinje 影像？反光偏移 1 mm 約相當於多少稜鏡度？	A ：雙眼同時注視筆燈，看角膜前表面反光（1st Purkinje image）是否對稱；1 mm 差約 15～22 Δ
+optom2-u9-q-5	single	Krimsky test	Krimsky test 的作法與注意事項，下列何者正確？	A ：Krimsky 用稜鏡量偏斜角；動作要快（<2～3 秒）避免稜鏡適應。B 是遮蓋測試，C 是 Brückner，D
+optom2-u9-q-6	single	Brückner test	Brückner test 的標準設定，下列何者正確？	A （講義第 5 頁）。 🧑‍🏫 12/16 複習：「用眼底鏡……在 100 公分、一公尺處，用大的光圈讓它照亮兩隻眼睛
+optom2-u9-q-7	single	Brückner test	Brückner test 若右眼的紅反射比左眼「亮」，最直接的意義是？	A ：OD > OS 亮＝OD 非注視眼（斜視）。 其他會造成不對稱的原因：雙眼屈光不等、瞳孔不等大、介質混濁、後極部異
+optom2-u9-q-8	single	偏心注視	偏心注視（eccentric fixation）最常與哪一種狀況相關？如何測量？	A ：測 angle kappa 時雙眼不相等，可能一眼不是用中心小凹注視＝偏心注視，與弱視相關；用 visuoscop
+optom2-u9-q-9	single	Mohindra 檢影	Mohindra 檢影法的條件與修正值，依講義何者正確？	A ：Mohindra＝暗室近距離檢影，用來控制調節；原始修正 1.25 D（工作鏡 2.00 D 減掉暗中的張力性調節
+optom2-u9-q-10	single	Humphrey 24-2、nasal step	Humphrey 24-2 視野程式的檢查範圍特色是？	A ：24-2 針對青光眼；鼻側延伸到 30° 以抓 nasal step；縮小範圍以減少疲勞、提高可信度。30-2 各
+optom2-u9-q-11	single	Köllner 法則、色覺	依 Köllner 法則，視神經或視網膜內層病變造成的後天色覺缺陷，較常是哪一型？	A 紅綠 ：視神經與視網膜內層→紅綠；視網膜外層與介質病變→藍黃。 🧑‍🏫 12/16 Jeopardy 第一題就是這題
+optom2-u9-q-12	single	Lantern test、色覺	燈籠測試（Lantern test）的特色是？	A ：職業篩檢用（鐵路、航海、航空），模擬紅綠燈號。 🧑‍🏫 12/16 期末單字複習（視光學1216 01:16:28
+optom2-u9-q-13	single	Parks 三步驟	Parks 三步驟（Parks three-step test）的適用條件是？	A ：步驟：①正前方 cover test 看哪眼上斜；②左右轉頭／注視看哪邊偏較多；③頭歪向左右看哪邊較大；三步都圈到
+optom2-u9-q-14	single	遮蓋測試	單邊遮蓋測試（unilateral cover test）發現 tropia 時，需要描述哪三個特性？	A ：頻率（恆常／間歇）、側別（單眼、交替）、方向（eso／exo／hyper／hypo…）。 🧑‍🏫 12/16 Je
+optom2-u9-q-15	single	鐘錶盤、30 法則	用鐘錶盤（clock dial）做散光檢查，患者說 3 點–9 點方向的線最清楚，依「30 法則」負散光軸約在？	A ：30 法則＝最清楚那條線的較小鐘點數 × 30。3 × 30 = 90 → 負散光軸 90°。 🧑‍🏫 12/16
+optom2-u9-q-16	single	Sherrington 定律、Hering 定律	Sherrington 定律指的是？	A ：Sherrington＝同眼主動肌／拮抗肌的交互抑制； B 是 Hering 定律（兩眼共軛肌等量支配）。 期末單
+optlab2-stereo-amsler-q-1	single	立體視檢查	下列哪一種立體視檢查「不需要」配戴偏光或紅綠眼鏡？	A Frisby （Lang 也不需要）：靠真實的深度差。TNO 用紅綠眼鏡；Titmus、Randot 用偏光眼鏡。（
+optlab2-stereo-amsler-q-2	single	立體視檢查	TNO 立體視檢查需要搭配哪一種眼鏡？	A 紅綠眼鏡 （講義第 8 頁）。
+optlab2-stereo-amsler-q-3	single	立體視檢查	立體視檢查（以 Butterfly-S 為例）的標準設定，何者正確？	A ：立體視一定用 雙眼 ；光源從病人後方或上方照視標，不可直射眼睛；距離 40 cm 以上（最遠 75 cm）。
+optlab2-stereo-amsler-q-4	single	立體視紀錄	立體視檢查中，病人連續答錯 2 個時應記錄？	A ：記錄最後答對的立體秒角（arcsec）。完全看不到立體才記 No stereo。
+optlab2-stereo-amsler-q-5	single	立體視紀錄	下列哪一個是正確的立體視紀錄寫法？	A ：寫 Stereo at N、sc／cc、最後答對秒角、測試本品牌。例：Stereo at N cc 20 arcs
+optlab2-stereo-amsler-q-6	single	立體視紀錄	成人正常的立體視敏度期望值約為？	A 約 20 秒角，老年人會下降；不同測試本的結果不能直接互相比較。
+optlab2-stereo-amsler-q-7	single	Amsler 方格	Amsler 方格的主要用途是？	A ：Amsler grid 檢查中央約 10° 範圍有沒有線條扭曲、缺損、黑影——黃斑部病變。
+optlab2-stereo-amsler-q-8	single	Amsler 方格	Amsler 方格檢查的設定，何者正確？	A ：一次測一眼（先右眼或視力較好的眼），30 cm，明亮照明，看著中央黑點回答四周線條。
+optlab2-stereo-amsler-q-9	single	Amsler 紀錄	Amsler 方格檢查正常時應如何記錄？	A WNL（within normal limits）；有異常要寫出並畫出位置，例：OS scotoma 2–5° to
 optom2-disputed-10823	single	國考題、裂孔板、焦線	【108 師高 第 23 題】 操作裂孔板驗光（stenopaic slit refraction）檢查時，被檢眼在裂孔	考點 ：裂孔板量到的是哪條子午線、焦線方向、合成處方。 1. 裂孔放在哪個方向，量到的就是那條子午線的度數：40° 子午
 optom2-disputed-11213	single	國考題、先天性色覺異常	【112 師高 第 13 題】 有關先天性色彩視覺缺陷（congenital color deficiency）患者所遭	考點 ：先天性色覺異常的種類與生活困難。 - A：紅綠異常者會把紅、橘、黃、綠這一段混在一起；講義的彩虹模擬圖中，pro

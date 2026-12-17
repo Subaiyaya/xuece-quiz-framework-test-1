@@ -1,0 +1,341 @@
+{
+ "schema": "xd-bank/1",
+ "set": {
+  "id": "optom2-u9-q",
+  "subject": "optometry",
+  "name": "【視光學二】第09單元 特別初步檢測與期末複習（自編練習）",
+  "order": 20900,
+  "path": [
+   "115 大二上",
+   "視光學二"
+  ],
+  "source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二））；12/9、12/16 上課錄音；期末單字表 optometry-ii final vocabulary_f26.xlsx；詳解自編"
+ },
+ "questions": [
+  {
+   "n": 1,
+   "type": "single",
+   "stem": "Angle kappa（κ 角）是哪兩條軸之間的夾角？",
+   "choices": [
+    "視軸與瞳孔中心軸",
+    "光軸與固視軸",
+    "視軸與光軸",
+    "瞳孔中心軸與眼眶軸"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：視軸（visual axis）與瞳孔中心軸（pupillary axis）形成的角，單眼測量。",
+    "（講義第 2 頁；Monocular Light Fixation Test＝Angle Kappa Test）"
+   ],
+   "tags": [
+    "Angle kappa"
+   ],
+   "level": 2
+  },
+  {
+   "n": 2,
+   "type": "single",
+   "stem": "單眼注視筆燈（50 cm）時，正常的角膜反光位置應該是？",
+   "choices": [
+    "瞳孔中心略偏鼻側（0～+1.5 mm），雙眼對稱＝正 angle kappa",
+    "瞳孔中心略偏顳側＝正 angle kappa",
+    "正好在瞳孔正中央，任何偏移都異常",
+    "偏鼻側 3 mm 以上"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：正常為雙眼相等、略偏**鼻側**＝positive angle kappa；反光偏**顳側**＝negative angle kappa。記錄 mm 與穩定性。"
+   ],
+   "tags": [
+    "Angle kappa"
+   ],
+   "level": 2
+  },
+  {
+   "n": 3,
+   "type": "single",
+   "stem": "內斜視（esotropia）眼的角膜反光會偏向哪一側？",
+   "choices": [
+    "顳側",
+    "鼻側",
+    "上方",
+    "正中央"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A 顳側**：眼睛往鼻側偏，反光就落在角膜的顳側（angle kappa 呈負）。外斜視則反之。"
+   ],
+   "tags": [
+    "Hirschberg test",
+    "斜視"
+   ],
+   "level": 2
+  },
+  {
+   "n": 4,
+   "type": "single",
+   "stem": "Hirschberg test 觀察的是哪一個 Purkinje 影像？反光偏移 1 mm 約相當於多少稜鏡度？",
+   "choices": [
+    "第一 Purkinje 影像；約 15～22 Δ",
+    "第四 Purkinje 影像；約 5 Δ",
+    "第二 Purkinje 影像；約 1 Δ",
+    "第一 Purkinje 影像；約 50 Δ"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：雙眼同時注視筆燈，看角膜前表面反光（1st Purkinje image）是否對稱；1 mm 差約 15～22 Δ（講義第 4 頁）。",
+    "🧑‍🏫 12/16 複習：「我們有講到的 Hirschberg 檢查，什麼是 Purkinje image」（視光學1216 00:00:00）。"
+   ],
+   "tags": [
+    "Hirschberg test",
+    "Purkinje 影像"
+   ],
+   "level": 2
+  },
+  {
+   "n": 5,
+   "type": "single",
+   "stem": "Krimsky test 的作法與注意事項，下列何者正確？",
+   "choices": [
+    "用稜鏡把斜視眼的角膜反光移到與注視眼對稱的位置，判讀要在 2～3 秒內以免稜鏡適應",
+    "用遮眼板交替遮蓋，看眼睛移動",
+    "用眼底鏡看紅反射亮度",
+    "在全暗中用檢影鏡測屈光"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：Krimsky 用稜鏡量偏斜角；動作要快（<2～3 秒）避免稜鏡適應。B 是遮蓋測試，C 是 Brückner，D 是 Mohindra。"
+   ],
+   "tags": [
+    "Krimsky test"
+   ],
+   "level": 2
+  },
+  {
+   "n": 6,
+   "type": "single",
+   "stem": "Brückner test 的標準設定，下列何者正確？",
+   "choices": [
+    "病人不散瞳、戴原矯正，室內昏暗；直接眼底鏡最大光圈、距離 100 cm、加 +1.00 D 看清瞳孔",
+    "病人散瞳，距離 33 cm，用最小光圈",
+    "明亮室內，用裂隙燈",
+    "距離 6 m，用投影視標"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**（講義第 5 頁）。",
+    "🧑‍🏫 12/16 複習：「用眼底鏡……在 100 公分、一公尺處，用大的光圈讓它照亮兩隻眼睛」（視光學1216 00:00:45–00:02:20）。"
+   ],
+   "tags": [
+    "Brückner test"
+   ],
+   "level": 2
+  },
+  {
+   "n": 7,
+   "type": "single",
+   "stem": "Brückner test 若右眼的紅反射比左眼「亮」，最直接的意義是？",
+   "choices": [
+    "右眼沒有在注視（可能斜視）",
+    "右眼正常注視",
+    "左眼白內障一定是唯一原因",
+    "雙眼都正常"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：OD > OS 亮＝OD 非注視眼（斜視）。",
+    "其他會造成不對稱的原因：雙眼屈光不等、瞳孔不等大、介質混濁、後極部異常。",
+    "🧑‍🏫 斜視眼反光較亮可協助判讀（視光學3 00:04:50–00:05:28）。"
+   ],
+   "tags": [
+    "Brückner test"
+   ],
+   "level": 2
+  },
+  {
+   "n": 8,
+   "type": "single",
+   "stem": "偏心注視（eccentric fixation）最常與哪一種狀況相關？如何測量？",
+   "choices": [
+    "弱視；用直接眼底鏡的 visuoscope 視標",
+    "青光眼；用視野計",
+    "白內障；用裂隙燈",
+    "乾眼；用螢光染色"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：測 angle kappa 時雙眼不相等，可能一眼不是用中心小凹注視＝偏心注視，與弱視相關；用 visuoscope 視標測，記錄如「OD：3Δ nasal EF；OS：central fixation」。3 歲以下可用 streak 視標。",
+    "🧑‍🏫 老師示範用眼底鏡視標測偏心固視（視光學1209 1 00:04:15–00:05:39）。"
+   ],
+   "tags": [
+    "偏心注視"
+   ],
+   "level": 2
+  },
+  {
+   "n": 9,
+   "type": "single",
+   "stem": "Mohindra 檢影法的條件與修正值，依講義何者正確？",
+   "choices": [
+    "全暗、工作距離 50 cm；原始修正 1.25 D，新版嬰兒 0.75 D、兒童 1.00 D",
+    "明室、6 m，扣 2.00 D",
+    "全暗、1 m，扣 1.00 D",
+    "全暗、50 cm，只扣工作鏡 2.00 D"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：Mohindra＝暗室近距離檢影，用來控制調節；原始修正 1.25 D（工作鏡 2.00 D 減掉暗中的張力性調節約 0.75 D）；新修正係數嬰兒 0.75 D～兒童 1.00 D；AOA 建議用於 0～3 歲。",
+    "🧑‍🏫 12/16 複習：「你不是扣了 2D，你反而是扣了 1.25D」（視光學1216 00:05:26–00:06:27）；錄音中新生兒／幼童數字辨識不清，以講義為準。"
+   ],
+   "tags": [
+    "Mohindra 檢影"
+   ],
+   "level": 2
+  },
+  {
+   "n": 10,
+   "type": "single",
+   "stem": "Humphrey 24-2 視野程式的檢查範圍特色是？",
+   "choices": [
+    "上下與顳側測到 24°，只有鼻側延伸到 30°，用來找青光眼的 nasal step",
+    "全部方向都測到 60°",
+    "只測中央 10°",
+    "只測鼻側"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：24-2 針對青光眼；鼻側延伸到 30° 以抓 nasal step；縮小範圍以減少疲勞、提高可信度。30-2 各方向 30°；10-2 中央 10°。",
+    "🧑‍🏫 12/16 複習（視光學1216 00:09:36–00:14:52）；下方神經纖維先受損→視野上方 nasal step。"
+   ],
+   "tags": [
+    "Humphrey 24-2",
+    "nasal step"
+   ],
+   "level": 2
+  },
+  {
+   "n": 11,
+   "type": "single",
+   "stem": "依 Köllner 法則，視神經或視網膜內層病變造成的後天色覺缺陷，較常是哪一型？",
+   "choices": [
+    "紅綠色覺缺陷",
+    "藍黃色覺缺陷",
+    "全色盲",
+    "不會影響色覺"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A 紅綠**：視神經與視網膜內層→紅綠；視網膜外層與介質病變→藍黃。",
+    "🧑‍🏫 12/16 Jeopardy 第一題就是這題（視光學1216 00:26:23 起；當場答案辨識不清，依 Köllner 法則作答）。"
+   ],
+   "tags": [
+    "Köllner 法則",
+    "色覺"
+   ],
+   "level": 2
+  },
+  {
+   "n": 12,
+   "type": "single",
+   "stem": "燈籠測試（Lantern test）的特色是？",
+   "choices": [
+    "由鐵路公司發展、模擬交通號誌燈，在約 20 英尺暗室中辨認燈色",
+    "用色板排列色相",
+    "用假同色表數字",
+    "用 anomaloscope 調配黃光"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：職業篩檢用（鐵路、航海、航空），模擬紅綠燈號。",
+    "🧑‍🏫 12/16 期末單字複習（視光學1216 01:16:28–01:18:14）。"
+   ],
+   "tags": [
+    "Lantern test",
+    "色覺"
+   ],
+   "level": 2
+  },
+  {
+   "n": 13,
+   "type": "single",
+   "stem": "Parks 三步驟（Parks three-step test）的適用條件是？",
+   "choices": [
+    "只用在單一一條垂直作用（斜向作用）眼外肌麻痺",
+    "多條眼外肌同時麻痺",
+    "限制性斜視",
+    "水平斜視"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：步驟：①正前方 cover test 看哪眼上斜；②左右轉頭／注視看哪邊偏較多；③頭歪向左右看哪邊較大；三步都圈到的那條肌肉就是答案。多條肌肉或限制性病變就不能用。",
+    "🧑‍🏫 12/9（視光學1209 2 00:05:00–00:05:20）與 12/16 複習（視光學1216 01:20:53–01:24:26）都強調。"
+   ],
+   "tags": [
+    "Parks 三步驟"
+   ],
+   "level": 2
+  },
+  {
+   "n": 14,
+   "type": "single",
+   "stem": "單邊遮蓋測試（unilateral cover test）發現 tropia 時，需要描述哪三個特性？",
+   "choices": [
+    "frequency（頻率）、laterality（哪一眼）、direction（方向）",
+    "大小、顏色、亮度",
+    "速度、潛伏期、振幅",
+    "視力、屈光、瞳孔"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：頻率（恆常／間歇）、側別（單眼、交替）、方向（eso／exo／hyper／hypo…）。",
+    "🧑‍🏫 12/16 Jeopardy 題（視光學1216 00:36:51）；期末單字表也列 frequency/laterality/direction。"
+   ],
+   "tags": [
+    "遮蓋測試"
+   ],
+   "level": 2
+  },
+  {
+   "n": 15,
+   "type": "single",
+   "stem": "用鐘錶盤（clock dial）做散光檢查，患者說 3 點–9 點方向的線最清楚，依「30 法則」負散光軸約在？",
+   "choices": [
+    "90°",
+    "30°",
+    "180°",
+    "45°"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：30 法則＝最清楚那條線的較小鐘點數 × 30。3 × 30 = 90 → 負散光軸 90°。",
+    "🧑‍🏫 12/16 Jeopardy 有一題是患者說 10 點鐘最清楚的換算（視光學1216 01:02:06 起），當場數字辨識不清。"
+   ],
+   "tags": [
+    "鐘錶盤",
+    "30 法則"
+   ],
+   "level": 2
+  },
+  {
+   "n": 16,
+   "type": "single",
+   "stem": "Sherrington 定律指的是？",
+   "choices": [
+    "同一眼的主動肌收縮時，其拮抗肌等量放鬆（交互神經支配）",
+    "兩眼共軛肌接受相等的神經支配",
+    "雙眼視差",
+    "調節與聚合的連動"
+   ],
+   "answer": "A",
+   "explain": [
+    "**A**：Sherrington＝同眼主動肌／拮抗肌的交互抑制；**B** 是 Hering 定律（兩眼共軛肌等量支配）。",
+    "期末單字表同時列 Sherrington's law 與 Hering's law。"
+   ],
+   "tags": [
+    "Sherrington 定律",
+    "Hering 定律"
+   ],
+   "level": 2
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "schema": "xd-learn/1",
+ "id": "optlab2-stereo-amsler",
+ "subject": "optometry",
+ "banks": [
+  "optlab2-stereo-amsler-q"
+ ],
+ "path": [
+  "115 大二上",
+  "視光學實驗（二）",
+  "立體視與 Amsler 方格（12/1）"
+ ],
+ "unit": "視光學實驗（二）",
+ "title": "立體視檢查與 Amsler 方格（12/1 實驗課）",
+ "desc": "五種立體視檢查與用哪種眼鏡、Butterfly-S 步驟、秒角紀錄與期望值；Amsler 方格的設定、問法與紀錄寫法。",
+ "level": 1,
+ "minutes": 15,
+ "order": 211,
+ "source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal）；本次無此堂課錄音。詳解自編。",
+ "tags": [
+  "立體視",
+  "Amsler",
+  "視光學實驗"
+ ],
+ "lessons": [
+  {
+   "id": "s1",
+   "title": "立體視檢查：工具、步驟與紀錄",
+   "pace": "free",
+   "teaches": [
+    "立體視檢查",
+    "立體視紀錄"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "評估雙眼合作感知深度的能力",
+     "body": [
+      "> [!big] 立體視一定要「雙眼」、明亮照明、近距離 40 cm。",
+      "",
+      "本單元依 12/1 視光學實驗講義整理（本次沒有這堂課的錄音，無 🧑‍🏫 標記）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "五種常用立體視檢查",
+     "body": [
+      "> [!big] Frisby、Lang 不用眼鏡；TNO 用紅綠眼鏡；Titmus、Randot 用偏光眼鏡。",
+      "[[img]]",
+      "| 檢查 | 眼鏡 |",
+      "|---|---|",
+      "| Frisby stereotest | 不需要 |",
+      "| Lang stereotest | 不需要 |",
+      "| TNO | **紅綠眼鏡** |",
+      "| Wirt／Titmus／Stereo Fly | 偏光眼鏡 |",
+      "| Randot | 偏光眼鏡 |"
+     ],
+     "img": [
+      "img/learn/optometry/optlab2/stereo-amsler/p05.jpg",
+      "img/learn/optometry/optlab2/stereo-amsler/p08.jpg"
+     ],
+     "img_source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal） 第 5、8 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Titmus（Stereo Fly）需要哪種眼鏡？",
+     "choices": [
+      "偏光眼鏡",
+      "紅綠眼鏡",
+      "不需要",
+      "針孔眼鏡"
+     ],
+     "answer": 0,
+     "hint": "和 Randot 同一類。",
+     "explain": "Titmus、Randot 用偏光眼鏡；TNO 用紅綠眼鏡。"
+    },
+    {
+     "type": "card",
+     "title": "步驟與紀錄（以 Butterfly-S 為例）",
+     "body": [
+      "> [!big] 由大到小看秒角，連錯 2 個就記上一個答對的。",
+      "1. 戴近用矯正，檢查本 40 cm（最遠 75 cm）；照明 100 lux 以上（500～600 lux 佳），光從病人後方或上方照視標。",
+      "2. 先看 random butterfly（粗略立體視），可上下翻轉確認。",
+      "3. 再看 circle patterns，由秒角最大往小；連續錯 2 個→記上一個正確秒角。",
+      "4. 看不出圓圈時改看動物／Lea 符號（小朋友適用）。",
+      "- 紀錄：**Stereo at N sc／cc 秒角, 品牌**；例 Stereo at N sc 40 arcsec, Titmus。完全沒有→No stereo。",
+      "- 期望值：成人約 **20 arcsec**；不同測試本結果不可互相比較。"
+     ],
+     "img": [
+      "img/learn/optometry/optlab2/stereo-amsler/p15.jpg",
+      "img/learn/optometry/optlab2/stereo-amsler/p16.jpg"
+     ],
+     "img_source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal） 第 15、16 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "病人戴眼鏡做 Randot butterfly 立體視，最後答對 20 秒角，應記錄？",
+     "choices": [
+      "Stereo at N cc 20 arcsec, Randot butterfly",
+      "Stereo at N sc 20 arcsec",
+      "Stereo 20/20",
+      "Randot WNL"
+     ],
+     "answer": 0,
+     "hint": "有矯正寫 cc，還要寫品牌。",
+     "explain": "Stereo at N cc 20 arcsec, Randot butterfly。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：立體視",
+     "qids": [
+      "optlab2-stereo-amsler-q-1",
+      "optlab2-stereo-amsler-q-2",
+      "optlab2-stereo-amsler-q-3",
+      "optlab2-stereo-amsler-q-4",
+      "optlab2-stereo-amsler-q-5",
+      "optlab2-stereo-amsler-q-6"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Frisby、Lang 不用眼鏡；TNO 紅綠；Titmus、Randot 偏光",
+      "雙眼、明亮、40 cm",
+      "連錯 2 個記上一個秒角",
+      "成人約 20 arcsec"
+     ],
+     "flash": [
+      {
+       "front": "TNO 立體視用什麼眼鏡？",
+       "back": "紅綠眼鏡"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Amsler 方格：黃斑部自我檢查",
+   "pace": "free",
+   "teaches": [
+    "Amsler 方格",
+    "Amsler 紀錄"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "看線條有沒有彎、缺、黑影",
+     "body": [
+      "> [!big] Amsler 方格＝單眼、30 cm、注視中央黑點。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "設定、步驟與問法",
+     "body": [
+      "> [!big] 一次一眼，看著中央黑點，回答四周格線的樣子。",
+      "[[img]]",
+      "- 明亮室內、30 cm、戴近用矯正；遮好不測的眼（遮眼棒消毒）。",
+      "- 先測右眼（或視力較好的眼），再換左眼。",
+      "- 四個問題：看得到四個角嗎？有線條不見或洞嗎？線條是直的嗎？小方格一樣大嗎？"
+     ],
+     "img": [
+      "img/learn/optometry/optlab2/stereo-amsler/p20.jpg",
+      "img/learn/optometry/optlab2/stereo-amsler/p21.jpg"
+     ],
+     "img_source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal） 第 20、21 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Amsler 方格檢查距離與用眼方式是？",
+     "choices": [
+      "30 cm、單眼",
+      "40 cm、雙眼",
+      "6 m、單眼",
+      "1 m、雙眼"
+     ],
+     "answer": 0,
+     "hint": "和立體視剛好相反：這裡一次一眼。",
+     "explain": "Amsler：單眼、30 cm。"
+    },
+    {
+     "type": "card",
+     "title": "紀錄",
+     "body": [
+      "> [!big] 正常寫 WNL；異常要寫出並畫出位置。",
+      "[[img]]",
+      "- Amsler OD WNL / OS WNL",
+      "- Amsler OD WNL，OS upper left corner not seen（左上角看不到）",
+      "- Amsler OD lines wavy centrally（中央線條彎曲）",
+      "- OS scotoma 2–5° to left, 3° above and below fixation（往左 2～5°、注視點上下各 3° 的盲區）",
+      "- 方格每格約 1°，全圖約中央 10°。"
+     ],
+     "img": [
+      "img/learn/optometry/optlab2/stereo-amsler/p22.jpg",
+      "img/learn/optometry/optlab2/stereo-amsler/p23.jpg"
+     ],
+     "img_source": "視光學實驗（二）講義〈Stereopsis / Amsler Grid〉（呂婉榕老師，2026/12/1，portal） 第 22、23 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Amsler 方格看到中央線條彎曲，最需要懷疑哪裡的問題？",
+     "choices": [
+      "黃斑部",
+      "周邊視網膜",
+      "角膜",
+      "水晶體"
+     ],
+     "answer": 0,
+     "hint": "中央視力最重要的區域。",
+     "explain": "線條變形（metamorphopsia）是黃斑部病變的典型表現。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：Amsler",
+     "qids": [
+      "optlab2-stereo-amsler-q-7",
+      "optlab2-stereo-amsler-q-8",
+      "optlab2-stereo-amsler-q-9"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Amsler：單眼、30 cm、看中央黑點",
+      "正常 WNL；異常寫位置與度數"
+     ],
+     "flash": [
+      {
+       "front": "Amsler 正常紀錄",
+       "back": "Amsler OD WNL / OS WNL"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

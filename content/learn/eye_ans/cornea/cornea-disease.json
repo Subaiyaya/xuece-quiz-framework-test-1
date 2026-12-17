@@ -1,0 +1,799 @@
+{
+ "schema": "xd-learn/1",
+ "id": "cornea-disease",
+ "subject": "eye_ans",
+ "banks": [
+  "cornea-disease-q"
+ ],
+ "path": [
+  "115 大二上",
+  "角膜",
+  "角膜症狀與疾病（12/14）"
+ ],
+ "unit": "角膜",
+ "title": "角膜症狀與疾病（12/14 方醫師）",
+ "desc": "講義〈Corneal Signs and Diseases〉＋12/14 兩節課錄音：構造與染色、表層病變、PEDAL 與深層病變、各種沉積環、四類感染性角膜炎、Fuchs 與圓錐角膜；每頁附 ⭐考 與老師原話時間碼，最後是講義小試身手 8 題。",
+ "level": 2,
+ "minutes": 45,
+ "order": 14,
+ "source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）；12/14 錄音兩段（檔名 眼解剖121402＝第一節、眼解剖121401＝第二節；Turbo 轉錄＋重轉拼接，詞彙級校訂，🧑‍🏫 出處寫作「檔名 時間碼」）。小試身手 1–8 答案依老師課末講解；其餘自編題詳解依講義與教科書，未經醫學審稿。",
+ "tags": [
+  "角膜疾病",
+  "角膜炎",
+  "圓錐角膜",
+  "Fuchs",
+  "PEDAL"
+ ],
+ "lessons": [
+  {
+   "id": "s1",
+   "title": "角膜構造快速複習與裂隙燈、染色",
+   "pace": "free",
+   "teaches": [
+    "角膜屈光力",
+    "內皮細胞",
+    "內皮細胞密度",
+    "螢光素染色",
+    "rose bengal",
+    "Descemet 膜",
+    "descemetocele"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "先複習構造，疾病才有「位置」可以講",
+     "body": [
+      "> [!big] 方醫師：疾病一律用「位置（哪一層）＋病因」來分類。",
+      "",
+      "這堂（12/14）由方怡謨醫師上〈角膜症狀與疾病〉。第一節先複習角膜構造，再介紹裂隙燈與兩種染色；第二節講各種病變。",
+      "",
+      "> [!key] 本單元的 🧑‍🏫 都出自 12/14 錄音的校訂逐字稿（眼解剖121402（12/14 第一節）、眼解剖121401（12/14 第二節））。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "屈光與透明：一定要記的數字",
+     "body": [
+      "> [!big] 角膜屈光力約 40～48 D，佔全眼 2/3～3/4。",
+      "[[img]]",
+      "| 項目 | 數字 |",
+      "|---|---|",
+      "| 前表面 | 橫橢圓 11.7 × 10.6 mm；曲率半徑 7.8 mm |",
+      "| 後表面 | 圓形 11.7 mm；曲率半徑 6.5 mm（講義第 6 頁；第 3 頁寫 6.8，老師兩個都說過，**待確認**） |",
+      "| 厚度 | 中央約 520～540 µm 最薄；周邊可到 600～670 µm |",
+      "| 折射率 | 空氣 1、角膜 1.376、房水 1.336、水晶體約 1.40 |",
+      "- 透明的五個原因：基質層板排列整齊、淚膜與上皮、**無血管**、神經**無髓鞘**、含水量恆定。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 角膜屈光力 2/3～3/4：「這個真的大家要記得」（眼解剖121402（12/14 第一節） 00:00:32）",
+      "⭐考 🧑‍🏫 角膜透明的機制：「期中考我也有考」（眼解剖121402（12/14 第一節） 00:01:38–00:02:51）",
+      "⭐考 前橫橢圓、後圓形；前 7.8、後 6.5（眼解剖121402（12/14 第一節） 00:03:12–00:04:44）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p03.jpg",
+      "img/learn/eye_ans/cornea-disease/p04.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 3、4 頁"
+    },
+    {
+     "type": "card",
+     "title": "五層裡的臨床重點",
+     "body": [
+      "> [!big] 上皮會再生；鮑曼氏膜不會；Descemet 會再生；內皮不會再生。",
+      "- 上皮：24～48 小時再生；細胞間 desmosome、與基底膜間 **hemidesmosome**（固定不好→復發性角膜上皮剝落）。",
+      "- 鮑曼氏膜：無細胞、**不能再生**。",
+      "- 基質：約 90% 厚度；前 1/3 層板斜向交織（強韌）、後 2/3 平行（水腫時能撐開）。",
+      "- **Descemet 膜**（Descemet's membrane）：內皮的基底膜，最強韌、可再生、隨年齡變厚（第 IV、VIII 型膠原）；角膜融掉最後剩它＝descemetocele。",
+      "- **內皮細胞**：六角形、不能再生、主動把水打出；掉了由旁邊細胞變大、變形補位（polymegathism、pleomorphism）。",
+      "- **內皮細胞密度**：新生兒 3000～4000、成人約 2500 cells/mm²；低於約 1000 不宜開刀。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 內皮細胞「非常非常重要」，數目「一定要記」（眼解剖121402（12/14 第一節） 00:12:01–00:16:34）",
+      "⭐考 🧑‍🏫 hemidesmosome 很重要（眼解剖121402（12/14 第一節） 00:06:19–00:07:52）"
+     ],
+     "img": "img/learn/eye_ans/cornea-disease/p18.jpg",
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 18 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "角膜五層中，哪兩層「不能再生」？",
+     "choices": [
+      "上皮與基質",
+      "鮑曼氏膜與內皮細胞層",
+      "上皮與 Descemet 膜",
+      "Descemet 膜與內皮"
+     ],
+     "answer": 1,
+     "hint": "想想哪兩層老師說「不會再生」。",
+     "explain": "鮑曼氏膜不能再生（受傷留疤）；內皮細胞不能再生（只能變大補位）。上皮會再生，Descemet 膜也可再生。"
+    },
+    {
+     "type": "card",
+     "title": "裂隙燈與兩種染色",
+     "body": [
+      "> [!big] 裂隙燈（biomicroscope）判斷病變在哪一層；fluorescein 最常用。",
+      "[[img]]",
+      "| | fluorescein 螢光素 | rose bengal |",
+      "|---|---|---|",
+      "| 染什麼 | 上皮**缺損**的空隙 | 失去活性、缺黏液保護、病毒感染的**細胞** |",
+      "| 看法 | 鈷藍光下綠色螢光 | 紅色 |",
+      "| 感受 | 幾乎無刺激 | 刺激、燒灼感 |",
+      "| 用途 | 破皮、潰瘍、BUT、隱形眼鏡配適 | 乾眼、HSV 潰瘍邊緣 |",
+      "- 裂隙燈用 specular reflection 可看到內皮細胞與 cornea guttata。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 fluorescein 與 rose bengal 比較（眼解剖121402（12/14 第一節） 00:20:42–00:24:18）；老師「到目前為止還沒有用過 rose bengal」"
+     ],
+     "img": "img/learn/eye_ans/cornea-disease/p24.jpg",
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 24 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "想看角膜上皮哪裡破皮，臨床最常用、幾乎沒有刺激性的染劑是？",
+     "choices": [
+      "fluorescein（螢光素）",
+      "rose bengal",
+      "台盼藍",
+      "吲哚青綠"
+     ],
+     "answer": 0,
+     "hint": "它在藍光下發綠色螢光。",
+     "explain": "fluorescein 染在上皮缺損處，藍光下呈綠色；rose bengal 刺激性強、較少用。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：構造與檢查",
+     "qids": [
+      "cornea-disease-q-22",
+      "cornea-disease-q-18",
+      "cornea-disease-q-17",
+      "cornea-disease-q-23",
+      "cornea-disease-q-24"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "角膜 40～48 D、佔 2/3～3/4",
+      "前 7.8／後 6.5 mm；中央最薄",
+      "鮑曼氏膜與內皮不能再生；Descemet 可再生、會變厚",
+      "成人內皮約 2500 cells/mm²，<1000 不宜開刀",
+      "fluorescein 染缺損、rose bengal 染失活細胞"
+     ],
+     "flash": [
+      {
+       "front": "成人角膜內皮細胞密度？",
+       "back": "約 2500 cells/mm²（<1000 不宜開刀）"
+      },
+      {
+       "front": "fluorescein 與 rose bengal 誰刺激性強？",
+       "back": "rose bengal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "表層病變：點狀糜爛、復發性剝落、絲狀物",
+   "pace": "free",
+   "teaches": [
+    "點狀上皮糜爛",
+    "復發性角膜上皮剝落",
+    "hemidesmosome"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "表層＝上皮出問題",
+     "body": [
+      "> [!big] 表層病變看「位置」推病因：螢光染在哪裡，原因就在哪裡。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "點狀上皮糜爛（PEE）的位置",
+     "body": [
+      "> [!big] 上方、瞼裂區、下方、全面、中央，各有常見原因。",
+      "[[img]]",
+      "| 位置 | 常見原因 |",
+      "|---|---|",
+      "| 上方 | 春季角結膜炎（VKC）、披衣菌、SLK |",
+      "| 瞼裂區（中間橫帶） | 乾眼、紫外線、暴露 |",
+      "| 下方 | 慢性瞼緣炎、兔眼、倒睫、眼瞼內翻 |",
+      "| 全面 | 病毒或細菌性結膜炎、藥水毒性 |",
+      "| 中央 | 長期配戴隱形眼鏡 |",
+      "- PEE 染 fluorescein、不染 rose bengal；點狀上皮角膜炎（PEK）是病毒感染的標誌，染 rose bengal。",
+      "- 紫外線角膜病變（電焊）：暴露後約 **6 小時**才劇痛。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 用螢光染色看破皮位置推病因（眼解剖121402（12/14 第一節） 00:26:50–00:30:51）"
+     ],
+     "img": "img/learn/eye_ans/cornea-disease/p28.jpg",
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 28 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "病人的點狀上皮糜爛集中在角膜「上方」，較可能的原因是？",
+     "choices": [
+      "春季角結膜炎或 SLK",
+      "倒睫",
+      "乾眼",
+      "長期配戴隱形眼鏡"
+     ],
+     "answer": 0,
+     "hint": "上方是上眼瞼蓋住的區域，和過敏、SLK 有關。",
+     "explain": "上方：VKC、披衣菌、SLK；倒睫在下方；乾眼在瞼裂區；隱形眼鏡在中央。"
+    },
+    {
+     "type": "card",
+     "title": "復發性角膜上皮剝落（recurrent corneal erosion）",
+     "body": [
+      "> [!big] 早上一睜眼就痛＝hemidesmosome 沒長好。",
+      "[[img]]",
+      "- 常有舊的銳利刮傷史（紙張、指甲）；上皮長好了但「地基」沒做好。",
+      "- 睡醒睜眼的剪力把上皮刮掉→痛、流淚，流淚潤滑後好一點。",
+      "- 治療：急性期加壓包眼＋抗生素藥膏；之後**睡前點潤滑藥膏約三個月**；難治：治療性隱形眼鏡、前基質穿刺、PTK（準分子雷射磨平再讓上皮重長）。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 「最重要的是 hemidesmosome 的問題」（眼解剖121402（12/14 第一節） 00:34:55–00:37:00）"
+     ],
+     "img": "img/learn/eye_ans/cornea-disease/p33.jpg",
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 33 頁"
+    },
+    {
+     "type": "card",
+     "title": "其他表層徵象",
+     "body": [
+      "> [!big] 上皮水腫、絲狀物、血管翳與表層新生血管。",
+      "- 上皮水腫：內皮失代償或急性高眼壓（急性青光眼）。",
+      "- 絲狀物（filaments）：一端黏在上皮、隨眨眼擺動的黏液絲；乾眼、SLK、中風病人；用鑷子夾除＋人工淚液。",
+      "- 血管翳（pannus）：從角膜緣長入的纖維血管組織；表層新生血管常見於長期隱形眼鏡缺氧。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 角膜水腫：內皮細胞數不足、急性高眼壓（眼解剖121402（12/14 第一節） 00:42:37–00:43:38）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p39.jpg",
+      "img/learn/eye_ans/cornea-disease/p41.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 39、41 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "角膜水腫最主要的兩大原因是？",
+     "choices": [
+      "內皮細胞數目不足、急性高眼壓",
+      "鮑曼氏膜破裂、乾眼",
+      "淚膜油脂不足、倒睫",
+      "結膜發炎、過敏"
+     ],
+     "answer": 0,
+     "hint": "誰負責把角膜的水打出去？還有什麼會把水「壓」進角膜？",
+     "explain": "內皮細胞負責把水打出；眼壓突然很高也會把水壓進角膜。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：表層病變",
+     "qids": [
+      "cornea-disease-q-20",
+      "cornea-disease-q-19",
+      "cornea-disease-q-3"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "PEE 看位置推原因",
+      "復發性剝落＝早上睜眼痛＝hemidesmosome",
+      "角膜水腫：內皮不足、急性高眼壓"
+     ],
+     "flash": [
+      {
+       "front": "早上睜眼就痛、流淚後好一點",
+       "back": "復發性角膜上皮剝落（hemidesmosome 附著不良）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "深層病變與沉積：PEDAL、Descemet、各種環",
+   "pace": "free",
+   "teaches": [
+    "PEDAL",
+    "感染性浸潤",
+    "前房蓄膿",
+    "自體免疫角膜炎",
+    "Fleischer ring",
+    "Kayser-Fleischer ring",
+    "帶狀角膜病變",
+    "渦狀角膜病變",
+    "翼狀胬肉",
+    "暴露性角膜病變",
+    "神經營養性角膜炎",
+    "Descemet 膜",
+    "descemetocele"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "深層＝基質、Descemet 膜",
+     "body": [
+      "> [!big] 看到白白的浸潤，第一個問題：感染還是不是感染？",
+      "",
+      "判斷錯就治錯：感染要抗生素，免疫要壓免疫反應。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "PEDAL：感染性 vs 非感染性",
+     "body": [
+      "> [!big] Pain、Epithelial defect、Discharge、Anterior chamber reaction、Location",
+      "[[img]]",
+      "| | 感染性 | 非感染性（免疫） |",
+      "|---|---|---|",
+      "| 痛 | 很痛 | 較不痛 |",
+      "| 上皮缺損 | 常有、較大 | 較少 |",
+      "| 分泌物 | 膿性 | 黏液性 |",
+      "| 數目 | 單一、單側 | 多發、常雙側 |",
+      "| 前房反應 | 嚴重 | 輕 |",
+      "| 位置 | 偏**中央** | 偏**周邊**（靠角膜緣血管） |",
+      "- 前房蓄膿是白血球，通常無菌；培養要刮潰瘍**邊緣**。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 臨床最重要的決策是分辨感染或非感染（眼解剖121401（12/14 第二節） 00:01:04–00:05:45）",
+      "⭐考 🧑‍🏫 「又講到一個重點」：感染偏中央、免疫偏周邊（眼解剖121401（12/14 第二節） 00:31:19）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p44.jpg",
+      "img/learn/eye_ans/cornea-disease/p46.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 44、46 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "角膜浸潤若「多發、雙側、偏周邊、較不痛」，比較傾向？",
+     "choices": [
+      "非感染性（免疫性）",
+      "細菌感染",
+      "黴菌感染",
+      "棘阿米巴"
+     ],
+     "answer": 0,
+     "hint": "周邊靠近角膜緣血管，免疫細胞從那裡來。",
+     "explain": "免疫性浸潤多發、雙側、周邊；感染性單一、單側、中央、很痛。"
+    },
+    {
+     "type": "card",
+     "title": "Descemet 膜的三種病變",
+     "body": [
+      "> [!big] 破裂、皺褶、descemetocele。",
+      "[[img]]",
+      "- 破裂：圓錐角膜急性水腫（hydrops）、產鉗傷、手術。",
+      "- 皺褶（striate keratopathy）：角膜水腫、手術、低眼壓。",
+      "- descemetocele：角膜整個融掉，只剩 Descemet 膜往前鼓（例：神經營養性角膜炎）。",
+      "- Seidel test：檢查房水是否外漏。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 Descemet 是「眼睛裡面最強韌的部分」（眼解剖121401（12/14 第二節） 00:09:22–00:11:01）"
+     ],
+     "img": "img/learn/eye_ans/cornea-disease/p50.jpg",
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 50 頁"
+    },
+    {
+     "type": "card",
+     "title": "沉積：藥物、老年環、各種環",
+     "body": [
+      "> [!big] 渦狀＝amiodarone；鐵＝Fleischer；銅＝Kayser-Fleischer；鈣＝帶狀角膜病變。",
+      "[[img]]",
+      "| 名稱 | 物質 | 相關 |",
+      "|---|---|---|",
+      "| 渦狀角膜病變 vortex | 藥物 | amiodarone（心律不整）、indomethacin、tamoxifen |",
+      "| 老年環 arcus senilis | 脂肪、膽固醇 | 正常老化、無症狀、不需治療 |",
+      "| Fleischer ring | **鐵** | 圓錐角膜、角膜塑形、屈光手術 |",
+      "| Kayser-Fleischer ring | **銅**（Descemet 膜） | 威爾森氏症 |",
+      "| 帶狀角膜病變 | **鈣** | 副甲狀腺、慢性發炎、洗腎；EDTA 螯合 |"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 「考試就想考」：Fleischer ring 是鐵、Kayser-Fleischer ring 是銅（眼解剖121401（12/14 第二節） 00:15:39–00:16:50）",
+      "⭐考 🧑‍🏫 帶狀角膜病變：「知道是鈣的關係就好」（眼解剖121401（12/14 第二節） 00:36:00）",
+      "⭐考 🧑‍🏫 amiodarone 渦狀沉積（眼解剖121401（12/14 第二節） 00:11:27）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p53.jpg",
+      "img/learn/eye_ans/cornea-disease/p57.jpg",
+      "img/learn/eye_ans/cornea-disease/p58.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 53、57、58 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "威爾森氏症在角膜 Descemet 膜周邊形成的綠棕色環，是哪一種物質？",
+     "choices": [
+      "銅",
+      "鐵",
+      "鈣",
+      "脂肪"
+     ],
+     "answer": 0,
+     "hint": "威爾森氏症是哪一種金屬的代謝異常？",
+     "explain": "Kayser-Fleischer ring＝銅；Fleischer ring＝鐵。"
+    },
+    {
+     "type": "card",
+     "title": "翼狀胬肉、暴露性與神經營養性",
+     "body": [
+      "> [!big] 胬肉與紫外線有關；暴露看眼瞼閉不閉得起來；神經營養看三叉神經。",
+      "[[img]]",
+      "- 翼狀胬肉 pterygium：瞼裂區（常在鼻側）、紫外線；長到視軸要開刀；會造成**散光**；白內障術前先處理才算得準度數。",
+      "- 暴露性角膜病變：兔眼（顏面神經麻痺、中風）、突眼、眼瞼位置異常；甲狀腺→交感興奮→Müller 肌收縮→眼瞼後縮（lid retraction）。",
+      "- 神經營養性角膜炎：**三叉神經**受損→角膜知覺下降、上皮自發破損、難癒合，甚至穿孔。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 翼狀胬肉造成散光（眼解剖121401（12/14 第二節） 00:16:50–00:18:42）",
+      "⭐考 🧑‍🏫 甲狀腺、兔眼（眼解剖121401（12/14 第二節） 00:19:14–00:20:46）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p59.jpg",
+      "img/learn/eye_ans/cornea-disease/p63.jpg",
+      "img/learn/eye_ans/cornea-disease/p64.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 59、63、64 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "嚴重的翼狀胬肉最容易造成哪一種屈光變化？",
+     "choices": [
+      "散光",
+      "近視",
+      "遠視",
+      "老花"
+     ],
+     "answer": 0,
+     "hint": "它會牽拉、壓迫角膜改變形狀。",
+     "explain": "胬肉改變角膜弧度→散光。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：深層病變與沉積",
+     "qids": [
+      "cornea-disease-q-13",
+      "cornea-disease-q-14",
+      "cornea-disease-q-6",
+      "cornea-disease-q-9",
+      "cornea-disease-q-10",
+      "cornea-disease-q-12",
+      "cornea-disease-q-5",
+      "cornea-disease-q-21"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "PEDAL 分感染與否；感染偏中央、免疫偏周邊",
+      "前房蓄膿是無菌白血球",
+      "鐵 Fleischer、銅 Kayser-Fleischer、鈣帶狀",
+      "amiodarone 渦狀沉積",
+      "胬肉→散光；甲狀腺→眼瞼後縮"
+     ],
+     "flash": [
+      {
+       "front": "Fleischer ring vs Kayser-Fleischer ring",
+       "back": "鐵 vs 銅（威爾森氏症）"
+      },
+      {
+       "front": "帶狀角膜病變沉積什麼？",
+       "back": "鈣（EDTA 螯合）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "感染性角膜炎：細菌、病毒、黴菌、原蟲",
+   "pace": "free",
+   "teaches": [
+    "細菌性角膜炎",
+    "單純皰疹角膜炎",
+    "樹枝狀潰瘍",
+    "角膜敏感度",
+    "黴菌性角膜炎",
+    "棘阿米巴角膜炎"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "考試常常在考",
+     "body": [
+      "> [!big] 感染分四類：細菌、病毒、黴菌、原蟲。",
+      "",
+      "🧑‍🏫 老師：「這個考試常常在考……只要記得重點的部分就好」（眼解剖121401（12/14 第二節） 00:22:16）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "細菌性角膜炎",
+     "body": [
+      "> [!big] 隱形眼鏡相關最常見：綠膿桿菌，一天就能整片潰瘍。",
+      "[[img]]",
+      "- 危險因子：隱形眼鏡、慢性眼表疾病、角膜知覺下降。",
+      "- 表現：劇痛、畏光、結膜充血、膿性分泌物、黃白浸潤、前房蓄膿。",
+      "- 看到這麼紅，叫他馬上去看醫生，不要再配鏡。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 最常見綠膿桿菌、進展很快（眼解剖121401（12/14 第二節） 00:23:20–00:25:29）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p66.jpg",
+      "img/learn/eye_ans/cornea-disease/p67.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 66、67 頁"
+    },
+    {
+     "type": "card",
+     "title": "病毒：單純皰疹 vs 帶狀皰疹",
+     "body": [
+      "> [!big] 單純皰疹＝樹枝狀＋terminal bulb；帶狀皰疹＝假樹枝狀、沿皮節。",
+      "[[img]]",
+      "| | 單純皰疹 HSV | 帶狀皰疹 VZV |",
+      "|---|---|---|",
+      "| 潰瘍 | 樹枝狀潰瘍，末端 **terminal bulb** | 假樹枝狀，**沒有** terminal bulb |",
+      "| 皮膚 | 成群水泡 | 沿三叉神經皮節、單側 |",
+      "| 共同點 | 潛伏在三叉神經節、**角膜敏感度下降**、易復發 | 同左 |",
+      "- 可用棉花輕碰測角膜知覺。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 terminal bulb「常常在考試用」（眼解剖121401（12/14 第二節） 00:25:25–00:26:58）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p68.jpg",
+      "img/learn/eye_ans/cornea-disease/p69.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 68、69 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "單純皰疹角膜炎為什麼比較「不痛」、又容易復發？",
+     "choices": [
+      "病毒潛伏在三叉神經節，角膜知覺下降",
+      "病毒只感染內皮",
+      "病毒會被淚液沖掉",
+      "它其實是細菌感染"
+     ],
+     "answer": 0,
+     "hint": "病毒躲在哪裡？神經受影響會怎樣？",
+     "explain": "HSV 潛伏在三叉神經節，免疫力差時再活化；反覆侵犯神經使角膜敏感度下降。"
+    },
+    {
+     "type": "card",
+     "title": "黴菌與棘阿米巴",
+     "body": [
+      "> [!big] 黴菌：植物外傷、羽毛狀、衛星病灶；棘阿米巴：隱形眼鏡＋水、環狀浸潤、痛到不成比例。",
+      "[[img]]",
+      "- 黴菌性角膜炎：灰白潰瘍、羽毛狀邊緣、satellite lesion，進展慢；抗生素無效→刮下送驗。",
+      "- 棘阿米巴角膜炎（原蟲）：隱形眼鏡族游泳、自來水沖鏡片；環狀浸潤、放射狀神經炎；**症狀比外觀嚴重很多**。",
+      "- 過敏：巨大乳突性結膜炎（GPC）、春季角結膜炎的盾狀潰瘍。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 棘阿米巴：「大家注意一下」說了兩次（眼解剖121401（12/14 第二節） 00:29:29–00:30:50）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p70.jpg",
+      "img/learn/eye_ans/cornea-disease/p71.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 70、71 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "隱形眼鏡族游泳後出現環狀浸潤、痛到不成比例，最可能是？",
+     "choices": [
+      "棘阿米巴角膜炎",
+      "單純皰疹角膜炎",
+      "帶狀角膜病變",
+      "老年環"
+     ],
+     "answer": 0,
+     "hint": "原蟲，在水裡。",
+     "explain": "Acanthamoeba：隱形眼鏡＋水，環狀浸潤，劇痛。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：感染性角膜炎",
+     "qids": [
+      "cornea-disease-q-2",
+      "cornea-disease-q-15",
+      "cornea-disease-q-16",
+      "cornea-disease-q-8",
+      "cornea-disease-q-11"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "細菌：綠膿桿菌最常見、進展快",
+      "HSV：terminal bulb、敏感度下降、易復發",
+      "VZV：假樹枝狀、沿皮節",
+      "黴菌：植物外傷、衛星病灶",
+      "棘阿米巴：隱形眼鏡＋水、環狀浸潤、劇痛"
+     ],
+     "flash": [
+      {
+       "front": "樹枝狀潰瘍末端有 terminal bulb",
+       "back": "單純皰疹角膜炎"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "失養症、圓錐角膜與角膜移植",
+   "pace": "free",
+   "teaches": [
+    "Fuchs 內皮失養症",
+    "圓錐角膜",
+    "不規則散光",
+    "角膜膠原交聯"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "先天構造不好與形狀出問題",
+     "body": [
+      "> [!big] Fuchs＝內皮先天不夠；圓錐角膜＝基質撐不住往前凸。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Fuchs 內皮失養症",
+     "body": [
+      "> [!big] cornea guttata、雙側、50～60 歲、女性多；內皮不夠→水腫。",
+      "[[img]]",
+      "- 內皮細胞減少，Descemet 膜分泌物質形成一顆顆凸起（guttata），**Descemet 膜變厚**。",
+      "- 晚期：內皮泵失代償→角膜水腫、大疱性角膜病變。",
+      "- 治療：5% 高張鹽水、降眼壓、治療性隱形眼鏡；最後角膜移植或內皮移植（DMEK）；白內障手術會加速內皮流失。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 「這個就是很重要」（眼解剖121401（12/14 第二節） 00:32:01–00:33:34）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p76.jpg",
+      "img/learn/eye_ans/cornea-disease/p77.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 76、77 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Fuchs 內皮失養症中，Descemet 膜會怎樣？",
+     "choices": [
+      "變厚",
+      "變薄",
+      "消失",
+      "鈣化"
+     ],
+     "answer": 0,
+     "hint": "內皮少了，Descemet 會分泌更多物質。",
+     "explain": "Descemet 膜增厚並有 guttata；講義小試身手第 1 題就考「變薄」是錯的。"
+    },
+    {
+     "type": "card",
+     "title": "圓錐角膜與交聯",
+     "body": [
+      "> [!big] 十幾二十歲開始、不規則散光越來越重；檢影剪刀狀反射；交聯用 UVA。",
+      "[[img]]",
+      "- 中央或旁中央基質變薄、頂點外凸；初期可單眼，最後兩眼。",
+      "- 相關：過敏、異位性皮膚炎、揉眼、唐氏症、Marfan 等；約 10% 有家族史。",
+      "- 徵象：Fleischer ring（鐵）、Munson sign、急性水腫（Descemet 破裂）。",
+      "- 治療：眼鏡或硬式透氧隱形眼鏡；進展中用**角膜膠原交聯**（核黃素＋**UVA**）；失敗才角膜移植。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 「最重要是 UVA 來治療，不要 UVB」（眼解剖121401（12/14 第二節） 00:35:07）",
+      "⭐考 🧑‍🏫 十幾二十歲開始、散光越來越重（眼解剖121401（12/14 第二節） 00:34:05–00:35:35）"
+     ],
+     "img": [
+      "img/learn/eye_ans/cornea-disease/p80.jpg",
+      "img/learn/eye_ans/cornea-disease/p81.jpg"
+     ],
+     "img_source": "方怡謨醫師講義〈Corneal Signs and Diseases〉（portal 眼球解剖生理（二）12/14 上傳，88 頁）第 80、81 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "圓錐角膜檢影時典型看到什麼反射？",
+     "choices": [
+      "剪刀狀反射",
+      "逆動",
+      "順動且很亮",
+      "沒有反射"
+     ],
+     "answer": 0,
+     "hint": "不規則散光讓反射光分成兩片。",
+     "explain": "剪刀狀反射（scissors reflex）；講義第 7 題「逆動反射」是錯的。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：失養症與圓錐角膜",
+     "qids": [
+      "cornea-disease-q-1",
+      "cornea-disease-q-4",
+      "cornea-disease-q-7",
+      "cornea-disease-q-11"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Fuchs：guttata、Descemet 變厚、水腫",
+      "圓錐角膜：青春期、不規則散光、剪刀狀反射",
+      "交聯用 UVA＋核黃素"
+     ],
+     "flash": [
+      {
+       "front": "角膜膠原交聯用什麼光？",
+       "back": "UVA（不是 UVB）＋核黃素"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "講義「小試身手」8 題：老師課末逐題講解",
+   "pace": "free",
+   "steps": [
+    {
+     "type": "intro",
+     "title": "老師課末講過的 8 題",
+     "body": [
+      "> [!big] 講義最後的「小試身手」老師在課末逐題講解（眼解剖121401（12/14 第二節） 00:37:38–00:42:18），題型和期中考一樣是單選。",
+      "",
+      "🧑‍🏫 老師：「期中考我們都有考單選……這次就比較放鬆一點」（眼解剖121402（12/14 第一節） 00:02:51–00:03:12，原稿片段破碎）。"
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "小試身手 1–8",
+     "qids": [
+      "cornea-disease-q-1",
+      "cornea-disease-q-2",
+      "cornea-disease-q-3",
+      "cornea-disease-q-4",
+      "cornea-disease-q-5",
+      "cornea-disease-q-6",
+      "cornea-disease-q-7",
+      "cornea-disease-q-8"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Fuchs：Descemet 變厚（不是變薄）",
+      "隱形眼鏡細菌性潰瘍：綠膿桿菌",
+      "比較不痛：皰疹性",
+      "圓錐角膜：不規則散光、剪刀狀反射、與過敏相關、青春期發病",
+      "胬肉→散光；感染性潰瘍通常有上皮缺損；皰疹易復發"
+     ],
+     "flash": [
+      {
+       "front": "下列何種角膜炎治療好後較易復發？",
+       "back": "單純皰疹角膜炎"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

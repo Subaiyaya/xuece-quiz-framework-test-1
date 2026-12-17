@@ -1,0 +1,560 @@
+{
+ "schema": "xd-learn/1",
+ "id": "optom2-u9-special",
+ "subject": "optometry",
+ "banks": [
+  "optom2-u9-q"
+ ],
+ "path": [
+  "115 大二上",
+  "視光學二",
+  "第09單元 特別初步檢測與期末複習"
+ ],
+ "unit": "第09單元 特別初步檢測與期末複習",
+ "title": "特別初步檢測（Specialized Testing）＋12/16 期末複習",
+ "desc": "Angle kappa、偏心注視、Hirschberg、Krimsky、Brückner、Mohindra 檢影；12/16 期末複習課的視野 24-2、搶答題型、Lantern、Parks 三步驟與期末考形式；期末單字表 47 詞。每頁附 ⭐考 與老師原話時間碼。",
+ "level": 2,
+ "minutes": 35,
+ "order": 209,
+ "source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二））；12/9 上課錄音（視光學1209 1／2，及日期待確認的 視光學3）與 12/16 期末複習錄音（視光學1216，Turbo＋重轉拼接、詞彙級校訂）；期末單字表〈optometry-ii final vocabulary_f26.xlsx〉（portal 12/16）；自編題詳解依講義。搶答題多數答案錄音不清，標「待確認」。",
+ "tags": [
+  "特別初步檢測",
+  "Angle kappa",
+  "Hirschberg",
+  "Brückner",
+  "Mohindra",
+  "期末複習"
+ ],
+ "lessons": [
+  {
+   "id": "s1",
+   "title": "注視測試：Angle kappa、偏心注視、Hirschberg、Krimsky",
+   "pace": "free",
+   "teaches": [
+    "Angle kappa",
+    "Hirschberg test",
+    "Purkinje 影像",
+    "Krimsky test",
+    "偏心注視",
+    "斜視"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "給溝通有困難的病人和孩童用的快速篩檢",
+     "body": [
+      "> [!big] 單眼注視看 angle kappa；雙眼注視看 Hirschberg；量偏斜角用 Krimsky。",
+      "",
+      "12/9 上〈Specialized Testing〉；12/16 期末複習課一開頭又把這些複習一次。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Angle kappa 與單眼注視",
+     "body": [
+      "> [!big] 正常：雙眼對稱、反光略偏鼻側 0～+1.5 mm＝正 angle kappa。",
+      "[[img]]",
+      "- Angle kappa：**視軸**與**瞳孔中心軸**的夾角；單眼注視筆燈（50 cm）時看角膜反光。",
+      "- 反光偏**顳側**＝負 angle kappa。",
+      "- 兩眼 angle kappa 不相等→可能一眼不是用中心小凹注視＝**偏心注視**（與弱視相關），用直接眼底鏡的 visuoscope 視標測；記錄例：OD 3Δ nasal EF、OS central fixation。"
+     ],
+     "exam": [
+      "⭐考? 🧑‍🏫 老師示範用眼底鏡視標測偏心固視（視光學1209 1 00:04:15–00:05:39）",
+      "⭐考 🧑‍🏫 12/16 複習：偏心注視用眼底鏡的 visual target 看中心小凹亮點落在哪（視光學1216 00:02:20–00:03:53）"
+     ],
+     "img": [
+      "img/learn/optometry/optom2/u9/p2.jpg",
+      "img/learn/optometry/optom2/u9/p3.jpg"
+     ],
+     "img_source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二）） 第 2、3 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "測 angle kappa 時，正常的角膜反光應該在？",
+     "choices": [
+      "瞳孔中心略偏鼻側，雙眼對稱",
+      "瞳孔中心略偏顳側",
+      "瞳孔正中央",
+      "雙眼不對稱"
+     ],
+     "answer": 0,
+     "hint": "正常是「正」的 angle kappa。",
+     "explain": "正 angle kappa：略偏鼻側（0～+1.5 mm）、雙眼對稱。"
+    },
+    {
+     "type": "card",
+     "title": "Hirschberg 與 Krimsky",
+     "body": [
+      "> [!big] Hirschberg 看反光對稱；Krimsky 用稜鏡把反光「移回」對稱。",
+      "[[img]]",
+      "- Hirschberg：雙眼注視筆燈，看角膜前表面反光（**第一 Purkinje 影像**）；1 mm 偏移約 15～22 Δ。",
+      "- 內斜視：眼往鼻側偏→反光落在**顳側**；外斜視→反光在鼻側。",
+      "- Krimsky：稜鏡放在眼前，把偏斜眼的反光移到與注視眼對稱；判讀 < 2～3 秒避免稜鏡適應。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 12/16 複習：Hirschberg、Purkinje image、Krimsky 用稜鏡（視光學1216 00:00:00–00:00:45）"
+     ],
+     "img": [
+      "img/learn/optometry/optom2/u9/p4.jpg",
+      "img/learn/optometry/optom2/u9/p5.jpg"
+     ],
+     "img_source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二）） 第 4、5 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Hirschberg test 看到右眼反光落在角膜顳側，較可能是？",
+     "choices": [
+      "右眼內斜視",
+      "右眼外斜視",
+      "右眼上斜視",
+      "正常"
+     ],
+     "answer": 0,
+     "hint": "眼睛往哪邊轉，反光就跑到另一邊。",
+     "explain": "眼往鼻側偏（eso），反光落在顳側。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：注視測試",
+     "qids": [
+      "optom2-u9-q-1",
+      "optom2-u9-q-2",
+      "optom2-u9-q-3",
+      "optom2-u9-q-4",
+      "optom2-u9-q-5",
+      "optom2-u9-q-8"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Angle kappa＝視軸與瞳孔中心軸夾角，正常略偏鼻側",
+      "偏心注視↔弱視，用 visuoscope 測",
+      "Hirschberg 看第一 Purkinje 影像；1 mm≈15～22 Δ",
+      "Krimsky 用稜鏡、要快"
+     ],
+     "flash": [
+      {
+       "front": "Hirschberg 1 mm 偏移約幾稜鏡度？",
+       "back": "約 15～22 Δ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Brückner、Mohindra 與 Purkinje 影像",
+   "pace": "free",
+   "teaches": [
+    "Brückner test",
+    "Mohindra 檢影",
+    "Purkinje 影像"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "用眼底鏡和檢影鏡幫孩子做篩檢",
+     "body": [
+      "> [!big] Brückner 比紅反射亮度；Mohindra 在全暗 50 cm 檢影。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Brückner test",
+     "body": [
+      "> [!big] 直接眼底鏡、最大光圈、100 cm、加 +1.00 D，比較雙眼紅反射亮度。",
+      "[[img]]",
+      "- 病人不散瞳、戴原矯正、室內昏暗，請病人看光。",
+      "- OD = OS：雙眼注視正常；**較亮的那一眼＝非注視眼**（斜視）。",
+      "- 其他造成不對稱：雙眼屈光不等、瞳孔不等大、介質混濁、後極部異常。",
+      "- 判讀瞳孔新月形反光（crescent）的位置可推測屈光不正，要在一公尺以上。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 Brückner 要在一公尺以上判讀新月形反光（視光學3 00:03:23–00:04:12）",
+      "⭐考 🧑‍🏫 斜視眼反光較亮（視光學3 00:04:50–00:05:28）",
+      "⭐考 🧑‍🏫 12/16 複習：100 公分、大光圈照亮兩眼、看光圈對稱（視光學1216 00:00:45–00:02:20）"
+     ],
+     "img": [
+      "img/learn/optometry/optom2/u9/p5.jpg",
+      "img/learn/optometry/optom2/u9/p6.jpg"
+     ],
+     "img_source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二）） 第 5、6 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Brückner test 中，哪一眼的紅反射比較亮，代表那一眼？",
+     "choices": [
+      "沒有在注視（可能斜視）",
+      "注視正常",
+      "一定是近視",
+      "一定是白內障"
+     ],
+     "answer": 0,
+     "hint": "非注視眼反射回來的光不同。",
+     "explain": "較亮的是非注視眼；也要排除屈光不等、瞳孔不等、介質混濁。"
+    },
+    {
+     "type": "card",
+     "title": "Mohindra 檢影",
+     "body": [
+      "> [!big] 全暗、50 cm；原始修正 1.25 D，新版嬰兒 0.75 D～兒童 1.00 D。",
+      "[[img]]",
+      "- 用於嬰幼兒（0～3 歲，AOA 建議），全暗中只看檢影鏡的光，控制調節刺激。",
+      "- 工作鏡 2.00 D（50 cm）減掉暗中的張力性調節約 0.75 D → 原始修正 **1.25 D**。",
+      "- 新修正係數：嬰兒 **0.75 D**、兒童 **1.00 D**。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 Mohindra 在 50 公分，要考慮工作鏡與黑暗下的張力性調節（視光學3 00:09:34–00:11:39）",
+      "⭐考 🧑‍🏫 12/16：「不是扣 2D，反而是扣 1.25D」（視光學1216 00:05:26–00:06:27；錄音中幼兒數字「1.75」應為講義的 1.00 D，待確認）"
+     ],
+     "img": "img/learn/optometry/optom2/u9/p6.jpg",
+     "img_source": "課堂簡報「Specialized Testing」（吳宛儒，2026/12/9，portal 視光學（二）） 第 6 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Mohindra 檢影原始的修正值是多少？",
+     "choices": [
+      "1.25 D",
+      "2.00 D",
+      "0.50 D",
+      "3.00 D"
+     ],
+     "answer": 0,
+     "hint": "50 cm 工作鏡是 2.00 D，再減掉暗中的張力性調節。",
+     "explain": "2.00 − 0.75 = 1.25 D。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：Brückner 與 Mohindra",
+     "qids": [
+      "optom2-u9-q-6",
+      "optom2-u9-q-7",
+      "optom2-u9-q-9"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Brückner：100 cm、大光圈、較亮＝非注視眼",
+      "Mohindra：全暗 50 cm、修正 1.25 D（新：0.75～1.00 D）"
+     ],
+     "flash": [
+      {
+       "front": "Mohindra 新修正係數",
+       "back": "嬰兒 0.75 D、兒童 1.00 D"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "12/16 期末複習課：視野、搶答題型與 Parks",
+   "pace": "free",
+   "teaches": [
+    "Humphrey 24-2",
+    "nasal step",
+    "Köllner 法則",
+    "色覺",
+    "Lantern test",
+    "Parks 三步驟",
+    "遮蓋測試",
+    "鐘錶盤",
+    "30 法則",
+    "Sherrington 定律",
+    "Hering 定律"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "期末考：25 題單選、30 分鐘、仿國考",
+     "body": [
+      "> [!big] 🧑‍🏫 老師：期末考 25 題選擇題、30 分鐘，「有點仿照國考」（視光學1216 01:24:57–01:25:28）。",
+      "",
+      "複習課用 Jeopardy 搶答，五類：注視與其他檢查、其他驗光技術、色覺、遮蓋測試、眼球運動。答案「必須是課堂上講或講義上的」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "視野：Humphrey 24-2 與青光眼",
+     "body": [
+      "> [!big] 24-2：上下與顳側 24°，鼻側延伸到 30°，專抓青光眼的 nasal step。",
+      "- 30-2 各方向 30°（篩檢）；10-2 中央 10°。",
+      "- 測太多點→疲勞→可信度下降，所以縮小不重要的範圍。",
+      "- 視神經**下方**纖維最先受損→視野**上方** nasal step（視野與視網膜上下、左右顛倒）。",
+      "- 判斷左右眼：看盲點在哪一側（12/16 示範的圖是右眼）。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 「之前考試有考到」：視野圖判斷左右眼（視光學1216 00:08:03–00:09:06）",
+      "⭐考 🧑‍🏫 24-2 與 nasal step（視光學1216 00:09:36–00:14:52）"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Humphrey 24-2 為什麼只有鼻側延伸到 30°？",
+     "choices": [
+      "為了抓青光眼早期的 nasal step",
+      "因為鼻側視野最寬",
+      "為了測盲點",
+      "因為顳側不重要"
+     ],
+     "answer": 0,
+     "hint": "青光眼的早期缺損在哪裡？",
+     "explain": "nasal step 出現在鼻側水平線附近，所以鼻側延伸。"
+    },
+    {
+     "type": "card",
+     "title": "搶答題型（可能怎麼考）",
+     "body": [
+      "> [!big] 每一題都是課堂講過的定義或步驟。",
+      "| 類別 | 題目（12/16 搶答） | 重點 |",
+      "|---|---|---|",
+      "| 色覺 | 視網膜內層或視神經病變傾向哪種缺失？ | Köllner 法則：視神經／內層→紅綠；外層／介質→藍黃 |",
+      "| 色覺 | 兩個可測藍黃缺失的檢查 | 例：HRR、D-15／100 hue（**待確認**課堂答案） |",
+      "| 色覺 | 會受影響的職業 | 消防員、化學家、警察、視光、眼科 |",
+      "| 色覺 | 先天或後天誰較會講錯顏色名稱？ | 錄音不清，**待確認** |",
+      "| 遮蓋 | tropia 要觀察哪三個特性？ | frequency、laterality、direction |",
+      "| 遮蓋 | heterotropia 另一個英文名 | strabismus |",
+      "| 驗光 | stenopaic slit／鐘錶盤找最清楚方向 | 30 法則；最小模糊圈放到視網膜上 |",
+      "| 眼動 | Sherrington 定律 | 同眼主動肌與拮抗肌交互支配（Hering：兩眼共軛肌等量） |",
+      "| 其他 | Hirschberg 反光不對稱的原因 | 斜視、angle kappa 不同等（錄音不清，**待確認**） |"
+     ],
+     "exam": [
+      "⭐考? 🧑‍🏫 搶答題目時間碼見 ⭐考_總表（視光學1216 00:26:23–01:07:08；多人吵雜，題目多數辨識不全）"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "依 Köllner 法則，視網膜「外層」或介質病變造成的後天色覺缺陷較常是？",
+     "choices": [
+      "藍黃",
+      "紅綠",
+      "全色盲",
+      "不影響"
+     ],
+     "answer": 0,
+     "hint": "外層與介質 vs 內層與視神經。",
+     "explain": "外層／介質→藍黃；內層／視神經→紅綠。"
+    },
+    {
+     "type": "card",
+     "title": "燈籠測試與 Parks 三步驟",
+     "body": [
+      "> [!big] Lantern：模擬紅綠燈；Parks：只適用單一垂直作用肌麻痺。",
+      "- 燈籠測試（Lantern test）：鐵路公司發展，模擬交通號誌燈，約 20 英尺暗室、受測者已暗適應。",
+      "- Parks 三步驟：①正前方 cover test 看哪眼 hyper；②左右注視看哪邊偏較多；③頭歪向左、右看哪邊較大；畫圈，**圈到三次**的肌肉就是。",
+      "- 多條肌肉或限制性病變不能用。"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 Lantern test（視光學1216 01:16:28–01:18:14）",
+      "⭐考 🧑‍🏫 Parks 三步驟只能檢查單一眼外肌（視光學1216 01:20:53–01:24:26；視光學1209 2 00:05:00）"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Parks 三步驟最後怎麼判定是哪一條肌肉？",
+     "choices": [
+      "三個步驟都被圈到的那一條",
+      "第一步就確定",
+      "看哪眼視力較差",
+      "看瞳孔大小"
+     ],
+     "answer": 0,
+     "hint": "每一步刪去一半候選。",
+     "explain": "三步驟各圈出候選肌肉，三次都圈到的就是麻痺肌。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：期末複習",
+     "qids": [
+      "optom2-u9-q-10",
+      "optom2-u9-q-11",
+      "optom2-u9-q-12",
+      "optom2-u9-q-13",
+      "optom2-u9-q-14",
+      "optom2-u9-q-15",
+      "optom2-u9-q-16"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "期末考 25 題單選、30 分鐘",
+      "24-2 鼻側到 30°、抓 nasal step",
+      "Köllner：內層／視神經紅綠，外層／介質藍黃",
+      "Lantern 模擬紅綠燈",
+      "Parks 圈三次"
+     ],
+     "flash": [
+      {
+       "front": "Köllner 法則：視神經病變",
+       "back": "紅綠色覺缺陷"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "期末單字表（Final vocabulary）47 詞",
+   "pace": "free",
+   "teaches": [
+    "期末單字"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "老師說單字都在期末範圍",
+     "body": [
+      "> [!big] portal 12/16 上傳〈optometry-ii final vocabulary_f26.xlsx〉，複習課帶大家逐一看過。",
+      "",
+      "🧑‍🏫 「單字都是在那個期末考……應該都會出現在我們的期末考」（視光學1216 01:12:01–01:13:17，原稿辨識為「期末房」「秘密康」）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "期末單字表（一）散光技巧與色覺",
+     "body": [
+      "> [!big] 先會中文意思，再會它屬於哪一個單元。",
+      "| English | 中文 |",
+      "|---|---|",
+      "| Stenopaic slit | 裂孔板 |",
+      "| Clock/fan dial | 鐘錶盤／扇形圖 |",
+      "| Rule of 30 | 30 法則 |",
+      "| With-the-rule (WTR) | 順規散光 |",
+      "| Against-the-rule (ATR) | 逆規散光 |",
+      "| Oblique | 斜向散光 |",
+      "| keratoconus | 圓錐角膜 |",
+      "| principle meridians | 主子午線 |",
+      "| Jackson's cross-cylinder lens | 傑克森交叉圓柱鏡 |",
+      "| Congenital/inherited color deficiency | 先天／遺傳性色覺缺陷 |",
+      "| anomalous trichromat | 異常三色視 |",
+      "| Monochromat/dichromat/trichromat | 單色／二色／三色視者 |",
+      "| Ishihara test | 石原氏色盲檢查 |",
+      "| D-15 test/100 hue test | D-15／100 色相排列測驗 |",
+      "| Color Vision Testing Made Easy | CVTME 兒童色覺測驗 |",
+      "| Hardy-Rand-Rittler (HRR) plates | HRR 假同色表 |",
+      "| City University Test | City University 色覺測驗 |",
+      "| Lantern test | 燈籠測試 |",
+      "| Anomaloscope | 色覺鏡（異常鏡） |",
+      "| Kollner's rule | Köllner 法則 |",
+      "| Prentice's rule | Prentice 法則 |"
+     ],
+     "exam": [
+      "⭐考 🧑‍🏫 老師帶大家 go over 期末單字表（視光學1216 01:12:01）"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "期末單字 anomaloscope 是用來檢查什麼？",
+     "choices": [
+      "色覺",
+      "眼壓",
+      "視野",
+      "角膜弧度"
+     ],
+     "answer": 0,
+     "hint": "它用紅綠混色去配黃色。",
+     "explain": "色覺鏡（anomaloscope）是色覺診斷的標準儀器。"
+    },
+    {
+     "type": "card",
+     "title": "期末單字表（二）遮蓋、眼動與特別初步檢測",
+     "body": [
+      "> [!big] 第 07～09 單元的名詞。",
+      "| English | 中文 |",
+      "|---|---|",
+      "| Sherrington's law | Sherrington 定律 |",
+      "| Herring's law | Hering 定律 |",
+      "| Cover-uncover test/unilateral cover test | 單邊遮蓋測試 |",
+      "| Alternating cover test | 交替遮蓋測試 |",
+      "| Heterophoria/heterotropia | 隱斜視／顯斜視 |",
+      "| Exo/Eso/Hyper/Hypo/Incyclo/Excyclo | 外／內／上／下／內旋／外旋 |",
+      "| BI/BO/BU/BD | 底朝內／外／上／下稜鏡 |",
+      "| Strabismus | 斜視 |",
+      "| frequency/laterality/direction | 頻率／側別／方向 |",
+      "| SR/IR/SO/IO/MR/LR | 上直／下直／上斜／下斜／內直／外直肌 |",
+      "| Park's 3-steps | Parks 三步驟 |",
+      "| Saccade/pursuit | 掃視／追視 |",
+      "| Endpoint nystagmus | 終點眼震 |"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "期末單字 return sweep 是指？",
+     "choices": [
+      "閱讀換行時眼睛從行尾掃回下一行開頭",
+      "眼睛追蹤移動物體",
+      "眼球震顫",
+      "遮蓋後回正"
+     ],
+     "answer": 0,
+     "hint": "和閱讀有關的掃視。",
+     "explain": "return sweep＝閱讀換行的大掃視。"
+    },
+    {
+     "type": "card",
+     "title": "期末單字表（三）特別初步檢測",
+     "body": [
+      "> [!big] 第 09 單元（本單元）的名詞。",
+      "| English | 中文 |",
+      "|---|---|",
+      "| fixation | 注視（固視） |",
+      "| return sweep | 回掃（閱讀換行） |",
+      "| Brückner test | Brückner 紅反射測試 |",
+      "| Hirschberg/Krimsky test | Hirschberg／Krimsky 測試 |",
+      "| Monocular light fixation | 單眼光注視測驗 |",
+      "| Angle Kappa/Lambda | κ 角／λ 角 |",
+      "| Anisocoria | 瞳孔不等大 |",
+      "| Anisometropia | 雙眼屈光不等 |",
+      "| Eccentric fixation | 偏心注視 |",
+      "| Prism diopter | 稜鏡度 |",
+      "| Direct ophthalmoscope | 直接眼底鏡 |",
+      "| Visuoscope | 視標鏡（偏心注視視標） |",
+      "| Cataract | 白內障 |"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "期末單字 anisocoria 的中文是？",
+     "choices": [
+      "瞳孔不等大",
+      "雙眼屈光不等",
+      "偏心注視",
+      "斜視"
+     ],
+     "answer": 0,
+     "hint": "aniso＝不相等，coria＝瞳孔。",
+     "explain": "anisocoria＝瞳孔不等大；anisometropia＝雙眼屈光不等。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "期末單字 47 詞涵蓋第 05～09 單元：散光技巧、色覺、遮蓋、眼動、特別初步檢測"
+     ],
+     "flash": [
+      {
+       "front": "Visuoscope",
+       "back": "直接眼底鏡上的偏心注視視標"
+      },
+      {
+       "front": "Endpoint nystagmus",
+       "back": "終點眼震（極端注視時的生理性眼震）"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

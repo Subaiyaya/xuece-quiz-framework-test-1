@@ -1,0 +1,976 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-zDw6nBpo8SIxV+WKuH2ibHYKA8mp1s2NC/EI4JHzNDc=&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; file:; media-src &#x27;self&#x27; file:; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;"><meta name="viewport" content="width=device-width,initial-scale=1"><title>_lecture — 影片筆記整合</title><style>
+:root{--bg:#fafaf7;--panel:#fffefb;--fg:#23211c;--muted:#766f63;--line:#e5e1d8;--accent:#1f6f54;--accent2:#b5651d;--active:#fff2a8;--soft:#eef6f1;--dark:#151515}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+/* outer shell: thin header + main + thin footer. minmax(0,1fr) keeps the inner scroll chain alive */
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.68}
+button{font:inherit}
+/* ---- header / footer ---- */
+/* position:relative + high z-index so the header (and its ☰ button) stays ABOVE the narrow-tier
+   drawer overlay (z:55) — otherwise the open drawer covers the hamburger and you can't close it (b) */
+.page-head{position:relative;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.3rem .55rem .3rem .9rem;background:var(--accent);color:#fff;border-bottom:1px solid #185a44}
+.page-head .ph-meta{display:flex;align-items:baseline;gap:.3rem;min-width:0;white-space:nowrap;overflow:hidden}
+.page-head .ph-title{font-weight:800;font-size:.95rem;overflow:hidden;text-overflow:ellipsis}
+.page-head .ph-date{opacity:.85;font-size:.82rem}
+.ph-tools{display:flex;align-items:center;gap:.3rem;flex:none}
+.ph-btn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:7px;padding:.14rem .5rem;font-size:.92rem;font-weight:800;line-height:1.25;cursor:pointer}
+.ph-btn:hover{background:rgba(255,255,255,.3)}
+.ph-btn.active{background:#fff;color:var(--accent);border-color:#fff}
+/* in-viewer search */
+.ph-search{position:relative;flex:1 1 auto;min-width:90px;max-width:460px;margin:0 .5rem}
+.ph-search-input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:.2rem .6rem;font-size:.86rem;line-height:1.3;outline:none}
+.ph-search-input::placeholder{color:rgba(255,255,255,.82)}
+.ph-search-input:focus{background:#fff;color:var(--fg);border-color:#fff}
+.search-results{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:120;max-height:min(62vh,520px);overflow-y:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.search-results.open{display:block}
+.search-results .sr-count{position:sticky;top:0;background:#f0ede4;color:var(--muted);font-size:.74rem;font-weight:800;padding:.28rem .7rem;border-bottom:1px solid var(--line)}
+.search-results .sr-empty{padding:.7rem;color:var(--muted);font-size:.85rem}
+.sr-item{display:flex;align-items:baseline;gap:.5rem;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);padding:.42rem .7rem;cursor:pointer;font:inherit;line-height:1.45}
+.sr-item:hover,.sr-item:focus{background:var(--soft)}
+.sr-seg{flex:none;color:var(--accent);font-weight:800;font-size:.74rem;white-space:nowrap}
+.sr-text{flex:1 1 auto;font-size:.84rem;overflow:hidden}
+.sr-text mark{background:var(--active);color:inherit;padding:0 .08em;border-radius:3px}
+.sr-ts{flex:none;color:var(--accent2);font-size:.76rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:720px){.ph-search{max-width:none}.page-head{flex-wrap:wrap}}
+.page-foot{padding:.24rem .9rem;background:#f0ede4;color:var(--muted);font-size:.74rem;text-align:right;border-top:1px solid var(--line)}
+/* ---- main 3-column app ---- */
+.app-v3{min-height:0;min-width:0;display:grid;grid-template-columns:var(--video-col,minmax(420px,48vw)) 8px minmax(420px,1fr) var(--drawer-col,minmax(250px,330px));overflow:hidden;background:var(--bg)}
+body.drawer-closed .app-v3{grid-template-columns:var(--video-col,minmax(420px,48vw)) 8px minmax(520px,1fr) 0}
+.video-pane,.note-workspace,.segment-drawer{height:100%;min-height:0;min-width:0}
+.video-pane{overflow:hidden;background:var(--dark);color:#eee;padding:.7rem;display:flex;flex-direction:column;gap:.5rem;border-right:1px solid #2b2b2b}
+.col-resizer{height:100%;min-height:0;background:#ddd7ca;cursor:col-resize;touch-action:none}
+.col-resizer:hover,.col-resizer.dragging{background:var(--accent)}
+video{width:100%;min-height:0;flex:1 1 auto;background:#000;border-radius:8px;object-fit:contain}
+.controls,.status-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;flex:none}
+.now{font-size:.9rem;color:#e9e9e9;line-height:1.45;max-height:3.6em;overflow:hidden;flex:none}
+.control-button,.modebar button{border:1px solid #d8d1c3;background:#fff;color:var(--fg);border-radius:999px;padding:.28rem .85rem;cursor:pointer}
+/* mode switch: small, compact (was too long/large) */
+.modebar{display:flex;gap:.3rem;flex:none}
+.modebar button{padding:.16rem .5rem;font-size:.72rem;white-space:nowrap}
+.video-pane .control-button{background:#222;color:#eee;border-color:#555;font-size:.76rem;padding:.2rem .6rem}
+.video-pane .control-button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.control-button:hover,.modebar button:hover{background:var(--soft);color:var(--fg)}
+.control-button.active,.modebar button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* ---- floating video window ---- */
+.float-bar{display:none;align-items:center;justify-content:space-between;gap:.4rem;flex:none}
+.float-bar .drag-handle{cursor:move;font-size:.8rem;color:#cfcfcf;user-select:none;touch-action:none;padding:.1rem .5rem;border-radius:6px;flex:1;text-align:center}
+.float-bar .drag-handle:hover{background:#2b2b2b}
+.float-min{flex:none;border:1px solid #555;background:#222;color:#eee;border-radius:6px;width:1.7rem;height:1.6rem;font-size:1rem;font-weight:800;line-height:1;cursor:pointer}
+.float-min:hover{background:#333}
+/* minimized: collapse the floating window to just its title bar */
+body.video-floating.video-min .video-pane{height:auto!important;min-height:0}
+body.video-floating.video-min #player,body.video-floating.video-min .controls,body.video-floating.video-min .now,body.video-floating.video-min .rz{display:none}
+/* four-corner resize handles (shown only when floating) */
+.rz{display:none}
+body.video-floating .float-bar{display:flex}
+body.video-floating #video-float-toggle{background:var(--accent);color:#fff;border-color:var(--accent)}
+/* floating: the video-pane is position:fixed (out of grid flow) AND col-resizer is display:none,
+   so ONLY note-workspace (+ drawer when open) remain as in-flow grid items. The template MUST
+   match that count — a 4-track "0 0 1fr drawer" makes the notes land in a 0px track and collapse
+   (was the root cause of the mid-tier blank / squished panes). */
+body.video-floating .app-v3{grid-template-columns:minmax(0,1fr) var(--drawer-col,minmax(250px,330px))}
+body.video-floating.drawer-closed .app-v3{grid-template-columns:minmax(0,1fr)}
+body.video-floating .col-resizer{display:none}
+body.video-floating .video-pane{position:fixed;right:16px;bottom:16px;width:var(--float-w,380px);height:var(--float-h,290px);z-index:60;border:1px solid #444;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:.45rem}
+body.video-floating .video-pane .now{display:none}
+body.video-floating .rz{display:block;position:absolute;width:18px;height:18px;z-index:5;touch-action:none}
+body.video-floating .rz.nw{left:-3px;top:-3px;cursor:nw-resize}
+body.video-floating .rz.ne{right:-3px;top:-3px;cursor:ne-resize}
+body.video-floating .rz.sw{left:-3px;bottom:-3px;cursor:sw-resize}
+body.video-floating .rz.se{right:-3px;bottom:-3px;cursor:se-resize;background:linear-gradient(135deg,transparent 45%,#9a9a9a 45%,#9a9a9a 55%,transparent 55%,transparent 70%,#9a9a9a 70%,#9a9a9a 80%,transparent 80%)}
+/* ---- note workspace ---- */
+.note-workspace{display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--line);overflow:hidden}
+.note-toolbar{flex:none;display:flex;align-items:center;gap:.55rem;padding:.6rem .9rem;border-bottom:1px solid var(--line);background:#fbfaf5}
+.note-toolbar .title{font-weight:800;color:var(--accent);margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home-btn{flex:none}
+.split-notes{min-height:0;flex:1;display:grid;grid-template-rows:minmax(0,var(--summary-row,1fr)) 7px minmax(0,1fr);overflow:hidden}
+.split-resizer{background:#ddd7ca;cursor:row-resize;touch-action:none}
+.split-resizer:hover,.split-resizer.dragging{background:var(--accent)}
+.note-half{min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 1.35rem 1rem}
+.note-half.summary-pane{background:#fffefb}
+.note-half.replay-pane{background:#fbfaf7}
+body.mode-summary .split-notes{grid-template-rows:minmax(0,1fr)}
+body.mode-summary .replay-pane,body.mode-summary .split-resizer{display:none}
+body.mode-replay .split-notes{grid-template-rows:minmax(0,1fr)}
+body.mode-replay .summary-pane,body.mode-replay .split-resizer{display:none}
+/* sticky label sits FLUSH at the pane top (note-half has no top padding) — full-bleed opaque bar,
+   NO negative top margin (the old -1rem hack left a 16px strip above the label that scrolling H1s
+   peeked through = the 穿透 bug). Content scrolls cleanly underneath. */
+.pane-label{position:sticky;top:0;z-index:6;background:inherit;margin:0 -1.35rem .4rem;padding:.7rem 1.35rem .4rem;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.note-panel{display:none;max-width:860px;margin:0 auto}
+.note-panel.active{display:block}
+.note-panel h1{font-size:1.35rem;border-bottom:2px solid var(--accent);padding-bottom:.32rem}
+.note-panel h2{font-size:1.13rem;color:var(--accent);margin-top:1.35rem}
+.note-panel h3{font-size:1rem;color:var(--accent2)}
+.note-panel table{border-collapse:collapse;width:100%;margin:.75rem 0;font-size:.9rem}
+.note-panel th,.note-panel td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.note-panel th{background:#f0ede4}
+.note-panel blockquote{border-left:4px solid var(--accent);background:#f3f7f4;margin:.75rem 0;padding:.5rem .85rem;border-radius:0 6px 6px 0}
+.note-panel mark{background:var(--active);padding:0 .12em;border-radius:3px}
+.note-panel code{background:#efece3;padding:.1em .35em;border-radius:4px;font-size:.86em}
+/* images never overflow the note column */
+.note-panel img.fig{max-width:100%;height:auto;display:block;margin:.6rem auto;border-radius:6px}
+a.ts{display:inline-block;cursor:pointer;color:var(--accent);background:#eaf3ef;border:1px solid #cfe3da;border-radius:999px;padding:0 .42em;margin:0 .18em;font-size:.8em;text-decoration:none;white-space:nowrap}
+a.ts:hover{background:var(--accent);color:#fff}
+[data-sync-block]{border-radius:7px;padding:.08rem .18rem;transition:background .12s,box-shadow .12s}
+[data-sync-block].is-active{background:var(--active);box-shadow:0 0 0 2px rgba(181,101,29,.12)}
+[data-time-source="inherited"]{text-decoration:underline dotted rgba(31,111,84,.28);text-underline-offset:.18em}
+/* approx timestamp: still jumpable, but flagged as an estimate — dashed pill (the pill-shaped
+   analogue of the inherited dotted-underline cue) + muted fill so it reads as "approximate" */
+a.ts[data-time-source="approx"]{border-style:dashed;background:#f2ede2;color:#7c7259}
+a.ts[data-time-source="approx"]:hover{background:var(--accent);color:#fff;border-style:dashed}
+/* ---- segment drawer ---- */
+.segment-drawer{overflow-y:auto;overflow-x:hidden;background:#f6f3eb;padding:.85rem;border-left:1px solid var(--line)}
+body.drawer-closed .segment-drawer{display:none}
+.drawer-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.65rem}
+.drawer-head strong{font-size:1.05rem;color:var(--accent)}
+.segment-group{position:sticky;top:0;background:#f6f3eb;z-index:4;margin:1rem 0 .4rem;padding:.45rem 0 .25rem;color:#111;font-size:1.2rem;font-weight:900;letter-spacing:.08em;border-bottom:2px solid var(--accent)}
+.segment-card{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-left:4px solid transparent;border-radius:10px;padding:.55rem .65rem;margin:.22rem 0;cursor:pointer}
+.segment-card:hover{background:var(--soft)}
+.segment-card.is-active{background:#e8f3ed;border-color:#cfe3da;border-left-color:var(--accent);box-shadow:0 0 0 1px rgba(31,111,84,.08)}
+.segment-number{display:block;color:var(--accent);font-weight:900;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.segment-title{display:block;font-weight:800;font-size:.96rem;line-height:1.35;margin:.1rem 0}
+.segment-meta{display:block;color:var(--muted);font-size:.78rem}
+.empty-panel{display:none;max-width:760px;margin:2rem auto;padding:1rem;border:1px dashed var(--line);border-radius:10px;color:var(--muted);background:#fff}
+.empty-panel.active{display:block}
+/* ---- home / landing panel ---- */
+.home-panel{display:none;max-width:960px;margin:0 auto}
+.home-course{font-size:1.5rem;border-bottom:2px solid var(--accent);padding-bottom:.3rem;margin:.2rem 0 0}
+.home-sub{color:var(--muted);font-size:.86rem;margin:.35rem 0 1rem}
+.type-badge{display:inline-block;color:#fff;font-size:.72rem;font-weight:700;padding:.08em .6em;border-radius:999px;margin-right:.5rem;vertical-align:middle}
+.page-head .type-badge{margin-left:.5rem;margin-right:0;font-size:.68rem}
+.home-group{font-weight:900;color:#111;font-size:1.12rem;margin:1.1rem 0 .5rem;border-bottom:2px solid var(--accent);padding-bottom:.2rem}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+.home-card{text-align:left;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:.32rem}
+.home-card:hover{background:var(--soft);border-color:#cfe3da}
+.home-card-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.home-num{color:var(--accent);font-weight:900;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
+.home-dur{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.home-title{font-weight:800;font-size:1rem;line-height:1.3}
+.home-gist{color:var(--muted);font-size:.84rem;line-height:1.42}
+/* home-view: PURE landing — only the home panel; hide video / drawer / mode switch / toolbar
+   (#2: nothing else is meaningful on the landing page; also fixes the mid-tier blank where the
+   floating video + empty panes left no content) */
+body.home-view .summary-pane .home-panel{display:block}
+body.home-view .summary-pane .note-panel:not(.home-panel){display:none}
+body.home-view #summary-empty{display:none}
+body.home-view .replay-pane,body.home-view .split-resizer{display:none}
+body.home-view .split-notes{grid-template-rows:minmax(0,1fr)}
+body.home-view #home-btn,body.home-view #drawer-toggle{display:none}
+body.home-view .app-v3{grid-template-columns:minmax(0,1fr)!important}
+body.home-view .video-pane,body.home-view .col-resizer,body.home-view .segment-drawer,body.home-view .note-toolbar{display:none}
+body.home-view .home-grid{grid-template-columns:1fr}        /* single column = easier to read (#2) */
+body.home-view .pane-label{display:none}                    /* no stray "SUMMARY/總整理" label on pure home */
+/* #14: single-segment lecture → no home page at all, hide the 首頁 button permanently */
+body.no-home #home-btn{display:none}
+/* ============================================================
+   Responsive — THREE tiers (replaces the old single <=1180 rule)
+   wide  (>1180)   : 3 columns, embedded video box
+   mid   (721-1180): Segments visible, video floats (JS sets video-floating)
+   narrow(<=720)   : Segments collapsed (overlay drawer), video floats, notes full-width & scrollable
+   JS sets drawer/float state per breakpoint; CSS only styles each state.
+   ============================================================ */
+@media(max-width:720px){
+  .app-v3{display:block;height:100%;overflow:hidden}
+  .col-resizer{display:none}
+  .note-workspace{height:100%;border-right:0}
+  /* KEEP the split-resizer visible at narrow so 同顯's top/bottom divider stays draggable at every
+     width. (Hiding it removed it from the grid → replay-pane fell into the 7px track and collapsed.)
+     Make it a touch-friendlier 12px row here. */
+  .split-notes{grid-template-rows:minmax(0,var(--summary-row,1fr)) 12px minmax(0,1fr)}
+  .split-resizer{height:12px}
+  /* drawer becomes a right-side overlay sheet below the header (so the ☰ stays reachable to close it) */
+  .segment-drawer{position:fixed;top:38px;right:0;width:min(82vw,300px);height:calc(100% - 38px);z-index:55;box-shadow:-6px 0 18px rgba(0,0,0,.25)}
+  body.drawer-closed .segment-drawer{display:none}
+  /* video floats on phones (JS enforces); default small but still honor a user resize (--float-w/h)
+     so the four-corner handles work on narrow too (#1) */
+  body.video-floating .video-pane{right:10px;bottom:10px;width:var(--float-w,min(72vw,280px));height:var(--float-h,min(42vh,200px))}
+  .page-foot{display:none}
+}
+</style></head>
+<body class="mode-split home-view">
+<header class="page-head">
+  <div class="ph-meta"><span class="ph-title">_lecture</span><span class="ph-date"></span><span class="type-badge" style="background:#1f6f54">lecture</span></div>
+  <div class="ph-search">
+    <input class="ph-search-input" id="search-input" type="search" placeholder="🔍 搜尋筆記＋投影片（按 / 快速聚焦）" autocomplete="off" spellcheck="false" />
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <div class="ph-tools">
+    <button class="ph-btn" id="copy-link" type="button" title="複製目前播放位置的連結（?f=影片&t=秒）">🔗</button>
+    <button class="ph-btn" id="font-dec" type="button" title="縮小字體（老花友善）">A−</button>
+    <button class="ph-btn" id="font-inc" type="button" title="放大字體">A＋</button>
+    <button class="ph-btn" id="home-btn" data-go-home type="button" title="回首頁">🏠</button>
+    <button class="ph-btn" id="drawer-toggle" data-toggle-drawer type="button" aria-label="切換 Segments 側欄" title="開合 Segments 側欄">☰</button>
+  </div>
+</header>
+<div class="app-v3" data-layout="segment-drawer-right">
+  <section class="video-pane" id="video-pane">
+    <div class="float-bar" id="float-bar">
+      <span class="drag-handle" id="drag-handle" title="拖曳移動影片框">⠿ 拖曳移動</span>
+      <button class="float-min" id="video-min-toggle" data-toggle-min type="button" title="縮小／還原影片框">－</button>
+    </div>
+    <video id="player" controls preload="metadata"></video>
+    <div class="controls">
+      <button id="toggle-scroll" class="control-button active" type="button">自動捲動：開</button>
+      <button id="video-float-toggle" class="control-button" data-toggle-float type="button" title="影片框：長條 ↔ 浮動">浮動</button>
+    </div>
+    <div class="now" id="now">選一個 segment 或時間碼開始播放。</div>
+    <span class="rz nw" data-corner="nw" title="拖曳縮放"></span><span class="rz ne" data-corner="ne" title="拖曳縮放"></span>
+    <span class="rz sw" data-corner="sw" title="拖曳縮放"></span><span class="rz se" data-corner="se" title="拖曳縮放"></span>
+  </section>
+  <div class="col-resizer" id="col-resizer" aria-label="調整影片寬度"></div>
+  <main class="note-workspace">
+    <div class="note-toolbar">
+      <div class="title" id="segment-title">Segment</div>
+      <div class="modebar">
+        <button type="button" data-mode="split" class="active">同顯</button>
+        <button type="button" data-mode="summary">總整理</button>
+        <button type="button" data-mode="replay">逐字稿</button>
+      </div>
+    </div>
+    <div class="split-notes">
+      <section class="note-half summary-pane" id="summary-pane">
+        <div class="pane-label">SUMMARY / 總整理</div>
+        <div id="summary-empty" class="empty-panel">這個 segment 沒有總整理區塊。</div>
+        <section id="home" class="note-panel home-panel"><h1 class="home-course">_lecture</h1><div class="home-sub"><span class="type-badge" style="background:#1f6f54">lecture</span> · 共 7 段</div><div class="home-grid"><div class="home-group">總覽</div><button class="home-card" type="button" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38.0"><span class="home-card-head"><span class="home-num">seg01</span><span class="home-dur">09:34</span></span><span class="home-title">全場總整理</span><span class="home-gist">腦幹背面：唯一從背面出腦的是滑車神經 CN IV，寫羅馬數字 ▶ V1 00:38；上面一對隆起是上丘 ▶ V1 00:28。</span></button><button class="home-card" type="button" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38.0"><span class="home-card-head"><span class="home-num">seg02</span><span class="home-dur">01:45</span></span><span class="home-title">題 1–2：腦幹背面（滑車神經、上丘）</span><span class="home-gist">第 1 題 滑車神經 trochlear nerve：中腦背側、下丘下方出腦的細神經；支配上斜肌。 🧑‍🏫 12 對腦神經中唯一從腦幹背面出來的就是滑車神經（CN IV）；寫 CN…</span></button><button class="home-card" type="button" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="85.0"><span class="home-card-head"><span class="home-num">seg03</span><span class="home-dur">01:45</span></span><span class="home-title">題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）</span><span class="home-gist">第 3 題 提上眼瞼肌 levator palpebrae superioris：眼瞼深層（靠內）的骨骼肌；動眼神經（CN III）支配，負責睜眼。 🧑‍🏫 眼瞼前層有兩條骨骼肌：…</span></button><button class="home-card" type="button" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="146.0"><span class="home-card-head"><span class="home-num">seg04</span><span class="home-dur">05:45</span></span><span class="home-title">題 5–10：視網膜十層、布魯赫氏膜、玻璃體</span><span class="home-gist">第 5 題 布魯赫氏膜 Bruch’s membrane：色素上皮（RPE）的基底膜與脈絡膜微血管之間的透明膜；外層血液視網膜屏障的一部分。 🧑‍🏫 外層血液視網膜屏障：脈絡膜微血…</span></button><button class="home-card" type="button" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="434.0"><span class="home-card-head"><span class="home-num">seg05</span><span class="home-dur">02:45</span></span><span class="home-title">題 11–16：角膜、視神經、瞳孔、水晶體</span><span class="home-gist">第 11 題 鮑曼氏膜 Bowman’s layer：上皮下方、無細胞的薄層；受損後不會再生，會留疤。 🧑‍🏫 角膜五層：上皮層、鮑曼氏膜（不會再生、會留下疤痕）、基質層、Desc…</span></button><button class="home-card" type="button" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="567.0"><span class="home-card-head"><span class="home-num">seg06</span><span class="home-dur">05:15</span></span><span class="home-title">題 17–20：中腦與橋腦切片</span><span class="home-gist">第 17 題 上丘 superior colliculus：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視徑。 🧑‍🏫 看到兩側膝狀體（外側膝狀核延伸出視徑），就知道是…</span></button><button class="home-card" type="button" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="814.0"><span class="home-card-head"><span class="home-num">seg07</span><span class="home-dur">10:45</span></span><span class="home-title">B 組錄影：同一堂講解（另一支手機，內容重複）</span><span class="home-gist">這段是同一堂課的另一支手機錄影（F73A、72A5 兩段），內容與前面 A 組幾乎相同：從腦幹 ▶ V1 13:34、眼瞼 ▶ V1 15:01、視網膜 ▶ V1 16:03、角膜…</span></button></div></section>
+        <section id="s7-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s7"><h1 id="全場總整理期末練習考-20-題">全場總整理：期末練習考 20 題</h1>
+<ul>
+<li data-sync-block="s7-l3-b0001" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="38" data-end="" data-time-source="precise">腦幹背面：唯一從背面出腦的是<strong>滑車神經 CN IV</strong>，寫羅馬數字 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38">▶ V1 00:38</a>；上面一對隆起是<strong>上丘</strong> <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="28">▶ V1 00:28</a>。</li>
+<li data-sync-block="s7-l3-b0002" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="85" data-end="" data-time-source="precise">眼瞼：摸得到的在外＝<strong>眼輪匝肌</strong>，在裡＝<strong>提上眼瞼肌</strong> <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="85">▶ V1 01:25</a>。</li>
+<li data-sync-block="s7-l3-b0003" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="146" data-end="" data-time-source="precise">視網膜：外層血液視網膜屏障＝脈絡膜微血管內皮＋<strong>布魯赫氏膜</strong> <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="146">▶ V1 02:26</a>；內核層四種細胞「小三小四小五小六」 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="318">▶ V1 05:18</a>；內、外界膜都是 Müller 細胞 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="411">▶ V1 06:51</a>。</li>
+<li data-sync-block="s7-l3-b0004" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="434" data-end="" data-time-source="precise">角膜：<strong>鮑曼氏膜</strong>不再生、<strong>基質</strong>佔 9/10 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="434">▶ V1 07:14</a>。</li>
+<li data-sync-block="s7-l3-b0005" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="464" data-end="" data-time-source="precise">視神經：篩板前段名稱很多；中央<strong>動脈</strong>較細壁厚 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="464">▶ V1 07:44</a>。</li>
+<li data-sync-block="s7-l3-b0006" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="530" data-end="" data-time-source="precise">水晶體：寫「<strong>前</strong>囊下上皮」 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="530">▶ V1 08:50</a>。</li>
+<li data-sync-block="s7-l3-b0007" data-section-id="s7-l3" data-chapter-id="s7-l3" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="567" data-end="" data-time-source="precise">中腦：看到膝狀體＝<strong>上丘</strong>高度，別寫下丘 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="567">▶ V1 09:27</a>；橋腦：顏面神經繞外展神經核形成顏面丘、MLF 記縮寫 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="609">▶ V1 10:09</a>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>段落</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>題 1–2 腦幹背面</td>
+</tr>
+<tr>
+<td>2</td>
+<td>題 3–4 眼瞼</td>
+</tr>
+<tr>
+<td>3</td>
+<td>題 5–10 視網膜</td>
+</tr>
+<tr>
+<td>4</td>
+<td>題 11–16 角膜、視神經、瞳孔、水晶體</td>
+</tr>
+<tr>
+<td>5</td>
+<td>題 17–20 中腦、橋腦</td>
+</tr>
+<tr>
+<td>6</td>
+<td>B 組錄影（重複）</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="s1-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s1"><h1 id="題-12腦幹背面滑車神經上丘">題 1–2：腦幹背面（滑車神經、上丘）</h1>
+<p><img class="fig" src="figure-1.jpg" loading="lazy"></p>
+<ul>
+<li data-sync-block="s1-l3-b0001" data-section-id="s1-l3" data-chapter-id="s1-l3" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="38" data-end="" data-time-source="precise"><strong>第 1 題　滑車神經　trochlear nerve</strong>：中腦背側、下丘下方出腦的細神經；支配上斜肌。 🧑‍🏫 12 對腦神經中<strong>唯一從腦幹背面出來</strong>的就是滑車神經（CN IV）；寫 CN 時數字要寫<strong>羅馬數字 IV</strong>，不要寫阿拉伯數字，國考或比賽時要小心。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38">▶ V1 00:38</a></li>
+<li data-sync-block="s1-l3-b0002" data-section-id="s1-l3" data-chapter-id="s1-l3" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="14" data-end="" data-time-source="precise"><strong>第 2 題　上丘　superior colliculus</strong>：中腦背面四疊體上面那一對隆起；與視覺反射（眼球轉向）有關。 🧑‍🏫 中腦背面四個突起（四疊體）：上面兩個是<strong>上丘</strong>、下面兩個是<strong>下丘</strong>；上丘跟視覺有關。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="14">▶ V1 00:14</a></li>
+</ul>
+<blockquote>
+<p><strong>【INFO】 逐字稿為 large-v3 自動轉錄、未人工校對；名詞以投影片答案為準。題目圖（遮答案）與題庫在刷題地牢「眼解剖實驗 › 期末練習考：看圖辨認（12/16）」。</strong></p>
+</blockquote>
+</section>
+<section id="s2-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s2"><h1 id="題-34眼瞼切片提上眼瞼肌眼輪匝肌">題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）</h1>
+<p><img class="fig" src="figure-2.jpg" loading="lazy"></p>
+<ul>
+<li data-sync-block="s2-l3-b0001" data-section-id="s2-l3" data-chapter-id="s2-l3" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="85" data-end="" data-time-source="precise"><strong>第 3 題　提上眼瞼肌　levator palpebrae superioris</strong>：眼瞼深層（靠內）的骨骼肌；動眼神經（CN III）支配，負責睜眼。 🧑‍🏫 眼瞼前層有兩條骨骼肌：<strong>摸得到的在外面</strong>（眼輪匝肌）；<strong>摸不到、在裡面</strong>的是提上眼瞼肌。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="85">▶ V1 01:25</a></li>
+<li data-sync-block="s2-l3-b0002" data-section-id="s2-l3" data-chapter-id="s2-l3" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="85" data-end="" data-time-source="precise"><strong>第 4 題　眼輪匝肌　orbicularis oculi</strong>：最靠近皮膚的骨骼肌；顏面神經（CN VII）支配，負責閉眼。 🧑‍🏫 閉眼時把手放在眼角旁邊，皮膚會皺、摸得到在收縮的，就是最外層的眼輪匝肌。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="85">▶ V1 01:25</a></li>
+</ul>
+<blockquote>
+<p><strong>【INFO】 逐字稿為 large-v3 自動轉錄、未人工校對；名詞以投影片答案為準。題目圖（遮答案）與題庫在刷題地牢「眼解剖實驗 › 期末練習考：看圖辨認（12/16）」。</strong></p>
+</blockquote>
+</section>
+<section id="s3-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s3"><h1 id="題-510視網膜十層布魯赫氏膜玻璃體">題 5–10：視網膜十層、布魯赫氏膜、玻璃體</h1>
+<p><img class="fig" src="figure-3.jpg" loading="lazy"> <img class="fig" src="figure-4.jpg" loading="lazy"></p>
+<ul>
+<li data-sync-block="s3-l3-b0001" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="146" data-end="" data-time-source="precise"><strong>第 5 題　布魯赫氏膜　Bruch’s membrane</strong>：色素上皮（RPE）的基底膜與脈絡膜微血管之間的透明膜；外層血液視網膜屏障的一部分。 🧑‍🏫 外層血液視網膜屏障：脈絡膜微血管的內皮細胞＋<strong>布魯赫氏膜</strong>（又叫 glassy membrane「玻璃膜」，像玻璃一樣透明），它是色素上皮的基底膜。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="146">▶ V1 02:26</a></li>
+<li data-sync-block="s3-l3-b0002" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="237" data-end="" data-time-source="precise"><strong>第 6 題　玻璃體　vitreous body</strong>：內界膜內側、頂住視網膜的透明膠狀物。 🧑‍🏫 玻璃體頂住視網膜；玻璃體液化、牽拉可造成視網膜剝離——要分清<strong>牽引性</strong>（tractional）與<strong>滲出性</strong>的視網膜剝離（錄音辨識為「滲漏性」，待確認）。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="237">▶ V1 03:57</a></li>
+<li data-sync-block="s3-l3-b0003" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="266" data-end="" data-time-source="precise"><strong>第 7 題　外叢狀層　outer plexiform layer</strong>：外核層與內核層之間的淡染纖維層：感光細胞與雙極、水平細胞的突觸。 🧑‍🏫 以內核層為界，外面像草叢一樣亂的叫<strong>外叢狀層</strong>，裡面叫內叢狀層。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="266">▶ V1 04:26</a></li>
+<li data-sync-block="s3-l3-b0004" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="318" data-end="" data-time-source="precise"><strong>第 8 題　內核層　inner nuclear layer</strong>：中間那一排細胞核；含雙極、水平、無軸突與 Müller 細胞的本體。 🧑‍🏫 口訣「小三、小四、小五、小六」：內核層有四種細胞——雙極細胞、水平細胞、無軸突細胞、Müller 細胞。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="318">▶ V1 05:18</a></li>
+<li data-sync-block="s3-l3-b0005" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="347" data-end="" data-time-source="precise"><strong>第 9 題　無軸突細胞　amacrine cells</strong>：位在內核層最內側、貼著內叢狀層的細胞；調節雙極細胞與神經節細胞之間的訊號。 🧑‍🏫 內核層有四種細胞；這個細胞「橫著走」，調節<strong>雙極細胞跟神經節細胞</strong>之間的訊號，就是無軸突細胞（amacrine cell）。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="347">▶ V1 05:47</a></li>
+<li data-sync-block="s3-l3-b0006" data-section-id="s3-l3" data-chapter-id="s3-l3" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="411" data-end="" data-time-source="precise"><strong>第 10 題　內界膜　internal limiting membrane</strong>：視網膜最內層、貼著玻璃體的一條細線；Müller 細胞的足板形成。 🧑‍🏫 內界膜和外界膜<strong>都是 Müller 細胞</strong>形成的。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="411">▶ V1 06:51</a></li>
+</ul>
+<blockquote>
+<p><strong>【INFO】 逐字稿為 large-v3 自動轉錄、未人工校對；名詞以投影片答案為準。題目圖（遮答案）與題庫在刷題地牢「眼解剖實驗 › 期末練習考：看圖辨認（12/16）」。</strong></p>
+</blockquote>
+</section>
+<section id="s4-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s4"><h1 id="題-1116角膜視神經瞳孔水晶體">題 11–16：角膜、視神經、瞳孔、水晶體</h1>
+<p><img class="fig" src="figure-5.jpg" loading="lazy"> <img class="fig" src="figure-6.jpg" loading="lazy"></p>
+<ul>
+<li data-sync-block="s4-l3-b0001" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="434" data-end="" data-time-source="precise"><strong>第 11 題　鮑曼氏膜　Bowman’s layer</strong>：上皮下方、無細胞的薄層；受損後不會再生，會留疤。 🧑‍🏫 角膜五層：上皮層、<strong>鮑曼氏膜</strong>（不會再生、會留下疤痕）、基質層、Descemet 膜、內皮層。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="434">▶ V1 07:14</a></li>
+<li data-sync-block="s4-l3-b0002" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="434" data-end="" data-time-source="precise"><strong>第 12 題　基質層　stroma</strong>：角膜最厚的一層，約佔 9/10 厚度；膠原纖維規則排列。 🧑‍🏫 基質層佔角膜十分之九；近視雷射（LASIK、SMILE）切的就是這一層。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="434">▶ V1 07:14</a></li>
+<li data-sync-block="s4-l3-b0003" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="464" data-end="" data-time-source="precise"><strong>第 13 題　視神經篩板前段　prelaminar region of optic nerve</strong>：篩板前方、還在眼球內的那一段視神經（視乳突）。神經纖維在篩板之後才有髓鞘。 🧑‍🏫 這段名稱很多：篩板前段、眼球內段、視乳突，寫哪個都可以。（老師提到這段的特點，錄音辨識不清；依教科書：篩板前段纖維沒有髓鞘，是視神經最短的一段——待確認老師原話。）<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="464">▶ V1 07:44</a></li>
+<li data-sync-block="s4-l3-b0004" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="493" data-end="" data-time-source="precise"><strong>第 14 題　視網膜中央動脈　central retinal artery</strong>：走在視神經中央的血管；動脈管腔較細、管壁較厚。 🧑‍🏫 視神經中央有中央動脈和靜脈兩條：<strong>動脈比較細、管壁比較厚</strong>；靜脈比較粗、管壁比較薄——所以要寫「動脈」。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="493">▶ V1 08:13</a></li>
+<li data-sync-block="s4-l3-b0005" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="512" data-end="" data-time-source="precise"><strong>第 15 題　瞳孔　pupil</strong>：兩側虹膜之間的開口；房水由後房經瞳孔流到前房。 🧑‍🏫 房水從後房往前房流，兩片虹膜之間那個洞就是瞳孔。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="512">▶ V1 08:32</a></li>
+<li data-sync-block="s4-l3-b0006" data-section-id="s4-l3" data-chapter-id="s4-l3" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="530" data-end="" data-time-source="precise"><strong>第 16 題　囊下上皮　subcapsular epithelium</strong>：水晶體前囊下方的單層立方上皮；只有前面有。 🧑‍🏫 sub＝下、capsule＝囊，所以叫囊下上皮；最好寫「<strong>前</strong>囊下上皮」anterior subcapsular epithelium——細胞只在前面（前面有房水供應養分，後面是玻璃體）。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="530">▶ V1 08:50</a></li>
+</ul>
+<blockquote>
+<p><strong>【INFO】 逐字稿為 large-v3 自動轉錄、未人工校對；名詞以投影片答案為準。題目圖（遮答案）與題庫在刷題地牢「眼解剖實驗 › 期末練習考：看圖辨認（12/16）」。</strong></p>
+</blockquote>
+</section>
+<section id="s5-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s5"><h1 id="題-1720中腦與橋腦切片">題 17–20：中腦與橋腦切片</h1>
+<p><img class="fig" src="figure-7.jpg" loading="lazy"> <img class="fig" src="figure-8.jpg" loading="lazy"></p>
+<ul>
+<li data-sync-block="s5-l3-b0001" data-section-id="s5-l3" data-chapter-id="s5-l3" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="567" data-end="" data-time-source="precise"><strong>第 17 題　上丘　superior colliculus</strong>：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視徑。 🧑‍🏫 看到兩側膝狀體（外側膝狀核延伸出視徑），就知道是<strong>上丘</strong>的高度；<strong>千萬不要寫下丘</strong>，下丘切面長得完全不一樣。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="567">▶ V1 09:27</a></li>
+<li data-sync-block="s5-l3-b0002" data-section-id="s5-l3" data-chapter-id="s5-l3" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="567" data-end="" data-time-source="precise"><strong>第 18 題　視徑　optic tract</strong>：從視交叉繞過大腦腳外側、走向外側膝狀核的纖維束。 🧑‍🏫 外側膝狀核延伸出來的那條就是視徑。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="567">▶ V1 09:27</a></li>
+<li data-sync-block="s5-l3-b0003" data-section-id="s5-l3" data-chapter-id="s5-l3" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="609" data-end="" data-time-source="precise"><strong>第 19 題　顏面神經　facial nerve</strong>：從顏面神經核出發、繞過外展神經核（形成顏面丘）再往腹外側出腦的纖維。 🧑‍🏫 橋腦切面左右對稱；顏面神經的纖維會繞著外展神經核走，形成<strong>顏面丘</strong>（facial colliculus）。旁邊白白的是三叉神經運動核，別寫錯。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="609">▶ V1 10:09</a></li>
+<li data-sync-block="s5-l3-b0004" data-section-id="s5-l3" data-chapter-id="s5-l3" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="609" data-end="" data-time-source="precise"><strong>第 20 題　外展神經　abducens nerve</strong>：從外展神經核往腹側直直穿過橋腦出腦的纖維；支配外直肌。 🧑‍🏫 這兩條都是第六對；另外連接 III、IV、VI 對的上下縱走纖維是<strong>內側縱束 MLF</strong>——國考多半寫縮寫，記 MLF 就好。<a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="609">▶ V1 10:09</a></li>
+</ul>
+<blockquote>
+<p><strong>【INFO】 逐字稿為 large-v3 自動轉錄、未人工校對；名詞以投影片答案為準。題目圖（遮答案）與題庫在刷題地牢「眼解剖實驗 › 期末練習考：看圖辨認（12/16）」。</strong></p>
+</blockquote>
+</section>
+<section id="s6-l3" class="note-panel summary-section" data-section-kind="summary_note" data-segment-id="s6"><h1 id="b-組錄影同一堂講解另一支手機">B 組錄影：同一堂講解（另一支手機）</h1>
+<ul>
+<li data-sync-block="s6-l3-b0001" data-section-id="s6-l3" data-chapter-id="s6-l3" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="814" data-end="" data-time-source="precise">這段是同一堂課的另一支手機錄影（F73A、72A5 兩段），內容與前面 A 組幾乎相同：從腦幹 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="814">▶ V1 13:34</a>、眼瞼 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="901">▶ V1 15:01</a>、視網膜 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="963">▶ V1 16:03</a>、角膜 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1159">▶ V1 19:19</a>、視神經 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1190">▶ V1 19:50</a>、水晶體 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1254">▶ V1 20:54</a>、中腦 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1292">▶ V1 21:32</a> 到橋腦 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1333">▶ V1 22:13</a>。</li>
+<li data-sync-block="s6-l3-b0002" data-section-id="s6-l3" data-chapter-id="s6-l3" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="814" data-end="" data-time-source="inherited">拍攝角度在學生後方，投影片較小；A 組畫面看不清時可對照這段。</li>
+<li data-sync-block="s6-l3-b0003" data-section-id="s6-l3" data-chapter-id="s6-l3" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1119" data-end="" data-time-source="precise">第 9 題無軸突細胞「調節雙極細胞跟神經節細胞」這段在 B 組錄得較清楚 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1119">▶ V1 18:39</a>；內、外界膜都由 Müller 細胞形成 <a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1144">▶ V1 19:04</a>。</li>
+</ul>
+</section>
+      </section>
+      <div class="split-resizer" id="split-resizer" aria-label="調整總整理與逐字稿高度"></div>
+      <section class="note-half replay-pane" id="replay-pane">
+        <div class="pane-label">REPLAY / 逐字稿索引</div>
+        <div id="replay-empty" class="empty-panel">這個 segment 沒有逐字稿索引。</div>
+        <section id="s1-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s1"><h1 id="題-12腦幹背面滑車神經上丘-逐字稿">題 1–2：腦幹背面（滑車神經、上丘） 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s1-l2-b0001" data-section-id="s1-l2" data-chapter-id="s1-l2" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="0" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="0">▶ V1 00:00</a> 所以你看到這個地方是中腦 這個地方是小腦 你會看到這個地方 會有小腦角 後面是小腦,把它切掉 就是上小腦角 這是中腦小腦角 這個地方是中腦 這個地方像 你在阿瑪像有如同 上面這個就是 中國體 跟我們時光魂光 很有相關 上面兩個讀寫就叫上修</li>
+<li data-sync-block="s1-l2-b0002" data-section-id="s1-l2" data-chapter-id="s1-l2" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="30" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="30">▶ V1 00:30</a> 下面兩個讀寫就叫下修 上修跟下修 這個是從後面發出來 十二堆腦神經中唯一發出來的 從後面發出來的 是跟我們視覺有關的 是負責上學期的華哲神經 這是我們的華哲神經 你寫七恩四絕法 我寫七恩十 然後寫十四堆腦神經 那你假如想要讓學生知道你很厲害</li>
+<li data-sync-block="s1-l2-b0003" data-section-id="s1-l2" data-chapter-id="s1-l2" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="60" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="60">▶ V1 01:00</a> 那你就想要拚 就想要拚到這條線就可以 就看你 那你想要寫C N 那這樣的式不要寫阿拉伯數字的式 那學生也會算錯 要寫羅馬數字的式 來一樣 只是我們讀書的時候會寫1634比較快 可是考試的時候 你在考國考或者是 考比士的時候要小心</li>
+</ul>
+</section>
+<section id="s2-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s2"><h1 id="題-34眼瞼切片提上眼瞼肌眼輪匝肌-逐字稿">題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌） 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s2-l2-b0001" data-section-id="s2-l2" data-chapter-id="s2-l2" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="60" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="60">▶ V1 01:00</a> 這個是眼皮的構造 我們前幾天有說眼皮有很多的構造</li>
+<li data-sync-block="s2-l2-b0002" data-section-id="s2-l2" data-chapter-id="s2-l2" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="90" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="90">▶ V1 01:30</a> 前反跟後反的構造 前反有幾個比較重要的構造 一個是這個骨骼肌 你摸得到 你閉上眼睛的時候有沒有看到 這個皮膚會皺起來 而且你摸得到會皺縮 所以最外面的骨骼肌是什麼肌 眼輪腸肌 你閉著眼睛的時候會摸得到 另外裡面的骨骼肌 那你就摸不到它 在裡面有什麼極上眼瞼肌</li>
+<li data-sync-block="s2-l2-b0003" data-section-id="s2-l2" data-chapter-id="s2-l2" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="120" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="120">▶ V1 02:00</a> 它問題是外面跟裡面 其實你自己摸一下就大概知道 摸得到的是在外面 閉眼的時候 你自己把你的手放在你的眼角的旁邊 摸摸看 你閉眼的時候皮膚會不會有點動 會嘛,因為它很靠近皮膚 所以它最靠近的就是眼瞼肌 極上岩鹼基是在裡面的 所以只是外層和裡面</li>
+</ul>
+</section>
+<section id="s3-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s3"><h1 id="題-510視網膜十層布魯赫氏膜玻璃體-逐字稿">題 5–10：視網膜十層、布魯赫氏膜、玻璃體 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s3-l2-b0001" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="120" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="120">▶ V1 02:00</a> 第五題,這個是視網絨的濕層構造</li>
+<li data-sync-block="s3-l2-b0002" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="150" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="150">▶ V1 02:30</a> 視網絨分層當濕層 第一層是上極層,第二層是感光細胞層 這個是外層綠化 這個是內核層還是外核層 外面的叫外核層,裡面的叫內核層 以內神分界 外面關係大到像草叢上的叫外層層 裡面就叫內層層 這個是神經結細胞 這個是我們的內線 這個地方</li>
+<li data-sync-block="s3-l2-b0003" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="180" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="180">▶ V1 03:00</a> 這個地方有沒有看到 好多好多的這個一個人 你自己注意看 回去看講義 這個就是脈絡膜的微血管 這是小血管 黑色數的是中的跟大的血管 因為大的血管在外面 小的血管在裡面 所以它是葡萄苗的共創 所以這個地方看到 這個地方是脈絡某個血管 那進入到上瘾之間 到等光細胞有一個教訓</li>
+<li data-sync-block="s3-l2-b0004" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="210" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="210">▶ V1 03:30</a> 什麼東西 外層是我們血液屏障 所以第一個就是血管類比細胞 第二個就是木魯克氏玻璃膜 叫Glycine Membrane Plexi 沒有寫Plexi 沒有關係 Plexi 就是透明的意思 像玻璃狀的 所以你看到這是透明狀的 這是基底膜的構造 這是射速商品的基底膜 叫霍魯赫射膜 來 第六體在這個地方 這個是頂著我們人</li>
+<li data-sync-block="s3-l2-b0005" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="240" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="240">▶ V1 04:00</a> 視網膜的人是玻璃體 所以玻璃體假如出現問題異化的話 它沒有頂住視網膜 或者是它有玻璃會造成 牽引性的視網膜玻璃 有聽過嗎 對不對 方醫師也有跟你說過 是我們它會玻璃 有滲漏性的玻璃體 玻璃或者是纖維性的 是我們玻璃 所以要知道什麼是纖維性的 什麼是滲漏性的 第七題是我們的 外蟲狀成 叫Alpha-plasticon-lay</li>
+<li data-sync-block="s3-l2-b0006" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="270" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="270">▶ V1 04:30</a> 那這邊就是內蟲狀成 所以以小三分解 最近好像有看到趙建瑜的新聞 對 那個許謙謙 還會寫情書 我會寫情書還會給大家知道 你們有沒有寫情書 還好還好 我問師母從來沒有寫過情書 因為怕會抓到把柄對不對 現在還有人會寫情書 秉軒你有沒有寫情書 沒有 很厲害</li>
+<li data-sync-block="s3-l2-b0007" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="300" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="300">▶ V1 05:00</a> 壞人 你有沒有寫情書 沒有 男生都 那個不寫寫錯的男生,你都知道 渣男 想當渣男是簡單的 可是有的人可以當渣男 所以這個是小三 小三、小四、小五跟小六 你要知道小三是什麼 雙型細胞 小四是血型細胞 小五叫福德福細胞</li>
+<li data-sync-block="s3-l2-b0008" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="330" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="330">▶ V1 05:30</a> 小六叫穆勒茲細胞 所以這地方是我們的內核層 那內二層的裡面就叫外床狀塵 那裡面就叫內蟲狀塵 像草蟲一樣 亂七八糟的 第九題 你不要放開來看 內二層應該有四種細胞 我也是這麼打電話 哎唷 還一聲 接一聲</li>
+<li data-sync-block="s3-l2-b0009" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="360" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="360">▶ V1 06:00</a> 所以這個地方有一個</li>
+<li data-sync-block="s3-l2-b0010" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="390" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="390">▶ V1 06:30</a> 這個細胞作為調節作用 調節雙脊細胞跟神經脊的細胞 橫著走走 橫著走走 小五就叫銀頭腫細胞 叫Energized cell 第十層你要知道這是內層的 有一條線 這就叫內線膜 那另外一個叫外線膜 在這個地方有一條線</li>
+<li data-sync-block="s3-l2-b0011" data-section-id="s3-l2" data-chapter-id="s3-l2" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="420" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="420">▶ V1 07:00</a> 不管是內線膜跟外線膜 都是誰所形成的 沒有默認是細胞 所以大家知道 它的構造 就是我們11層的膨脹 應該很深 應該跑不倒你</li>
+</ul>
+</section>
+<section id="s4-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s4"><h1 id="題-1116角膜視神經瞳孔水晶體-逐字稿">題 11–16：角膜、視神經、瞳孔、水晶體 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s4-l2-b0001" data-section-id="s4-l2" data-chapter-id="s4-l2" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="420" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="420">▶ V1 07:00</a> 來,這是眼角膜 眼角膜有五層的構造 第一層是上鼻層 第二層是來自於神經脊肌 包不會再生的 會留下疤痕 就叫包蔓式膜 那第三層也不會再生的 它是最後的一層 占十分之九 近視雷射手術</li>
+<li data-sync-block="s4-l2-b0002" data-section-id="s4-l2" data-chapter-id="s4-l2" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="450" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="450">▶ V1 07:30</a> 做resc 或smile 或切割這個地方 我們就切它 因為它不會再生 對不對 所以它是我們的 修瑪是基次神 修瑪在裡面 它是聯想我們中間的 最後的歷程 來 第十三集 第十三集它的名稱很多 因為它是在塞版的前方 這個塞版的前冊 叫Ura Minar Vigil Abhinav 四神經的塞版的前段 或者是眼熊目段</li>
+<li data-sync-block="s4-l2-b0003" data-section-id="s4-l2" data-chapter-id="s4-l2" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="480" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="480">▶ V1 08:00</a> 或者是仕符 所以他的名稱有這麼多 所以重點是他是以為沒有學校功課 沒有,而且他是最廣的一段 而且是四神經中最細的 這裡在四神經中央的就叫中央動脈跟靜脈 當動脈比較細、管理比較厚 靜脈比較粗、管理比較廣 所以這是中央動脈 然後寫動脈,因為它有兩條</li>
+<li data-sync-block="s4-l2-b0004" data-section-id="s4-l2" data-chapter-id="s4-l2" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="510" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="510">▶ V1 08:30</a> 一個是動脈,一個就是靜脈 第十五級這個地方是紅膜的地方 紅膜跟紅膜之間它是防水流動 這邊是後膀,這個地方往前,往去流動 所以後膀跟前膀之間這個洞就是我們的Q孔 孔孔的地方 所以你看到它是孔孔的地方 第十六級,第十六級,光起來 這是水晶體的前面,因為這是朝斜面 而且它的基底膜是比較厚的構造</li>
+<li data-sync-block="s4-l2-b0005" data-section-id="s4-l2" data-chapter-id="s4-l2" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="540" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="540">▶ V1 09:00</a> 它是我們的 sub-capsule sub就是下的意思 capsule就是能的意思 所以叫能下上體 對不對 那你少寫 你要寫一個字 前來是後 有細胞的在前面 前面才有黃水 後面是玻璃體 留養分 對不對 所以你要寫 antiminal sub-capsule exilium 前腦的下體 下體 前腦下的上體細胞</li>
+</ul>
+</section>
+<section id="s5-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s5"><h1 id="題-1720中腦與橋腦切片-逐字稿">題 17–20：中腦與橋腦切片 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s5-l2-b0001" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="540" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="540">▶ V1 09:00</a> 第十七題是Saccharia colliculus 上丘</li>
+<li data-sync-block="s5-l2-b0002" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="570" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="570">▶ V1 09:30</a> 因為你已經看到雙國體 雙國體是在上面的 無同 而且你會看到這個地方有 我們的內側膝撞跟外側膝撞 為什麼 因為這個外側膝撞會有一點伸縮感 這是視鏡 所以還是有二在上面 三在下面 所以上丘是在上面 所以你會看到這二套冷靜的是上修的過操</li>
+<li data-sync-block="s5-l2-b0003" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="600" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="600">▶ V1 10:00</a> 放你自己 你千萬不要寫下修 因為下修看到的過操跟上修的前面的過操 完全是不一樣的 來第十九集啊 你會看到這個地方 其實中間是對稱的 這邊看得到嗎 這邊中間是對稱的 跑這邊跟跑這邊都是地理 還記得嗎 因為這是喬腦的地方 那6接下來是7跟8</li>
+<li data-sync-block="s5-l2-b0004" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="630" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="630">▶ V1 10:30</a> 所以考這兩個是一樣的 可是考這一個就不是7跟8了 因為我看到這個是中腦核的地方 它是三叉神經的分離感覺的地方 所以這個是三叉神經的運動核 所以這個地方是三叉神經 這邊是三叉神經 這是顏面神經的運狀 就是Facial motor nucleus</li>
+<li data-sync-block="s5-l2-b0005" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="660" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="660">▶ V1 11:00</a> 所以顏面神經會這樣子沿著 顏面球 怎麼樣 怎麼樣 這邊會沿著這個甲醣這個構造叫Facial colloquius 顏面球 所以會繞著它會形成的這個是顏面神經 顏面神經 所以你再看一下 所以這兩個都是第六 這邊也是第六 這個是第六 那接下來就是七跟八</li>
+<li data-sync-block="s5-l2-b0006" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="690" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="690">▶ V1 11:30</a> 那這個是Facial Motor Nucleus 叫顏面神經盒 所以顏面神經盒在運動 在這個地方會形成顏面神經 那假頭這個你要想一想 因為這個是什麼東西 連接第三第四第六對腦神經 上下的路徑神經樹 走在內側的縱軸神經樹 就叫內側縱樹 叫medial longitudinal fasciculus</li>
+<li data-sync-block="s5-l2-b0007" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="720" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="720">▶ V1 12:00</a> 你不要寫這麼長 你就寫NNF medial L就是 logitudinal 縱軸的 F就是fasciculus的神經樹 所以寫NNF 一般國考 它會寫縮寫 他會寫全名再寫縮寫 所以你們不用記全名 除非以後你們要當老師 那你就記縮寫就好</li>
+<li data-sync-block="s5-l2-b0008" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="750" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="750">▶ V1 12:30</a> 因為這個名詞太長了 大部分的都是用縮寫 在這個地方 所以他的神經路徑 注意放大來看他是上下左 那這邊的黑白白的地方 這個就不是顏面神經盒 那這邊白白的地方是三叉神經的運動盒 假如考右邊的話 這是三叉神經的運動盒 所以這個黑黑的很粗很粗 你會看到非常粗</li>
+<li data-sync-block="s5-l2-b0009" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="780" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="780">▶ V1 13:00</a> 對不對 它不像顏面神經細細的 那是最粗最大的 這是三叉神經 因為看到三叉神經 這個神經盒就是三叉神經的運動盒 這是顏面神經 這個白白的是形成顏面神經的 就是臉面神經的律動 大約就這樣子 有沒有問題 有沒有哪一個需要 看不懂的 需要稍微講解的 有沒有 沒有喔</li>
+<li data-sync-block="s5-l2-b0010" data-section-id="s5-l2" data-chapter-id="s5-l2" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="810" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="810">▶ V1 13:30</a> 你覺得OK嗎 還可以</li>
+</ul>
+</section>
+<section id="s6-l2" class="note-panel replay-section" data-section-kind="transcript_index" data-segment-id="s6"><h1 id="b-組錄影同一堂講解另一支手機內容重複-逐字稿">B 組錄影：同一堂講解（另一支手機，內容重複） 逐字稿</h1>
+<blockquote>
+<p><strong>【INFO】 本機 whisper 轉錄，<mark>未經人工逐字校對</mark>；英文術語有辨識誤差，正確用詞以整理稿為準。</strong></p>
+</blockquote>
+<ul>
+<li data-sync-block="s6-l2-b0001" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="810" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="810">▶ V1 13:30</a> 所以你看到這個地方是中腦 這個地方是喬腦 所以你會看到這個地方 會有小腦角 因為後面是小腦把它切掉 會看到小腦腔 這是上小腦腔 這是中腦小腦腔 這是下小腦腔 來 這一地方是中腦 所以這個地方像 你在打麻將有五頭嘛 對不對 所以上面這個也就是 雙脖體 日夜週期跟我們世觀很光</li>
+<li data-sync-block="s6-l2-b0002" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="840" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="840">▶ V1 14:00</a> 很有相關 所以盲女會早熟 那上面兩個突起就叫上秋 那下面兩個突起就叫下秋 所以有上秋跟下秋 那這個是從後面發出來 12吋腦神經中唯一發出來的 從後面發出來是跟我們視覺有關的 是負責上邪經的華哲神經 所以這是我們的華哲神經 你寫CN4就好 就寫CN4 然後寫12吋腦神經</li>
+<li data-sync-block="s6-l2-b0003" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="870" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="870">▶ V1 14:30</a> 那你假如想要讓學姐知道你很厲害 那你就想要拼 就Chalky-1那種邪可以 就看你 我讓你寫CN 那個四不要寫阿拉伯數字的四 那個學姐會穿錯 要寫羅馬數字的四 它一樣 只是我們讀書的時候會寫一二三四比較快 可是考試的時候 也在考國考或者是 考比士的時候要小心 這邊都是</li>
+<li data-sync-block="s6-l2-b0004" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="900" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="900">▶ V1 15:00</a> 這個是眼皮的構造 所以我們前幾天有說 眼皮有很多的構造 有分成前板跟後板的構造 那前方有幾個比較重要的構造 一個是這個骨骼肌 你自己摸得到 你閉上眼睛的時候有沒有看到 這個皮膚會皺起來 而且你摸得到會皺縮 所以最外面的骨骼肌是什麼肌 眼輪雜肌 你閉著眼睛的時候會摸得到 對不對 那液化裡面的骨骼肌 那你就摸不到啦 對不對</li>
+<li data-sync-block="s6-l2-b0005" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="930" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="930">▶ V1 15:30</a> 再在裡面的那個就是什麼肌肉 皮上眼前肌 所以它問題是外面跟裡面 其實你自己摸一下就大約知道 摸的到的是在外面 你畢業的時候 你自己把你的手放在你的眼角的旁邊 摸摸看 你畢業的時候皮膚就跟著動 不會吧 因為它很高清皮膚 所以它最高清的就是眼淋沙漆 那體上眼睛其實是在裡面的 所以只是外面的跟裡面</li>
+<li data-sync-block="s6-l2-b0006" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="960" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="960">▶ V1 16:00</a> 第五題 這個是視網膜的石層的構造 視網膜分成哪十層 第一層是上極層 第二層是感光細胞層 那這個是我們的外線膜 這是外層的地方 那這個是內核層 還是外核層 外面的叫外核層嘛 那裡面的叫內核層 那以內核層分界 外面的不關細胞 它會這樣炒出來 叫外重層 裡面就叫內重層 那這個是神經體的細胞</li>
+<li data-sync-block="s6-l2-b0007" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="990" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="990">▶ V1 16:30</a> 那這個是我們的內界膜 那這個地方啦 這個地方有沒有看到 好多好多的這一個一個的東西 你自己注意看 你回去看講義 那這個就是脈絡膜的微血管 這是小血管 那黑色數的是中和跟大的血管 因為大的血管在外面 小的血管在裡面 所以應該是腦門的構造 那所以這個地方會看到 這個地方是脈絡 脈絡膜微血管</li>
+<li data-sync-block="s6-l2-b0008" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1020" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1020">▶ V1 17:00</a> 射出到上皮之間的光光細胞有一個叫 什麼東西 外層射往我們血液屏障 所以第一個就是血管內體細胞 第二個就是布魯赫氏玻璃膜 叫Glycemebrane Glycemebrane沒有寫Glycemebrane Glycemebrane就是透明的意思 像玻璃狀的 所以你看到這個是透明狀的 這是基底膜的構造 這是射出上皮的基底膜 叫布魯赫氏膜</li>
+<li data-sync-block="s6-l2-b0009" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1050" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1050">▶ V1 17:30</a> 第六體在這個地方 這個是頂著我們的 視網膜的是玻璃體 所以玻璃體假如出現問題異化的話 它沒有頂住視網膜 或者是它有玻璃會造成 牽引性的視網膜玻璃 有聽過嘛 對不對 方醫生有跟您說過 視網膜它會玻璃 有滲漏性的玻璃體玻璃 或者是牽引性的視網膜玻璃 所以要知道什麼是牽引性的 是滲漏性的</li>
+<li data-sync-block="s6-l2-b0010" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1080" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1080">▶ V1 18:00</a> 來 第七題是我們的外蟲狀成 叫Alterplastic bone layer 那這邊就是內蟲狀成 所以以小三分界 最近好像有看到趙建民的新聞 對不對 我那時候有寫一篇一篇 哇 好紅喔 還寫情書 你們會寫情書還會給大家知道 你們有沒有寫情書 還能拿到 我跟師父從來沒有問過師父 因為怕會抓到把柄子 對不對 現在還有人會寫青書 秉軒你有沒有寫青書</li>
+<li data-sync-block="s6-l2-b0011" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1110" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1110">▶ V1 18:30</a> 沒有 跟我一樣 很厲害 就說算你賺美 再想想看 所以這個地方啊 這個地方有一個細胞 作為調節作用 調節雙極細胞 跟神經結細胞之間的 橫的走標 小五啊 就叫無可補細胞 叫Anachronism 第十層你要知道這是內層的 有一條線 這就叫內線膜</li>
+<li data-sync-block="s6-l2-b0012" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1140" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1140">▶ V1 19:00</a> 那另外一個叫外線膜 在這個地方有一條線 不管是內線膜跟外線膜 都是誰所形成的 小六 穆勒茨西 對不對 所以要知道它的構造 這是我們的十層 我們應該 應該考慮到你 來 這是眼角膜 眼角膜就是五層的構造 第一層是上皮層 第二層是來自於神經脊細胞 不會再生的 會留下八個叫包患是膜 它第三層也不會再生</li>
+<li data-sync-block="s6-l2-b0013" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1170" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1170">▶ V1 19:30</a> 它是最後的一層 占十分之九 靜視雷這手術做Lesson或Smile 或切割這個地方 為什麼我們會切它 因為它不會再生 對不對 所以它是我們的Soma 是基尺 Soma 類 它是圓角膜的中間的最後的一層 來 第十三集 第十三集它的名聲很多 因為它是在腮板的前方 腮板的前側 叫Pramenor region of parthenum</li>
+<li data-sync-block="s6-l2-b0014" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1200" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1200">▶ V1 20:00</a> 四神經的腮板的前段 或者是眼球那一段 或者是視乳圖 所以它的名稱有這麼多個 所以重點是它是有沒有水窍好戶 沒有 而且它是最廣的一段 而且是四神經中最細的 這裡面中央的走的 走在四神經中央的 這個叫中央動脈跟靜脈 那動脈比較細 管壁比較厚 靜脈比較粗 管壁比較薄 所以這是中央動脈</li>
+<li data-sync-block="s6-l2-b0015" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1230" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1230">▶ V1 20:30</a> 你要寫動脈 因為它有兩條 一個是動脈 一個就是靜脈 那第十五級這個地方是紅膜的地方 紅膜跟紅膜之間它是防水流通 這邊是後膀這個地方往前膀去流動 所以後膀跟前膀之間 這個洞就是我們的pupil 瞳孔的地方 所以你看到它是瞳孔的地方 來 第16題 第16題 光起來 這是水晶體的前面</li>
+<li data-sync-block="s6-l2-b0016" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1260" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1260">▶ V1 21:00</a> 因為這是朝前面 而且它的基底膜是比較厚的構造 它是我們的上 capsule 上就是下的意思 capsule就是囊的意思 所以叫囊下上皮 對不對 那你少寫 要寫一個字 前還是後 有細胞就在前面嘛 前面才有防水 後面是玻璃體沒有養分 對不對 所以你要寫 anterior subtextual axillary 前囊的下體 前囊下的上體細胞</li>
+<li data-sync-block="s6-l2-b0017" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1290" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1290">▶ V1 21:30</a> 第十七題是 superior colliculus 上丘 因為你已經看到 雙活體了 雙活體是在上面 不同嘛 對不對 而且你會看到這個地方有 就是我們的內側膝撞合跟外側膝撞合 為什麼 因為這個外側膝撞合會延伸出來的 這是視鏡 所以還記得2在上面 3在下面 所以上丘是在上面</li>
+<li data-sync-block="s6-l2-b0018" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1320" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1320">▶ V1 22:00</a> 所以你會看到跟2靠的很近的是上丘的構造 你千萬不要寫下丘 因為下丘看到的構造跟上丘的切片的構造 完全是不一樣的 來 第十九題啊 你會看到這個地方 其實中間是對稱的 這邊看得到嗎 中間是對稱的 考這邊跟考這邊都是theory 因為從 這是橋腦的地方</li>
+<li data-sync-block="s6-l2-b0019" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1350" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1350">▶ V1 22:30</a> 那real接下來是 這是real 接下來是7跟8 所以考這兩個是一樣的 可是考這一個就不是7跟8了 因為我看到這個是中腦的地方 它是三叉神經的分離感覺的地方 所以這個是三叉神經的運動 所以這個地方是三叉神經 這邊是三叉神經 這是顏面神經的運動</li>
+<li data-sync-block="s6-l2-b0020" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1380" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1380">▶ V1 23:00</a> 這是非修 對 顏面神經會這樣子沿著 顏面修 這邊會沿著這個甲草這個過程叫非修口 就是直接面修 所以會繞著它會形成的這個是原面神經 原面神經 所以你再看一下 所以這個地方是 這兩個都是第六</li>
+<li data-sync-block="s6-l2-b0021" data-section-id="s6-l2" data-chapter-id="s6-l2" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-start="1410" data-end="" data-time-source="precise"><a class="ts" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="1410">▶ V1 23:30</a> 這邊也是第六 這個是第六 那接下來就是</li>
+</ul>
+</section>
+      </section>
+    </div>
+  </main>
+  <aside class="segment-drawer" id="segment-drawer">
+    <div class="drawer-head"><strong>Segments</strong></div>
+    <div class="segment-group">總覽</div>
+<button class="segment-card" type="button" data-segment-id="s7" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38.0"><span class="segment-number">seg01</span><span class="segment-title">全場總整理</span><span class="segment-meta">總整理 / 逐字索引 · 總長 09:34</span></button>
+<div class="segment-group"></div>
+<button class="segment-card" type="button" data-segment-id="s1" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="38.0"><span class="segment-number">seg02</span><span class="segment-title">題 1–2：腦幹背面（滑車神經、上丘）</span><span class="segment-meta">總整理 / 逐字索引 · 總長 01:45</span></button>
+<button class="segment-card" type="button" data-segment-id="s2" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="85.0"><span class="segment-number">seg03</span><span class="segment-title">題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）</span><span class="segment-meta">總整理 / 逐字索引 · 總長 01:45</span></button>
+<button class="segment-card" type="button" data-segment-id="s3" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="146.0"><span class="segment-number">seg04</span><span class="segment-title">題 5–10：視網膜十層、布魯赫氏膜、玻璃體</span><span class="segment-meta">總整理 / 逐字索引 · 總長 05:45</span></button>
+<button class="segment-card" type="button" data-segment-id="s4" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="434.0"><span class="segment-number">seg05</span><span class="segment-title">題 11–16：角膜、視神經、瞳孔、水晶體</span><span class="segment-meta">總整理 / 逐字索引 · 總長 02:45</span></button>
+<button class="segment-card" type="button" data-segment-id="s5" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="567.0"><span class="segment-number">seg06</span><span class="segment-title">題 17–20：中腦與橋腦切片</span><span class="segment-meta">總整理 / 逐字索引 · 總長 05:15</span></button>
+<button class="segment-card" type="button" data-segment-id="s6" data-file="20261216_眼解剖實驗_期末練習考講解.mp4" data-t="814.0"><span class="segment-number">seg07</span><span class="segment-title">B 組錄影：同一堂講解（另一支手機，內容重複）</span><span class="segment-meta">總整理 / 逐字索引 · 總長 10:45</span></button>
+  </aside>
+</div>
+<script>const TIMELINE = {"schema_version": 3, "viewer_version": "layout2/2026.10.13", "profile": "interactive_html", "layout": "segment-drawer-right", "course": "_lecture", "date": "", "media_root": ".", "media_root_relative_to_html": ".", "media_src": {"20261216_眼解剖實驗_期末練習考講解.mp4": "lecture.mp4"}, "media_parts": [{"file": "20261216_眼解剖實驗_期末練習考講解.mp4", "relative_path": "lecture.mp4", "exists": true, "duration_sec": null}], "chapters": [{"chapter_id": "s7-l3", "section_id": "s7-l3", "title": "總整理 — seg07 全場總整理", "group": "總覽", "section_kind": "summary_note", "source_order": 0, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 38.0, "end_sec": 612.0, "first_block_id": "s7-l3-b0001", "block_count": 7}, {"chapter_id": "s1-l2", "section_id": "s1-l2", "title": "逐字稿索引 — seg01 題 1–2：腦幹背面（滑車神經、上丘）", "group": "", "section_kind": "transcript_index", "source_order": 1, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 0.0, "end_sec": 105.0, "first_block_id": "s1-l2-b0001", "block_count": 3}, {"chapter_id": "s1-l3", "section_id": "s1-l3", "title": "總整理 — seg01 題 1–2：腦幹背面（滑車神經、上丘）", "group": "", "section_kind": "summary_note", "source_order": 1, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 14.0, "end_sec": 83.0, "first_block_id": "s1-l3-b0001", "block_count": 2}, {"chapter_id": "s2-l2", "section_id": "s2-l2", "title": "逐字稿索引 — seg02 題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）", "group": "", "section_kind": "transcript_index", "source_order": 2, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 60.0, "end_sec": 165.0, "first_block_id": "s2-l2-b0001", "block_count": 3}, {"chapter_id": "s2-l3", "section_id": "s2-l3", "title": "總整理 — seg02 題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）", "group": "", "section_kind": "summary_note", "source_order": 2, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 85.0, "end_sec": 130.0, "first_block_id": "s2-l3-b0001", "block_count": 2}, {"chapter_id": "s3-l2", "section_id": "s3-l2", "title": "逐字稿索引 — seg03 題 5–10：視網膜十層、布魯赫氏膜、玻璃體", "group": "", "section_kind": "transcript_index", "source_order": 3, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 120.0, "end_sec": 465.0, "first_block_id": "s3-l2-b0001", "block_count": 11}, {"chapter_id": "s3-l3", "section_id": "s3-l3", "title": "總整理 — seg03 題 5–10：視網膜十層、布魯赫氏膜、玻璃體", "group": "", "section_kind": "summary_note", "source_order": 3, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 146.0, "end_sec": 456.0, "first_block_id": "s3-l3-b0001", "block_count": 6}, {"chapter_id": "s4-l2", "section_id": "s4-l2", "title": "逐字稿索引 — seg04 題 11–16：角膜、視神經、瞳孔、水晶體", "group": "", "section_kind": "transcript_index", "source_order": 4, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 420.0, "end_sec": 585.0, "first_block_id": "s4-l2-b0001", "block_count": 5}, {"chapter_id": "s4-l3", "section_id": "s4-l3", "title": "總整理 — seg04 題 11–16：角膜、視神經、瞳孔、水晶體", "group": "", "section_kind": "summary_note", "source_order": 4, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 434.0, "end_sec": 575.0, "first_block_id": "s4-l3-b0001", "block_count": 6}, {"chapter_id": "s5-l2", "section_id": "s5-l2", "title": "逐字稿索引 — seg05 題 17–20：中腦與橋腦切片", "group": "", "section_kind": "transcript_index", "source_order": 5, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 540.0, "end_sec": 855.0, "first_block_id": "s5-l2-b0001", "block_count": 10}, {"chapter_id": "s5-l3", "section_id": "s5-l3", "title": "總整理 — seg05 題 17–20：中腦與橋腦切片", "group": "", "section_kind": "summary_note", "source_order": 5, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 567.0, "end_sec": 654.0, "first_block_id": "s5-l3-b0001", "block_count": 4}, {"chapter_id": "s6-l2", "section_id": "s6-l2", "title": "逐字稿索引 — seg06 B 組錄影：同一堂講解（另一支手機，內容重複）", "group": "", "section_kind": "transcript_index", "source_order": 6, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 810.0, "end_sec": 1455.0, "first_block_id": "s6-l2-b0001", "block_count": 21}, {"chapter_id": "s6-l3", "section_id": "s6-l3", "title": "總整理 — seg06 B 組錄影：同一堂講解（另一支手機，內容重複）", "group": "", "section_kind": "summary_note", "source_order": 6, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 814.0, "end_sec": 1164.0, "first_block_id": "s6-l3-b0001", "block_count": 3}], "segments": [{"segment_id": "s7", "segment_number": "seg01", "title": "全場總整理", "group": "總覽", "group_label": "總覽", "source_order": 0, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 38.0, "end_sec": 612.0, "duration_sec": 574.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s7-l3", "replay_section_id": "s7-l3", "summary_first_block_id": "s7-l3-b0001", "replay_first_block_id": "s7-l3-b0001", "section_ids": ["s7-l3", "s7-l3"]}, {"segment_id": "s1", "segment_number": "seg02", "title": "題 1–2：腦幹背面（滑車神經、上丘）", "group": "", "group_label": "", "source_order": 1, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 38.0, "end_sec": 105.0, "duration_sec": 105.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s1-l3", "replay_section_id": "s1-l2", "summary_first_block_id": "s1-l3-b0001", "replay_first_block_id": "s1-l2-b0001", "section_ids": ["s1-l3", "s1-l2"]}, {"segment_id": "s2", "segment_number": "seg03", "title": "題 3–4：眼瞼切片（提上眼瞼肌、眼輪匝肌）", "group": "", "group_label": "", "source_order": 2, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 85.0, "end_sec": 165.0, "duration_sec": 105.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s2-l3", "replay_section_id": "s2-l2", "summary_first_block_id": "s2-l3-b0001", "replay_first_block_id": "s2-l2-b0001", "section_ids": ["s2-l3", "s2-l2"]}, {"segment_id": "s3", "segment_number": "seg04", "title": "題 5–10：視網膜十層、布魯赫氏膜、玻璃體", "group": "", "group_label": "", "source_order": 3, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 146.0, "end_sec": 465.0, "duration_sec": 345.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s3-l3", "replay_section_id": "s3-l2", "summary_first_block_id": "s3-l3-b0001", "replay_first_block_id": "s3-l2-b0001", "section_ids": ["s3-l3", "s3-l2"]}, {"segment_id": "s4", "segment_number": "seg05", "title": "題 11–16：角膜、視神經、瞳孔、水晶體", "group": "", "group_label": "", "source_order": 4, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 434.0, "end_sec": 585.0, "duration_sec": 165.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s4-l3", "replay_section_id": "s4-l2", "summary_first_block_id": "s4-l3-b0001", "replay_first_block_id": "s4-l2-b0001", "section_ids": ["s4-l3", "s4-l2"]}, {"segment_id": "s5", "segment_number": "seg06", "title": "題 17–20：中腦與橋腦切片", "group": "", "group_label": "", "source_order": 5, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 567.0, "end_sec": 855.0, "duration_sec": 315.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s5-l3", "replay_section_id": "s5-l2", "summary_first_block_id": "s5-l3-b0001", "replay_first_block_id": "s5-l2-b0001", "section_ids": ["s5-l3", "s5-l2"]}, {"segment_id": "s6", "segment_number": "seg07", "title": "B 組錄影：同一堂講解（另一支手機，內容重複）", "group": "", "group_label": "", "source_order": 6, "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 814.0, "end_sec": 1455.0, "duration_sec": 645.0, "media_files": ["20261216_眼解剖實驗_期末練習考講解.mp4"], "summary_section_id": "s6-l3", "replay_section_id": "s6-l2", "summary_first_block_id": "s6-l3-b0001", "replay_first_block_id": "s6-l2-b0001", "section_ids": ["s6-l3", "s6-l2"]}], "note_blocks": [{"block_id": "s7-l3-b0001", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 38.0, "end_sec": 85.0, "time_source": "precise", "inherited_from_block_id": null, "text": "腦幹背面：唯一從背面出腦的是滑車神經 CN IV，寫羅馬數字 ▶ V1 00:38；上面一對隆起是上丘 ▶ V1 00:28。", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s7-l3-b0002", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 85.0, "end_sec": 146.0, "time_source": "precise", "inherited_from_block_id": null, "text": "眼瞼：摸得到的在外＝眼輪匝肌，在裡＝提上眼瞼肌 ▶ V1 01:25。", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s7-l3-b0003", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 146.0, "end_sec": 434.0, "time_source": "precise", "inherited_from_block_id": null, "text": "視網膜：外層血液視網膜屏障＝脈絡膜微血管內皮＋布魯赫氏膜 ▶ V1 02:26；內核層四種細胞「小三小四小五小六」 ▶ V1 05:18；內、外界膜都是 Müller 細胞 ▶ V1 06:51。", "section_kind": "summary_note", "source_order": 3}, {"block_id": "s7-l3-b0004", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 434.0, "end_sec": 464.0, "time_source": "precise", "inherited_from_block_id": null, "text": "角膜：鮑曼氏膜不再生、基質佔 9/10 ▶ V1 07:14。", "section_kind": "summary_note", "source_order": 4}, {"block_id": "s7-l3-b0005", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 464.0, "end_sec": 530.0, "time_source": "precise", "inherited_from_block_id": null, "text": "視神經：篩板前段名稱很多；中央動脈較細壁厚 ▶ V1 07:44。", "section_kind": "summary_note", "source_order": 5}, {"block_id": "s7-l3-b0006", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 530.0, "end_sec": 567.0, "time_source": "precise", "inherited_from_block_id": null, "text": "水晶體：寫「前囊下上皮」 ▶ V1 08:50。", "section_kind": "summary_note", "source_order": 6}, {"block_id": "s7-l3-b0007", "section_id": "s7-l3", "chapter_id": "s7-l3", "segment_id": "s7", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 567.0, "end_sec": 612.0, "time_source": "precise", "inherited_from_block_id": null, "text": "中腦：看到膝狀體＝上丘高度，別寫下丘 ▶ V1 09:27；橋腦：顏面神經繞外展神經核形成顏面丘、MLF 記縮寫 ▶ V1 10:09。", "section_kind": "summary_note", "source_order": 7}, {"block_id": "s1-l2-b0001", "section_id": "s1-l2", "chapter_id": "s1-l2", "segment_id": "s1", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 0.0, "end_sec": 30.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 00:00 所以你看到這個地方是中腦 這個地方是小腦 你會看到這個地方 會有小腦角 後面是小腦,把它切掉 就是上小腦角 這是中腦小腦角 這個地方是中腦 這個地方像 你在阿瑪像有如同 上面這個就是 中國體 跟我們時光魂光 很有相關 上面兩個讀寫就叫上修", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s1-l2-b0002", "section_id": "s1-l2", "chapter_id": "s1-l2", "segment_id": "s1", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 30.0, "end_sec": 60.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 00:30 下面兩個讀寫就叫下修 上修跟下修 這個是從後面發出來 十二堆腦神經中唯一發出來的 從後面發出來的 是跟我們視覺有關的 是負責上學期的華哲神經 這是我們的華哲神經 你寫七恩四絕法 我寫七恩十 然後寫十四堆腦神經 那你假如想要讓學生知道你很厲害", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s1-l2-b0003", "section_id": "s1-l2", "chapter_id": "s1-l2", "segment_id": "s1", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 60.0, "end_sec": 105.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 01:00 那你就想要拚 就想要拚到這條線就可以 就看你 那你想要寫C N 那這樣的式不要寫阿拉伯數字的式 那學生也會算錯 要寫羅馬數字的式 來一樣 只是我們讀書的時候會寫1634比較快 可是考試的時候 你在考國考或者是 考比士的時候要小心", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s1-l3-b0001", "section_id": "s1-l3", "chapter_id": "s1-l3", "segment_id": "s1", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 38.0, "end_sec": 83.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 1 題 滑車神經 trochlear nerve：中腦背側、下丘下方出腦的細神經；支配上斜肌。 🧑‍🏫 12 對腦神經中唯一從腦幹背面出來的就是滑車神經（CN IV）；寫 CN 時數字要寫羅馬數字 IV，不要寫阿拉伯數字，國考或比賽時要小心。▶ V1 00:38", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s1-l3-b0002", "section_id": "s1-l3", "chapter_id": "s1-l3", "segment_id": "s1", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 14.0, "end_sec": 38.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 2 題 上丘 superior colliculus：中腦背面四疊體上面那一對隆起；與視覺反射（眼球轉向）有關。 🧑‍🏫 中腦背面四個突起（四疊體）：上面兩個是上丘、下面兩個是下丘；上丘跟視覺有關。▶ V1 00:14", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s2-l2-b0001", "section_id": "s2-l2", "chapter_id": "s2-l2", "segment_id": "s2", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 60.0, "end_sec": 90.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 01:00 這個是眼皮的構造 我們前幾天有說眼皮有很多的構造", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s2-l2-b0002", "section_id": "s2-l2", "chapter_id": "s2-l2", "segment_id": "s2", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 90.0, "end_sec": 120.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 01:30 前反跟後反的構造 前反有幾個比較重要的構造 一個是這個骨骼肌 你摸得到 你閉上眼睛的時候有沒有看到 這個皮膚會皺起來 而且你摸得到會皺縮 所以最外面的骨骼肌是什麼肌 眼輪腸肌 你閉著眼睛的時候會摸得到 另外裡面的骨骼肌 那你就摸不到它 在裡面有什麼極上眼瞼肌", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s2-l2-b0003", "section_id": "s2-l2", "chapter_id": "s2-l2", "segment_id": "s2", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 120.0, "end_sec": 165.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 02:00 它問題是外面跟裡面 其實你自己摸一下就大概知道 摸得到的是在外面 閉眼的時候 你自己把你的手放在你的眼角的旁邊 摸摸看 你閉眼的時候皮膚會不會有點動 會嘛,因為它很靠近皮膚 所以它最靠近的就是眼瞼肌 極上岩鹼基是在裡面的 所以只是外層和裡面", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s2-l3-b0001", "section_id": "s2-l3", "chapter_id": "s2-l3", "segment_id": "s2", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 85.0, "end_sec": 85.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 3 題 提上眼瞼肌 levator palpebrae superioris：眼瞼深層（靠內）的骨骼肌；動眼神經（CN III）支配，負責睜眼。 🧑‍🏫 眼瞼前層有兩條骨骼肌：摸得到的在外面（眼輪匝肌）；摸不到、在裡面的是提上眼瞼肌。▶ V1 01:25", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s2-l3-b0002", "section_id": "s2-l3", "chapter_id": "s2-l3", "segment_id": "s2", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 85.0, "end_sec": 130.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 4 題 眼輪匝肌 orbicularis oculi：最靠近皮膚的骨骼肌；顏面神經（CN VII）支配，負責閉眼。 🧑‍🏫 閉眼時把手放在眼角旁邊，皮膚會皺、摸得到在收縮的，就是最外層的眼輪匝肌。▶ V1 01:25", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s3-l2-b0001", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 120.0, "end_sec": 150.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 02:00 第五題,這個是視網絨的濕層構造", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s3-l2-b0002", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 150.0, "end_sec": 180.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 02:30 視網絨分層當濕層 第一層是上極層,第二層是感光細胞層 這個是外層綠化 這個是內核層還是外核層 外面的叫外核層,裡面的叫內核層 以內神分界 外面關係大到像草叢上的叫外層層 裡面就叫內層層 這個是神經結細胞 這個是我們的內線 這個地方", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s3-l2-b0003", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 180.0, "end_sec": 210.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 03:00 這個地方有沒有看到 好多好多的這個一個人 你自己注意看 回去看講義 這個就是脈絡膜的微血管 這是小血管 黑色數的是中的跟大的血管 因為大的血管在外面 小的血管在裡面 所以它是葡萄苗的共創 所以這個地方看到 這個地方是脈絡某個血管 那進入到上瘾之間 到等光細胞有一個教訓", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s3-l2-b0004", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 210.0, "end_sec": 240.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 03:30 什麼東西 外層是我們血液屏障 所以第一個就是血管類比細胞 第二個就是木魯克氏玻璃膜 叫Glycine Membrane Plexi 沒有寫Plexi 沒有關係 Plexi 就是透明的意思 像玻璃狀的 所以你看到這是透明狀的 這是基底膜的構造 這是射速商品的基底膜 叫霍魯赫射膜 來 第六體在這個地方 這個是頂著我們人", "section_kind": "transcript_index", "source_order": 4}, {"block_id": "s3-l2-b0005", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 240.0, "end_sec": 270.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 04:00 視網膜的人是玻璃體 所以玻璃體假如出現問題異化的話 它沒有頂住視網膜 或者是它有玻璃會造成 牽引性的視網膜玻璃 有聽過嗎 對不對 方醫師也有跟你說過 是我們它會玻璃 有滲漏性的玻璃體 玻璃或者是纖維性的 是我們玻璃 所以要知道什麼是纖維性的 什麼是滲漏性的 第七題是我們的 外蟲狀成 叫Alpha-plasticon-lay", "section_kind": "transcript_index", "source_order": 5}, {"block_id": "s3-l2-b0006", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 270.0, "end_sec": 300.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 04:30 那這邊就是內蟲狀成 所以以小三分解 最近好像有看到趙建瑜的新聞 對 那個許謙謙 還會寫情書 我會寫情書還會給大家知道 你們有沒有寫情書 還好還好 我問師母從來沒有寫過情書 因為怕會抓到把柄對不對 現在還有人會寫情書 秉軒你有沒有寫情書 沒有 很厲害", "section_kind": "transcript_index", "source_order": 6}, {"block_id": "s3-l2-b0007", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 300.0, "end_sec": 330.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 05:00 壞人 你有沒有寫情書 沒有 男生都 那個不寫寫錯的男生,你都知道 渣男 想當渣男是簡單的 可是有的人可以當渣男 所以這個是小三 小三、小四、小五跟小六 你要知道小三是什麼 雙型細胞 小四是血型細胞 小五叫福德福細胞", "section_kind": "transcript_index", "source_order": 7}, {"block_id": "s3-l2-b0008", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 330.0, "end_sec": 360.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 05:30 小六叫穆勒茲細胞 所以這地方是我們的內核層 那內二層的裡面就叫外床狀塵 那裡面就叫內蟲狀塵 像草蟲一樣 亂七八糟的 第九題 你不要放開來看 內二層應該有四種細胞 我也是這麼打電話 哎唷 還一聲 接一聲", "section_kind": "transcript_index", "source_order": 8}, {"block_id": "s3-l2-b0009", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 360.0, "end_sec": 390.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 06:00 所以這個地方有一個", "section_kind": "transcript_index", "source_order": 9}, {"block_id": "s3-l2-b0010", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 390.0, "end_sec": 420.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 06:30 這個細胞作為調節作用 調節雙脊細胞跟神經脊的細胞 橫著走走 橫著走走 小五就叫銀頭腫細胞 叫Energized cell 第十層你要知道這是內層的 有一條線 這就叫內線膜 那另外一個叫外線膜 在這個地方有一條線", "section_kind": "transcript_index", "source_order": 10}, {"block_id": "s3-l2-b0011", "section_id": "s3-l2", "chapter_id": "s3-l2", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 420.0, "end_sec": 465.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 07:00 不管是內線膜跟外線膜 都是誰所形成的 沒有默認是細胞 所以大家知道 它的構造 就是我們11層的膨脹 應該很深 應該跑不倒你", "section_kind": "transcript_index", "source_order": 11}, {"block_id": "s3-l3-b0001", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 146.0, "end_sec": 237.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 5 題 布魯赫氏膜 Bruch’s membrane：色素上皮（RPE）的基底膜與脈絡膜微血管之間的透明膜；外層血液視網膜屏障的一部分。 🧑‍🏫 外層血液視網膜屏障：脈絡膜微血管的內皮細胞＋布魯赫氏膜（又叫 glassy membrane「玻璃膜」，像玻璃一樣透明），它是色素上皮的基底膜。▶ V1 02:26", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s3-l3-b0002", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 237.0, "end_sec": 266.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 6 題 玻璃體 vitreous body：內界膜內側、頂住視網膜的透明膠狀物。 🧑‍🏫 玻璃體頂住視網膜；玻璃體液化、牽拉可造成視網膜剝離——要分清牽引性（tractional）與滲出性的視網膜剝離（錄音辨識為「滲漏性」，待確認）。▶ V1 03:57", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s3-l3-b0003", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 266.0, "end_sec": 318.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 7 題 外叢狀層 outer plexiform layer：外核層與內核層之間的淡染纖維層：感光細胞與雙極、水平細胞的突觸。 🧑‍🏫 以內核層為界，外面像草叢一樣亂的叫外叢狀層，裡面叫內叢狀層。▶ V1 04:26", "section_kind": "summary_note", "source_order": 3}, {"block_id": "s3-l3-b0004", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 318.0, "end_sec": 347.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 8 題 內核層 inner nuclear layer：中間那一排細胞核；含雙極、水平、無軸突與 Müller 細胞的本體。 🧑‍🏫 口訣「小三、小四、小五、小六」：內核層有四種細胞——雙極細胞、水平細胞、無軸突細胞、Müller 細胞。▶ V1 05:18", "section_kind": "summary_note", "source_order": 4}, {"block_id": "s3-l3-b0005", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 347.0, "end_sec": 411.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 9 題 無軸突細胞 amacrine cells：位在內核層最內側、貼著內叢狀層的細胞；調節雙極細胞與神經節細胞之間的訊號。 🧑‍🏫 內核層有四種細胞；這個細胞「橫著走」，調節雙極細胞跟神經節細胞之間的訊號，就是無軸突細胞（amacrine cell）。▶ V1 05:47", "section_kind": "summary_note", "source_order": 5}, {"block_id": "s3-l3-b0006", "section_id": "s3-l3", "chapter_id": "s3-l3", "segment_id": "s3", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 411.0, "end_sec": 456.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 10 題 內界膜 internal limiting membrane：視網膜最內層、貼著玻璃體的一條細線；Müller 細胞的足板形成。 🧑‍🏫 內界膜和外界膜都是 Müller 細胞形成的。▶ V1 06:51", "section_kind": "summary_note", "source_order": 6}, {"block_id": "s4-l2-b0001", "section_id": "s4-l2", "chapter_id": "s4-l2", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 420.0, "end_sec": 450.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 07:00 來,這是眼角膜 眼角膜有五層的構造 第一層是上鼻層 第二層是來自於神經脊肌 包不會再生的 會留下疤痕 就叫包蔓式膜 那第三層也不會再生的 它是最後的一層 占十分之九 近視雷射手術", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s4-l2-b0002", "section_id": "s4-l2", "chapter_id": "s4-l2", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 450.0, "end_sec": 480.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 07:30 做resc 或smile 或切割這個地方 我們就切它 因為它不會再生 對不對 所以它是我們的 修瑪是基次神 修瑪在裡面 它是聯想我們中間的 最後的歷程 來 第十三集 第十三集它的名稱很多 因為它是在塞版的前方 這個塞版的前冊 叫Ura Minar Vigil Abhinav 四神經的塞版的前段 或者是眼熊目段", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s4-l2-b0003", "section_id": "s4-l2", "chapter_id": "s4-l2", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 480.0, "end_sec": 510.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 08:00 或者是仕符 所以他的名稱有這麼多 所以重點是他是以為沒有學校功課 沒有,而且他是最廣的一段 而且是四神經中最細的 這裡在四神經中央的就叫中央動脈跟靜脈 當動脈比較細、管理比較厚 靜脈比較粗、管理比較廣 所以這是中央動脈 然後寫動脈,因為它有兩條", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s4-l2-b0004", "section_id": "s4-l2", "chapter_id": "s4-l2", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 510.0, "end_sec": 540.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 08:30 一個是動脈,一個就是靜脈 第十五級這個地方是紅膜的地方 紅膜跟紅膜之間它是防水流動 這邊是後膀,這個地方往前,往去流動 所以後膀跟前膀之間這個洞就是我們的Q孔 孔孔的地方 所以你看到它是孔孔的地方 第十六級,第十六級,光起來 這是水晶體的前面,因為這是朝斜面 而且它的基底膜是比較厚的構造", "section_kind": "transcript_index", "source_order": 4}, {"block_id": "s4-l2-b0005", "section_id": "s4-l2", "chapter_id": "s4-l2", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 540.0, "end_sec": 585.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 09:00 它是我們的 sub-capsule sub就是下的意思 capsule就是能的意思 所以叫能下上體 對不對 那你少寫 你要寫一個字 前來是後 有細胞的在前面 前面才有黃水 後面是玻璃體 留養分 對不對 所以你要寫 antiminal sub-capsule exilium 前腦的下體 下體 前腦下的上體細胞", "section_kind": "transcript_index", "source_order": 5}, {"block_id": "s4-l3-b0001", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 434.0, "end_sec": 434.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 11 題 鮑曼氏膜 Bowman’s layer：上皮下方、無細胞的薄層；受損後不會再生，會留疤。 🧑‍🏫 角膜五層：上皮層、鮑曼氏膜（不會再生、會留下疤痕）、基質層、Descemet 膜、內皮層。▶ V1 07:14", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s4-l3-b0002", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 434.0, "end_sec": 464.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 12 題 基質層 stroma：角膜最厚的一層，約佔 9/10 厚度；膠原纖維規則排列。 🧑‍🏫 基質層佔角膜十分之九；近視雷射（LASIK、SMILE）切的就是這一層。▶ V1 07:14", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s4-l3-b0003", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 464.0, "end_sec": 493.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 13 題 視神經篩板前段 prelaminar region of optic nerve：篩板前方、還在眼球內的那一段視神經（視乳突）。神經纖維在篩板之後才有髓鞘。 🧑‍🏫 這段名稱很多：篩板前段、眼球內段、視乳突，寫哪個都可以。（老師提到這段的特點，錄音辨識不清；依教科書：篩板前段纖維沒有髓鞘，是視神經最短的一段——待確認老師原話。）▶ V1 07:44", "section_kind": "summary_note", "source_order": 3}, {"block_id": "s4-l3-b0004", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 493.0, "end_sec": 512.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 14 題 視網膜中央動脈 central retinal artery：走在視神經中央的血管；動脈管腔較細、管壁較厚。 🧑‍🏫 視神經中央有中央動脈和靜脈兩條：動脈比較細、管壁比較厚；靜脈比較粗、管壁比較薄——所以要寫「動脈」。▶ V1 08:13", "section_kind": "summary_note", "source_order": 4}, {"block_id": "s4-l3-b0005", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 512.0, "end_sec": 530.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 15 題 瞳孔 pupil：兩側虹膜之間的開口；房水由後房經瞳孔流到前房。 🧑‍🏫 房水從後房往前房流，兩片虹膜之間那個洞就是瞳孔。▶ V1 08:32", "section_kind": "summary_note", "source_order": 5}, {"block_id": "s4-l3-b0006", "section_id": "s4-l3", "chapter_id": "s4-l3", "segment_id": "s4", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 530.0, "end_sec": 575.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 16 題 囊下上皮 subcapsular epithelium：水晶體前囊下方的單層立方上皮；只有前面有。 🧑‍🏫 sub＝下、capsule＝囊，所以叫囊下上皮；最好寫「前囊下上皮」anterior subcapsular epithelium——細胞只在前面（前面有房水供應養分，後面是玻璃體）。▶ V1 08:50", "section_kind": "summary_note", "source_order": 6}, {"block_id": "s5-l2-b0001", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 540.0, "end_sec": 570.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 09:00 第十七題是Saccharia colliculus 上丘", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s5-l2-b0002", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 570.0, "end_sec": 600.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 09:30 因為你已經看到雙國體 雙國體是在上面的 無同 而且你會看到這個地方有 我們的內側膝撞跟外側膝撞 為什麼 因為這個外側膝撞會有一點伸縮感 這是視鏡 所以還是有二在上面 三在下面 所以上丘是在上面 所以你會看到這二套冷靜的是上修的過操", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s5-l2-b0003", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 600.0, "end_sec": 630.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 10:00 放你自己 你千萬不要寫下修 因為下修看到的過操跟上修的前面的過操 完全是不一樣的 來第十九集啊 你會看到這個地方 其實中間是對稱的 這邊看得到嗎 這邊中間是對稱的 跑這邊跟跑這邊都是地理 還記得嗎 因為這是喬腦的地方 那6接下來是7跟8", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s5-l2-b0004", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 630.0, "end_sec": 660.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 10:30 所以考這兩個是一樣的 可是考這一個就不是7跟8了 因為我看到這個是中腦核的地方 它是三叉神經的分離感覺的地方 所以這個是三叉神經的運動核 所以這個地方是三叉神經 這邊是三叉神經 這是顏面神經的運狀 就是Facial motor nucleus", "section_kind": "transcript_index", "source_order": 4}, {"block_id": "s5-l2-b0005", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 660.0, "end_sec": 690.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 11:00 所以顏面神經會這樣子沿著 顏面球 怎麼樣 怎麼樣 這邊會沿著這個甲醣這個構造叫Facial colloquius 顏面球 所以會繞著它會形成的這個是顏面神經 顏面神經 所以你再看一下 所以這兩個都是第六 這邊也是第六 這個是第六 那接下來就是七跟八", "section_kind": "transcript_index", "source_order": 5}, {"block_id": "s5-l2-b0006", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 690.0, "end_sec": 720.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 11:30 那這個是Facial Motor Nucleus 叫顏面神經盒 所以顏面神經盒在運動 在這個地方會形成顏面神經 那假頭這個你要想一想 因為這個是什麼東西 連接第三第四第六對腦神經 上下的路徑神經樹 走在內側的縱軸神經樹 就叫內側縱樹 叫medial longitudinal fasciculus", "section_kind": "transcript_index", "source_order": 6}, {"block_id": "s5-l2-b0007", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 720.0, "end_sec": 750.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 12:00 你不要寫這麼長 你就寫NNF medial L就是 logitudinal 縱軸的 F就是fasciculus的神經樹 所以寫NNF 一般國考 它會寫縮寫 他會寫全名再寫縮寫 所以你們不用記全名 除非以後你們要當老師 那你就記縮寫就好", "section_kind": "transcript_index", "source_order": 7}, {"block_id": "s5-l2-b0008", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 750.0, "end_sec": 780.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 12:30 因為這個名詞太長了 大部分的都是用縮寫 在這個地方 所以他的神經路徑 注意放大來看他是上下左 那這邊的黑白白的地方 這個就不是顏面神經盒 那這邊白白的地方是三叉神經的運動盒 假如考右邊的話 這是三叉神經的運動盒 所以這個黑黑的很粗很粗 你會看到非常粗", "section_kind": "transcript_index", "source_order": 8}, {"block_id": "s5-l2-b0009", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 780.0, "end_sec": 810.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 13:00 對不對 它不像顏面神經細細的 那是最粗最大的 這是三叉神經 因為看到三叉神經 這個神經盒就是三叉神經的運動盒 這是顏面神經 這個白白的是形成顏面神經的 就是臉面神經的律動 大約就這樣子 有沒有問題 有沒有哪一個需要 看不懂的 需要稍微講解的 有沒有 沒有喔", "section_kind": "transcript_index", "source_order": 9}, {"block_id": "s5-l2-b0010", "section_id": "s5-l2", "chapter_id": "s5-l2", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 810.0, "end_sec": 855.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 13:30 你覺得OK嗎 還可以", "section_kind": "transcript_index", "source_order": 10}, {"block_id": "s5-l3-b0001", "section_id": "s5-l3", "chapter_id": "s5-l3", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 567.0, "end_sec": 567.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 17 題 上丘 superior colliculus：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視徑。 🧑‍🏫 看到兩側膝狀體（外側膝狀核延伸出視徑），就知道是上丘的高度；千萬不要寫下丘，下丘切面長得完全不一樣。▶ V1 09:27", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s5-l3-b0002", "section_id": "s5-l3", "chapter_id": "s5-l3", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 567.0, "end_sec": 609.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 18 題 視徑 optic tract：從視交叉繞過大腦腳外側、走向外側膝狀核的纖維束。 🧑‍🏫 外側膝狀核延伸出來的那條就是視徑。▶ V1 09:27", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s5-l3-b0003", "section_id": "s5-l3", "chapter_id": "s5-l3", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 609.0, "end_sec": 609.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 19 題 顏面神經 facial nerve：從顏面神經核出發、繞過外展神經核（形成顏面丘）再往腹外側出腦的纖維。 🧑‍🏫 橋腦切面左右對稱；顏面神經的纖維會繞著外展神經核走，形成顏面丘（facial colliculus）。旁邊白白的是三叉神經運動核，別寫錯。▶ V1 10:09", "section_kind": "summary_note", "source_order": 3}, {"block_id": "s5-l3-b0004", "section_id": "s5-l3", "chapter_id": "s5-l3", "segment_id": "s5", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 609.0, "end_sec": 654.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 20 題 外展神經 abducens nerve：從外展神經核往腹側直直穿過橋腦出腦的纖維；支配外直肌。 🧑‍🏫 這兩條都是第六對；另外連接 III、IV、VI 對的上下縱走纖維是內側縱束 MLF——國考多半寫縮寫，記 MLF 就好。▶ V1 10:09", "section_kind": "summary_note", "source_order": 4}, {"block_id": "s6-l2-b0001", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 810.0, "end_sec": 840.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 13:30 所以你看到這個地方是中腦 這個地方是喬腦 所以你會看到這個地方 會有小腦角 因為後面是小腦把它切掉 會看到小腦腔 這是上小腦腔 這是中腦小腦腔 這是下小腦腔 來 這一地方是中腦 所以這個地方像 你在打麻將有五頭嘛 對不對 所以上面這個也就是 雙脖體 日夜週期跟我們世觀很光", "section_kind": "transcript_index", "source_order": 1}, {"block_id": "s6-l2-b0002", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 840.0, "end_sec": 870.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 14:00 很有相關 所以盲女會早熟 那上面兩個突起就叫上秋 那下面兩個突起就叫下秋 所以有上秋跟下秋 那這個是從後面發出來 12吋腦神經中唯一發出來的 從後面發出來是跟我們視覺有關的 是負責上邪經的華哲神經 所以這是我們的華哲神經 你寫CN4就好 就寫CN4 然後寫12吋腦神經", "section_kind": "transcript_index", "source_order": 2}, {"block_id": "s6-l2-b0003", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 870.0, "end_sec": 900.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 14:30 那你假如想要讓學姐知道你很厲害 那你就想要拼 就Chalky-1那種邪可以 就看你 我讓你寫CN 那個四不要寫阿拉伯數字的四 那個學姐會穿錯 要寫羅馬數字的四 它一樣 只是我們讀書的時候會寫一二三四比較快 可是考試的時候 也在考國考或者是 考比士的時候要小心 這邊都是", "section_kind": "transcript_index", "source_order": 3}, {"block_id": "s6-l2-b0004", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 900.0, "end_sec": 930.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 15:00 這個是眼皮的構造 所以我們前幾天有說 眼皮有很多的構造 有分成前板跟後板的構造 那前方有幾個比較重要的構造 一個是這個骨骼肌 你自己摸得到 你閉上眼睛的時候有沒有看到 這個皮膚會皺起來 而且你摸得到會皺縮 所以最外面的骨骼肌是什麼肌 眼輪雜肌 你閉著眼睛的時候會摸得到 對不對 那液化裡面的骨骼肌 那你就摸不到啦 對不對", "section_kind": "transcript_index", "source_order": 4}, {"block_id": "s6-l2-b0005", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 930.0, "end_sec": 960.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 15:30 再在裡面的那個就是什麼肌肉 皮上眼前肌 所以它問題是外面跟裡面 其實你自己摸一下就大約知道 摸的到的是在外面 你畢業的時候 你自己把你的手放在你的眼角的旁邊 摸摸看 你畢業的時候皮膚就跟著動 不會吧 因為它很高清皮膚 所以它最高清的就是眼淋沙漆 那體上眼睛其實是在裡面的 所以只是外面的跟裡面", "section_kind": "transcript_index", "source_order": 5}, {"block_id": "s6-l2-b0006", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 960.0, "end_sec": 990.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 16:00 第五題 這個是視網膜的石層的構造 視網膜分成哪十層 第一層是上極層 第二層是感光細胞層 那這個是我們的外線膜 這是外層的地方 那這個是內核層 還是外核層 外面的叫外核層嘛 那裡面的叫內核層 那以內核層分界 外面的不關細胞 它會這樣炒出來 叫外重層 裡面就叫內重層 那這個是神經體的細胞", "section_kind": "transcript_index", "source_order": 6}, {"block_id": "s6-l2-b0007", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 990.0, "end_sec": 1020.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 16:30 那這個是我們的內界膜 那這個地方啦 這個地方有沒有看到 好多好多的這一個一個的東西 你自己注意看 你回去看講義 那這個就是脈絡膜的微血管 這是小血管 那黑色數的是中和跟大的血管 因為大的血管在外面 小的血管在裡面 所以應該是腦門的構造 那所以這個地方會看到 這個地方是脈絡 脈絡膜微血管", "section_kind": "transcript_index", "source_order": 7}, {"block_id": "s6-l2-b0008", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1020.0, "end_sec": 1050.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 17:00 射出到上皮之間的光光細胞有一個叫 什麼東西 外層射往我們血液屏障 所以第一個就是血管內體細胞 第二個就是布魯赫氏玻璃膜 叫Glycemebrane Glycemebrane沒有寫Glycemebrane Glycemebrane就是透明的意思 像玻璃狀的 所以你看到這個是透明狀的 這是基底膜的構造 這是射出上皮的基底膜 叫布魯赫氏膜", "section_kind": "transcript_index", "source_order": 8}, {"block_id": "s6-l2-b0009", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1050.0, "end_sec": 1080.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 17:30 第六體在這個地方 這個是頂著我們的 視網膜的是玻璃體 所以玻璃體假如出現問題異化的話 它沒有頂住視網膜 或者是它有玻璃會造成 牽引性的視網膜玻璃 有聽過嘛 對不對 方醫生有跟您說過 視網膜它會玻璃 有滲漏性的玻璃體玻璃 或者是牽引性的視網膜玻璃 所以要知道什麼是牽引性的 是滲漏性的", "section_kind": "transcript_index", "source_order": 9}, {"block_id": "s6-l2-b0010", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1080.0, "end_sec": 1110.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 18:00 來 第七題是我們的外蟲狀成 叫Alterplastic bone layer 那這邊就是內蟲狀成 所以以小三分界 最近好像有看到趙建民的新聞 對不對 我那時候有寫一篇一篇 哇 好紅喔 還寫情書 你們會寫情書還會給大家知道 你們有沒有寫情書 還能拿到 我跟師父從來沒有問過師父 因為怕會抓到把柄子 對不對 現在還有人會寫青書 秉軒你有沒有寫青書", "section_kind": "transcript_index", "source_order": 10}, {"block_id": "s6-l2-b0011", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1110.0, "end_sec": 1140.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 18:30 沒有 跟我一樣 很厲害 就說算你賺美 再想想看 所以這個地方啊 這個地方有一個細胞 作為調節作用 調節雙極細胞 跟神經結細胞之間的 橫的走標 小五啊 就叫無可補細胞 叫Anachronism 第十層你要知道這是內層的 有一條線 這就叫內線膜", "section_kind": "transcript_index", "source_order": 11}, {"block_id": "s6-l2-b0012", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1140.0, "end_sec": 1170.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 19:00 那另外一個叫外線膜 在這個地方有一條線 不管是內線膜跟外線膜 都是誰所形成的 小六 穆勒茨西 對不對 所以要知道它的構造 這是我們的十層 我們應該 應該考慮到你 來 這是眼角膜 眼角膜就是五層的構造 第一層是上皮層 第二層是來自於神經脊細胞 不會再生的 會留下八個叫包患是膜 它第三層也不會再生", "section_kind": "transcript_index", "source_order": 12}, {"block_id": "s6-l2-b0013", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1170.0, "end_sec": 1200.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 19:30 它是最後的一層 占十分之九 靜視雷這手術做Lesson或Smile 或切割這個地方 為什麼我們會切它 因為它不會再生 對不對 所以它是我們的Soma 是基尺 Soma 類 它是圓角膜的中間的最後的一層 來 第十三集 第十三集它的名聲很多 因為它是在腮板的前方 腮板的前側 叫Pramenor region of parthenum", "section_kind": "transcript_index", "source_order": 13}, {"block_id": "s6-l2-b0014", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1200.0, "end_sec": 1230.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 20:00 四神經的腮板的前段 或者是眼球那一段 或者是視乳圖 所以它的名稱有這麼多個 所以重點是它是有沒有水窍好戶 沒有 而且它是最廣的一段 而且是四神經中最細的 這裡面中央的走的 走在四神經中央的 這個叫中央動脈跟靜脈 那動脈比較細 管壁比較厚 靜脈比較粗 管壁比較薄 所以這是中央動脈", "section_kind": "transcript_index", "source_order": 14}, {"block_id": "s6-l2-b0015", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1230.0, "end_sec": 1260.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 20:30 你要寫動脈 因為它有兩條 一個是動脈 一個就是靜脈 那第十五級這個地方是紅膜的地方 紅膜跟紅膜之間它是防水流通 這邊是後膀這個地方往前膀去流動 所以後膀跟前膀之間 這個洞就是我們的pupil 瞳孔的地方 所以你看到它是瞳孔的地方 來 第16題 第16題 光起來 這是水晶體的前面", "section_kind": "transcript_index", "source_order": 15}, {"block_id": "s6-l2-b0016", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1260.0, "end_sec": 1290.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 21:00 因為這是朝前面 而且它的基底膜是比較厚的構造 它是我們的上 capsule 上就是下的意思 capsule就是囊的意思 所以叫囊下上皮 對不對 那你少寫 要寫一個字 前還是後 有細胞就在前面嘛 前面才有防水 後面是玻璃體沒有養分 對不對 所以你要寫 anterior subtextual axillary 前囊的下體 前囊下的上體細胞", "section_kind": "transcript_index", "source_order": 16}, {"block_id": "s6-l2-b0017", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1290.0, "end_sec": 1320.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 21:30 第十七題是 superior colliculus 上丘 因為你已經看到 雙活體了 雙活體是在上面 不同嘛 對不對 而且你會看到這個地方有 就是我們的內側膝撞合跟外側膝撞合 為什麼 因為這個外側膝撞合會延伸出來的 這是視鏡 所以還記得2在上面 3在下面 所以上丘是在上面", "section_kind": "transcript_index", "source_order": 17}, {"block_id": "s6-l2-b0018", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1320.0, "end_sec": 1350.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 22:00 所以你會看到跟2靠的很近的是上丘的構造 你千萬不要寫下丘 因為下丘看到的構造跟上丘的切片的構造 完全是不一樣的 來 第十九題啊 你會看到這個地方 其實中間是對稱的 這邊看得到嗎 中間是對稱的 考這邊跟考這邊都是theory 因為從 這是橋腦的地方", "section_kind": "transcript_index", "source_order": 18}, {"block_id": "s6-l2-b0019", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1350.0, "end_sec": 1380.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 22:30 那real接下來是 這是real 接下來是7跟8 所以考這兩個是一樣的 可是考這一個就不是7跟8了 因為我看到這個是中腦的地方 它是三叉神經的分離感覺的地方 所以這個是三叉神經的運動 所以這個地方是三叉神經 這邊是三叉神經 這是顏面神經的運動", "section_kind": "transcript_index", "source_order": 19}, {"block_id": "s6-l2-b0020", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1380.0, "end_sec": 1410.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 23:00 這是非修 對 顏面神經會這樣子沿著 顏面修 這邊會沿著這個甲草這個過程叫非修口 就是直接面修 所以會繞著它會形成的這個是原面神經 原面神經 所以你再看一下 所以這個地方是 這兩個都是第六", "section_kind": "transcript_index", "source_order": 20}, {"block_id": "s6-l2-b0021", "section_id": "s6-l2", "chapter_id": "s6-l2", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1410.0, "end_sec": 1455.0, "time_source": "precise", "inherited_from_block_id": null, "text": "▶ V1 23:30 這邊也是第六 這個是第六 那接下來就是", "section_kind": "transcript_index", "source_order": 21}, {"block_id": "s6-l3-b0001", "section_id": "s6-l3", "chapter_id": "s6-l3", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 814.0, "end_sec": 814.0, "time_source": "precise", "inherited_from_block_id": null, "text": "這段是同一堂課的另一支手機錄影（F73A、72A5 兩段），內容與前面 A 組幾乎相同：從腦幹 ▶ V1 13:34、眼瞼 ▶ V1 15:01、視網膜 ▶ V1 16:03、角膜 ▶ V1 19:19、視神經 ▶ V1 19:50、水晶體 ▶ V1 20:54、中腦 ▶ V1 21:32 到橋腦 ▶ V1 22:13。", "section_kind": "summary_note", "source_order": 1}, {"block_id": "s6-l3-b0002", "section_id": "s6-l3", "chapter_id": "s6-l3", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 814.0, "end_sec": 1119.0, "time_source": "inherited", "inherited_from_block_id": "s6-l3-b0001", "text": "拍攝角度在學生後方，投影片較小；A 組畫面看不清時可對照這段。", "section_kind": "summary_note", "source_order": 2}, {"block_id": "s6-l3-b0003", "section_id": "s6-l3", "chapter_id": "s6-l3", "segment_id": "s6", "media_file": "20261216_眼解剖實驗_期末練習考講解.mp4", "start_sec": 1119.0, "end_sec": 1164.0, "time_source": "precise", "inherited_from_block_id": null, "text": "第 9 題無軸突細胞「調節雙極細胞跟神經節細胞」這段在 B 組錄得較清楚 ▶ V1 18:39；內、外界膜都由 Müller 細胞形成 ▶ V1 19:04。", "section_kind": "summary_note", "source_order": 3}], "slide_blocks": [], "jump_links": [], "package_profile": "interactive_html"};
+/* ============================================================
+   lecture-to-notes layout2 viewer
+   Sections:
+     1. data + state
+     2. helpers
+     3. video control + sequential autoplay
+     4. view state (home / segment / mode)
+     5. playback↔note sync (auto-highlight + auto-scroll)
+     6. drawer (burger)
+     7. floating video window (drag / resize / persist)
+     8. responsive tier defaults (matchMedia)
+     9. pane resizers
+    10. event bindings + init
+   ============================================================ */
+/* ---- 1. data + state ---- */
+const mediaRoot = TIMELINE.media_root_relative_to_html || '..';
+const mediaSrc = TIMELINE.media_src || {};
+// parts the exporter could not find on disk (exists:false) — notes and timestamps
+// stay useful, but pointing the player at them would just fail silently
+const missingMedia = new Set((TIMELINE.media_parts||[]).filter(p=>p.exists===false).map(p=>p.file));
+const blocks = [...TIMELINE.note_blocks].sort((a,b)=>a.start_sec-b.start_sec || String(a.block_id).localeCompare(String(b.block_id)));
+const segments = TIMELINE.segments || [];
+let activeSegmentId = segments[0]?.segment_id || '';
+let currentView = 'home';            // 'home' | 'segment' — gates whether sync may switch panels
+let autoScroll = true;
+let programmaticScroll = false;
+let autoFollowSuspendedUntil = 0;
+/* ---- 2. helpers ---- */
+function q(sel, root=document){return root.querySelector(sel)}
+function qa(sel, root=document){return [...root.querySelectorAll(sel)]}
+// media URLs stay relative to this page: no scheme (javascript:/data:/http:), no
+// //host, no absolute path. The exporter already refuses them; this is the
+// second check for a hand-edited or old TIMELINE.
+function isRelativeUrl(u){
+  const s=String(u||'').replace(/[\u0000- \u007f]/g,'');
+  // `c|/x` is a drive letter to the URL parser on a file:// page
+  return !!s && !/^[a-z][a-z0-9+.\-]*:/i.test(s) && !/^[a-z]\|/i.test(s) && s[0]!=='/' && s.indexOf('\\')<0;
+}
+function mediaUrl(file){
+  const own=Object.prototype.hasOwnProperty.call(mediaSrc, file) ? mediaSrc[file] : '';
+  if(own && isRelativeUrl(own)){const p=String(own).split('/').map(encodeURIComponent).join('/'); return p;}
+  const root=isRelativeUrl(mediaRoot) ? mediaRoot : '.';
+  return root.replace(/\/$/,'') + '/' + encodeURIComponent(file);
+}
+function fmt(t){t=Math.max(0,Math.floor(t||0)); return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function segmentById(id){return segments.find(s=>s.segment_id===id)}
+function segFiles(seg){return (seg && (seg.media_files || [seg.media_file]).filter(Boolean)) || []}  // R9 fallback
+/* ---- 3. video control + sequential autoplay ---- */
+function setVideo(file, t, autoplay=true){
+  const v=q('#player'), now=q('#now');
+  if(missingMedia.has(file)){
+    now.textContent='⚠ '+file+' @ '+fmt(t)+'（來源檔已遺失，無法播放）';
+    v.removeAttribute('src'); delete v.dataset.file; v.load();
+    return;
+  }
+  now.textContent='▶ '+file+' @ '+fmt(t);
+  if(v.dataset.file!==file){
+    v.src=mediaUrl(file); v.dataset.file=file;
+    v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}; if(autoplay) v.play().catch(()=>{});},{once:true});
+    v.load();
+  }else{try{v.currentTime=t}catch(e){}; if(autoplay) v.play().catch(()=>{});}
+}
+// when a clip ends, continue to the next clip of the SAME segment (R8: order from media_files only)
+function playNextClip(){
+  const v=q('#player'); const seg=segmentById(activeSegmentId); const files=segFiles(seg);
+  const i=files.indexOf(v.dataset.file);
+  if(i>=0 && i+1<files.length){
+    const nxt=files.slice(i+1).find(f=>!missingMedia.has(f));
+    if(nxt) setVideo(nxt, 0, true);
+  }
+}
+/* ---- 4. view state ---- */
+function setMode(mode){
+  document.body.classList.toggle('mode-summary', mode==='summary');
+  document.body.classList.toggle('mode-replay', mode==='replay');
+  qa('.modebar button').forEach(btn=>btn.classList.toggle('active', btn.dataset.mode===mode));
+}
+function showPaneSection(paneSel, sectionId, emptySel, scrollTop=false){
+  qa('.note-panel', q(paneSel)).forEach(el=>{ if(el.id!=='home') el.classList.toggle('active', el.id===sectionId); });
+  const has = Boolean(sectionId && q('#'+CSS.escape(sectionId), q(paneSel)));
+  q(emptySel).classList.toggle('active', !has);
+  if(scrollTop) q(paneSel).scrollTop = 0;
+}
+function showHome(){
+  currentView='home';
+  document.body.classList.add('home-view');
+  qa('.segment-card').forEach(el=>el.classList.remove('is-active'));
+  q('#segment-title').textContent = TIMELINE.course || '首頁';
+}
+function showSegment(segmentId, scrollTop=false){
+  const seg = segmentById(segmentId); if(!seg) return;
+  currentView='segment';
+  document.body.classList.remove('home-view');
+  activeSegmentId = segmentId;
+  qa('.segment-card').forEach(el=>el.classList.toggle('is-active', el.dataset.segmentId===segmentId));
+  showPaneSection('#summary-pane', seg.summary_section_id || '', '#summary-empty', scrollTop);
+  showPaneSection('#replay-pane', seg.replay_section_id || '', '#replay-empty', scrollTop);
+  q('#segment-title').textContent = seg.segment_number + ' — ' + seg.title;
+}
+/* ---- 5. playback↔note sync ---- */
+function setAutoScroll(value){
+  autoScroll = Boolean(value);
+  const button = q('#toggle-scroll');
+  const suspended = autoScroll && Date.now() < autoFollowSuspendedUntil;
+  button.textContent = suspended ? '自動捲動：暫停' : (autoScroll ? '自動捲動：開' : '自動捲動：關');
+  button.classList.toggle('active', autoScroll && !suspended);
+}
+function effectiveAutoScroll(){
+  if(!autoScroll) return false;
+  if(Date.now() < autoFollowSuspendedUntil) return false;
+  return !q('#player').paused;
+}
+function suspendAutoFollowBriefly(){
+  if(!autoScroll || q('#player').paused) return;
+  autoFollowSuspendedUntil = Date.now() + 5000;
+  setAutoScroll(true);
+  window.clearTimeout(suspendAutoFollowBriefly.timer);
+  suspendAutoFollowBriefly.timer = window.setTimeout(()=>setAutoScroll(true), 5100);
+}
+function scrollBlockInsidePane(block, paneSel){
+  const pane = q(paneSel);
+  if(!pane) return;
+  const el = q('[data-sync-block="'+CSS.escape(block.block_id)+'"]', pane);
+  if(!el) return;
+  const paneRect = pane.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+  const target = pane.scrollTop + (elRect.top - paneRect.top) - pane.clientHeight * 0.42;
+  programmaticScroll = true;
+  pane.scrollTo({top: Math.max(0, target), behavior: 'auto'});
+  window.setTimeout(()=>{programmaticScroll = false;}, 80);
+}
+function matchingBlocks(file,t){
+  return blocks.filter(b => b.media_file===file && Number(b.start_sec)-0.15 <= t && t < Number(b.end_sec)+0.15);
+}
+function activateForTime(file,t, doScroll=true, force=false){
+  if(!force && q('#player').paused) return;
+  // R1: in home view, reflect playback in the now-bar but NEVER switch panels back to a segment
+  if(currentView==='home'){
+    const cands = matchingBlocks(file,t);
+    if(cands.length){ const tgt=cands.find(b=>b.section_kind==='summary_note')||cands[0];
+      q('#now').textContent='▶ '+tgt.media_file+' @ '+fmt(tgt.start_sec)+' — '+(tgt.text||''); }
+    return;
+  }
+  const candidates = matchingBlocks(file,t);
+  if(!candidates.length) return;
+  const preferred = candidates.find(b=>b.segment_id===activeSegmentId) || candidates.find(b=>b.section_kind==='summary_note') || candidates[0];
+  const segId = preferred.segment_id;
+  showSegment(segId, false);
+  const active = candidates.filter(b=>b.segment_id===segId);
+  qa('[data-sync-block]').forEach(el=>el.classList.remove('is-active'));
+  for(const block of active){
+    const el = q('[data-sync-block="'+CSS.escape(block.block_id)+'"]');
+    if(el) el.classList.add('is-active');
+  }
+  const target = active.find(b=>b.section_kind==='summary_note') || active[0];
+  q('#now').textContent = '▶ '+target.media_file+' @ '+fmt(target.start_sec)+' — '+(target.text||'');
+  setAutoScroll(autoScroll);
+  if(doScroll && effectiveAutoScroll()){
+    for(const paneSel of ['#summary-pane','#replay-pane']){
+      const block = active.find(item => {
+        const pane = q(paneSel);
+        return pane && q('[data-sync-block="'+CSS.escape(item.block_id)+'"]', pane);
+      });
+      if(block) scrollBlockInsidePane(block, paneSel);
+    }
+  }
+}
+for(const paneSel of ['#summary-pane','#replay-pane']){
+  const pane = q(paneSel);
+  if(pane){
+    pane.addEventListener('wheel', () => { if(!programmaticScroll) suspendAutoFollowBriefly(); }, {passive:true});
+    pane.addEventListener('touchstart', () => { if(!programmaticScroll) suspendAutoFollowBriefly(); }, {passive:true});
+  }
+}
+/* ---- 6. drawer (burger) ---- */
+function setDrawer(open){
+  document.body.classList.toggle('drawer-closed', !open);
+  const button = q('#drawer-toggle');
+  if(button) button.classList.toggle('active', open);
+}
+/* ---- 7. floating video window ---- */
+const FKEY='l2n_float';
+function loadFloatState(){ try{return JSON.parse(localStorage.getItem(FKEY))||{};}catch(e){return {};} }
+function saveFloatState(s){ try{localStorage.setItem(FKEY, JSON.stringify(s));}catch(e){} }
+function clampFloat(){
+  const vp=q('#video-pane');
+  if(!document.body.classList.contains('video-floating')) return;
+  const r=vp.getBoundingClientRect();
+  let left=parseFloat(vp.style.left), top=parseFloat(vp.style.top);
+  if(!isNaN(left)){ left=Math.min(Math.max(0,left), Math.max(0,window.innerWidth-r.width)); vp.style.left=left+'px'; }
+  if(!isNaN(top)){ top=Math.min(Math.max(0,top), Math.max(0,window.innerHeight-r.height)); vp.style.top=top+'px'; }
+}
+function setVideoFloating(on, persist){
+  document.body.classList.toggle('video-floating', on);
+  const ft=q('#video-float-toggle'); if(ft) ft.textContent = on ? '固定' : '浮動';  // single label = the action (B)
+  if(!on){ document.body.classList.remove('video-min'); const mb=q('#video-min-toggle'); if(mb) mb.textContent='－'; }
+  const vp=q('#video-pane');
+  if(on){
+    const fs=loadFloatState();
+    if(fs.w) document.body.style.setProperty('--float-w', fs.w+'px');
+    if(fs.h) document.body.style.setProperty('--float-h', fs.h+'px');
+    if(fs.x!=null && fs.y!=null){ vp.style.left=fs.x+'px'; vp.style.top=fs.y+'px'; vp.style.right='auto'; vp.style.bottom='auto'; }
+    else { vp.style.left=vp.style.top=vp.style.right=vp.style.bottom=''; }
+    clampFloat();
+  }else{
+    vp.style.left=vp.style.top=vp.style.right=vp.style.bottom='';
+  }
+  if(persist){ const fs=loadFloatState(); fs.on=on; saveFloatState(fs); }
+}
+function installFloat(){
+  const vp=q('#video-pane'), handle=q('#drag-handle');
+  if(handle){
+    handle.addEventListener('pointerdown', e=>{
+      if(!document.body.classList.contains('video-floating')) return;
+      e.preventDefault(); try{handle.setPointerCapture(e.pointerId);}catch(_){}
+      const r=vp.getBoundingClientRect(); const ox=e.clientX-r.left, oy=e.clientY-r.top;
+      const move=m=>{ let x=m.clientX-ox, y=m.clientY-oy;
+        x=Math.min(Math.max(0,x), Math.max(0,window.innerWidth-r.width));
+        y=Math.min(Math.max(0,y), Math.max(0,window.innerHeight-r.height));
+        vp.style.left=x+'px'; vp.style.top=y+'px'; vp.style.right='auto'; vp.style.bottom='auto'; };
+      const up=()=>{ cleanup(); const fs=loadFloatState(); fs.x=parseFloat(vp.style.left)||0; fs.y=parseFloat(vp.style.top)||0; saveFloatState(fs); };
+      const cleanup=()=>{ try{handle.releasePointerCapture(e.pointerId);}catch(_){}
+        handle.removeEventListener('pointermove',move); handle.removeEventListener('pointerup',up); handle.removeEventListener('pointercancel',up); };
+      handle.addEventListener('pointermove',move); handle.addEventListener('pointerup',up); handle.addEventListener('pointercancel',up);
+    });
+  }
+  // four corners: each resizes from its own corner (W/N edges also move left/top) (#1)
+  qa('.rz').forEach(rz=>{
+    rz.addEventListener('pointerdown', e=>{
+      if(!document.body.classList.contains('video-floating')) return;
+      e.preventDefault(); e.stopPropagation(); try{rz.setPointerCapture(e.pointerId);}catch(_){}
+      const c=rz.dataset.corner||'se'; const r=vp.getBoundingClientRect();
+      const x0=e.clientX, y0=e.clientY, w0=r.width, h0=r.height, l0=r.left, t0=r.top;
+      vp.style.left=l0+'px'; vp.style.top=t0+'px'; vp.style.right='auto'; vp.style.bottom='auto';
+      const move=m=>{ let dx=m.clientX-x0, dy=m.clientY-y0, w=w0, h=h0, l=l0, t=t0;
+        if(c.includes('e')) w=w0+dx;
+        if(c.includes('s')) h=h0+dy;
+        if(c.includes('w')){ w=w0-dx; l=l0+dx; }
+        if(c.includes('n')){ h=h0-dy; t=t0+dy; }
+        if(w<220){ if(c.includes('w')) l=l0+(w0-220); w=220; }
+        if(h<150){ if(c.includes('n')) t=t0+(h0-150); h=150; }
+        l=Math.min(Math.max(0,l), Math.max(0,window.innerWidth-w));
+        t=Math.min(Math.max(0,t), Math.max(0,window.innerHeight-h));
+        vp.style.left=l+'px'; vp.style.top=t+'px';
+        document.body.style.setProperty('--float-w', w+'px'); document.body.style.setProperty('--float-h', h+'px'); };
+      const up=()=>{ cleanup(); const fs=loadFloatState();
+        fs.w=parseFloat(getComputedStyle(document.body).getPropertyValue('--float-w'))||380;
+        fs.h=parseFloat(getComputedStyle(document.body).getPropertyValue('--float-h'))||290;
+        fs.x=parseFloat(vp.style.left)||0; fs.y=parseFloat(vp.style.top)||0; saveFloatState(fs); };
+      const cleanup=()=>{ try{rz.releasePointerCapture(e.pointerId);}catch(_){}
+        rz.removeEventListener('pointermove',move); rz.removeEventListener('pointerup',up); rz.removeEventListener('pointercancel',up); };
+      rz.addEventListener('pointermove',move); rz.addEventListener('pointerup',up); rz.addEventListener('pointercancel',up);
+    });
+  });
+}
+/* ---- 8. responsive tier defaults ---- */
+const mqlNarrow = window.matchMedia('(max-width:720px)');
+const mqlMid = window.matchMedia('(max-width:1180px)');
+function currentTier(){ return mqlNarrow.matches ? 'narrow' : (mqlMid.matches ? 'mid' : 'wide'); }
+let lastTier = null;
+function applyTier(tier){
+  if(tier==='narrow'){ setDrawer(false); setVideoFloating(true,false); }
+  else if(tier==='mid'){ setDrawer(true); setVideoFloating(true,false); }
+  else { setDrawer(true); const fs=loadFloatState(); setVideoFloating(!!fs.on,false); }   // wide: honor saved pref
+}
+function onTierChange(){ const t=currentTier(); if(t!==lastTier){ lastTier=t; applyTier(t); } clampFloat(); }
+mqlNarrow.addEventListener('change', onTierChange);
+mqlMid.addEventListener('change', onTierChange);
+window.addEventListener('resize', clampFloat);
+/* ---- 9. pane resizers ---- */
+function installResizers(){
+  const app = q('.app-v3');
+  const split = q('.split-notes');
+  const col = q('#col-resizer');
+  const row = q('#split-resizer');
+  if(col){
+    col.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      try{col.setPointerCapture(event.pointerId);}catch(e){}
+      col.classList.add('dragging');
+      const onMove = move => {
+        const rect = app.getBoundingClientRect();
+        const width = Math.min(Math.max(move.clientX - rect.left, 360), Math.max(420, rect.width - 720));
+        app.style.setProperty('--video-col', width + 'px');
+      };
+      const onUp = up => {
+        try{col.releasePointerCapture(up.pointerId);}catch(e){}
+        col.classList.remove('dragging');
+        col.removeEventListener('pointermove', onMove);
+        col.removeEventListener('pointerup', onUp);
+      };
+      col.addEventListener('pointermove', onMove);
+      col.addEventListener('pointerup', onUp);
+    });
+  }
+  if(row){
+    row.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      try{row.setPointerCapture(event.pointerId);}catch(e){}
+      row.classList.add('dragging');
+      const onMove = move => {
+        const rect = split.getBoundingClientRect();
+        const top = Math.min(Math.max(move.clientY - rect.top, 120), Math.max(160, rect.height - 160));
+        split.style.setProperty('--summary-row', top + 'px');
+      };
+      const onUp = up => {
+        try{row.releasePointerCapture(up.pointerId);}catch(e){}
+        row.classList.remove('dragging');
+        row.removeEventListener('pointermove', onMove);
+        row.removeEventListener('pointerup', onUp);
+      };
+      row.addEventListener('pointermove', onMove);
+      row.addEventListener('pointerup', onUp);
+    });
+  }
+}
+/* ---- 9b. font scale (老花 zoom: header A− / A＋, scales rem-based UI, persisted) ---- */
+const ZKEY='l2n_fontscale';
+let fontScale=1; try{const _z=parseFloat(localStorage.getItem(ZKEY)); if(_z) fontScale=_z;}catch(e){}
+function applyFontScale(s){
+  fontScale=Math.min(1.7, Math.max(0.85, Math.round(s*100)/100));
+  document.documentElement.style.fontSize=(16*fontScale)+'px';
+  try{localStorage.setItem(ZKEY, String(fontScale));}catch(e){}
+}
+/* ---- 9c. in-viewer full-text search (dependency-free) ----
+   Filters ALL note_blocks (summary + transcript, every segment) PLUS the slide
+   layer (slide_blocks: OCR text + VLM summary per canonical slide — terms that
+   appear only ON a slide, never spoken) by AND-of-terms, renders a results
+   dropdown, and jumps on click. Note hits jump to the bullet; slide hits jump
+   the player to the slide's display window (the slide is on screen in the video
+   itself — no copied image needed). */
+const slideBlocks = TIMELINE.slide_blocks || [];
+const searchIndex = blocks.map(b => ({b, hay: (b.text || '').toLowerCase()}))
+  .concat(slideBlocks.map((s, i) => ({slide: s, slideIdx: i, hay: (s.text || '').toLowerCase()})));
+function escHtml(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function snippet(text, terms){
+  const t = text || '';
+  let idx = -1;
+  for(const term of terms){ const p = t.toLowerCase().indexOf(term); if(p>=0 && (idx<0 || p<idx)) idx=p; }
+  let start = Math.max(0, idx - 24);
+  let frag = (start>0?'…':'') + t.slice(start, start + 90) + (start+90 < t.length ? '…' : '');
+  // Match on the RAW text, escape each piece afterwards: highlighting the escaped
+  // string let a term like "amp" or "mark" match inside the markup we had just added.
+  const alts = terms.filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(!alts.length) return escHtml(frag);
+  const re = new RegExp('(' + alts.join('|') + ')', 'ig');
+  return frag.split(re).map((part,i)=> i%2 ? '<mark>'+escHtml(part)+'</mark>' : escHtml(part)).join('');
+}
+function runSearch(qstr){
+  const panel = q('#search-results'); if(!panel) return;
+  const terms = (qstr||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length){ panel.innerHTML=''; panel.classList.remove('open'); return; }
+  const hits = [];
+  for(const item of searchIndex){
+    if(terms.every(t=>item.hay.includes(t))){ hits.push(item); if(hits.length>=80) break; }
+  }
+  if(!hits.length){ panel.innerHTML='<div class="sr-empty">無符合結果</div>'; panel.classList.add('open'); return; }
+  const rows = hits.map(item=>{
+    if(item.slide){
+      const s = item.slide;
+      return '<button class="sr-item" type="button" data-slide="'+item.slideIdx+'">'
+        + '<span class="sr-seg">投影片</span>'
+        + '<span class="sr-text">'+snippet(s.text, terms)+'</span>'
+        + '<span class="sr-ts">'+fmt(s.start_sec)+'</span></button>';
+    }
+    const b = item.b;
+    const seg = segmentById(b.segment_id);
+    const segNo = seg ? seg.segment_number : '';
+    const kind = b.section_kind==='summary_note' ? '總' : '逐';
+    return '<button class="sr-item" type="button" data-block="'+escHtml(String(b.block_id))+'">'
+      + '<span class="sr-seg">'+escHtml(segNo)+' · '+kind+'</span>'
+      + '<span class="sr-text">'+snippet(b.text, terms)+'</span>'
+      + '<span class="sr-ts">'+fmt(b.start_sec)+'</span></button>';
+  });
+  panel.innerHTML = '<div class="sr-count">'+hits.length+(hits.length>=80?'+':'')+' 筆</div>' + rows.join('');
+  panel.classList.add('open');
+}
+function closeSearch(){ const p=q('#search-results'); if(p) p.classList.remove('open'); }
+function jumpToBlock(blockId){
+  const b = blocks.find(x=>String(x.block_id)===String(blockId)); if(!b) return;
+  closeSearch();
+  // make sure the pane holding this block is visible
+  if(b.section_kind==='summary_note' && document.body.classList.contains('mode-replay')) setMode('split');
+  if(b.section_kind==='transcript_index' && document.body.classList.contains('mode-summary')) setMode('split');
+  showSegment(b.segment_id, false);
+  setVideo(b.media_file, Number(b.start_sec)||0, false);
+  activateForTime(b.media_file, Number(b.start_sec)||0, true, true);
+  window.setTimeout(()=>{
+    for(const paneSel of ['#summary-pane','#replay-pane']){
+      const pane=q(paneSel);
+      if(pane && q('[data-sync-block="'+CSS.escape(b.block_id)+'"]', pane)) scrollBlockInsidePane(b, paneSel);
+    }
+  }, 60);
+}
+/* Cue player to (file, t) and land on the owning segment's notes. Shared by slide
+   search hits and ?f=&t= deep links. When no note block covers that instant
+   (slide shown during an untimestamped stretch), just cue the video. */
+function seekTo(file, t, autoplay){
+  const cands = matchingBlocks(file, t);
+  if(cands.length){
+    const b = cands.find(x=>x.section_kind==='summary_note') || cands[0];
+    showSegment(b.segment_id, false);
+  }else{
+    const seg = segments.find(s=>segFiles(s).includes(file));
+    if(seg) showSegment(seg.segment_id, false);
+  }
+  setVideo(file, t, autoplay);
+  activateForTime(file, t, true, true);
+}
+function jumpToSlide(i){
+  const s = slideBlocks[i]; if(!s) return;
+  closeSearch();
+  seekTo(s.media_file, Number(s.start_sec)||0, false);
+}
+/* ---- 9d. deep links (?f=<media file>&t=<sec>) + copy-link button ----
+   Works on file:// too (query survives). No autoplay: browsers block
+   sound-on autoplay, and a shared link should land quietly on the spot. */
+function applyDeepLink(){
+  let params;
+  try{ params = new URLSearchParams(location.search); }catch(e){ return false; }
+  const t = parseFloat(params.get('t'));
+  if(isNaN(t) || t < 0) return false;
+  let file = params.get('f') || '';
+  const known = new Set((TIMELINE.media_parts||[]).map(p=>p.file));
+  if(file && !known.has(file)){
+    // tolerate an encoded/renamed link: match by basename before giving up
+    const hit = [...known].find(k=>k.toLowerCase()===file.toLowerCase());
+    if(hit) file = hit; else file = '';
+  }
+  if(!file) file = segments[0] ? segments[0].media_file : '';
+  if(!file) return false;
+  seekTo(file, t, false);
+  return true;
+}
+function copyCurrentLink(btn){
+  const v = q('#player');
+  const file = v.dataset.file || (segments[0] && segments[0].media_file) || '';
+  if(!file) return;
+  const t = Math.floor(v.currentTime || 0);
+  const base = location.href.split('#')[0].split('?')[0];
+  const url = base + '?f=' + encodeURIComponent(file) + '&t=' + t;
+  const done = ()=>{ if(btn){ const old=btn.textContent; btn.textContent='✓'; window.setTimeout(()=>{btn.textContent=old;}, 1200); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, ()=>window.prompt('複製這個連結：', url));
+  }else{
+    window.prompt('複製這個連結：', url);
+  }
+}
+/* ---- 10. event bindings + init ---- */
+document.addEventListener('click', e=>{
+  const fdec=e.target.closest('#font-dec'); if(fdec){e.preventDefault(); applyFontScale(fontScale-0.1); return;}
+  const finc=e.target.closest('#font-inc'); if(finc){e.preventDefault(); applyFontScale(fontScale+0.1); return;}
+  const ts=e.target.closest('a.ts');
+  if(ts){e.preventDefault(); const t=Number(ts.dataset.t||0); setVideo(ts.dataset.file,t); activateForTime(ts.dataset.file,t,true,true); return;}
+  const card=e.target.closest('.segment-card, .home-card');
+  if(card){e.preventDefault(); const t=Number(card.dataset.t||0); showSegment(card.dataset.segmentId,true); setVideo(card.dataset.file,t,false); activateForTime(card.dataset.file,t,false,true); return;}
+  const goHome=e.target.closest('[data-go-home]');
+  if(goHome){e.preventDefault(); showHome(); return;}
+  const fl=e.target.closest('[data-toggle-float]');
+  if(fl){e.preventDefault(); setVideoFloating(!document.body.classList.contains('video-floating'), true); return;}
+  const mn=e.target.closest('[data-toggle-min]');
+  if(mn){e.preventDefault(); const on=document.body.classList.toggle('video-min'); mn.textContent=on?'＋':'－'; clampFloat(); return;}
+  const mode=e.target.closest('[data-mode]');
+  if(mode){e.preventDefault(); setMode(mode.dataset.mode); return;}
+  const toggle=e.target.closest('[data-toggle-drawer]');
+  if(toggle){e.preventDefault(); setDrawer(document.body.classList.contains('drawer-closed')); return;}
+  const sr=e.target.closest('.sr-item');
+  if(sr){e.preventDefault();
+    if(sr.dataset.slide!==undefined){ jumpToSlide(Number(sr.dataset.slide)); }
+    else jumpToBlock(sr.dataset.block);
+    return;}
+  const cl=e.target.closest('#copy-link');
+  if(cl){e.preventDefault(); copyCurrentLink(cl); return;}
+  // click outside the search box closes the results dropdown
+  if(!e.target.closest('.ph-search')) closeSearch();
+});
+(function bindSearch(){
+  const inp=q('#search-input'); if(!inp) return;
+  let timer=null;
+  inp.addEventListener('input', ()=>{ window.clearTimeout(timer); timer=window.setTimeout(()=>runSearch(inp.value), 120); });
+  inp.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){ inp.value=''; closeSearch(); inp.blur(); }
+    else if(e.key==='Enter'){ const first=q('#search-results .sr-item'); if(first){ e.preventDefault(); jumpToBlock(first.dataset.block); } }
+  });
+  inp.addEventListener('focus', ()=>{ if(inp.value.trim()) runSearch(inp.value); });
+})();
+document.addEventListener('keydown', e=>{
+  if(e.key==='/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))){
+    const inp=q('#search-input'); if(inp){ e.preventDefault(); inp.focus(); }
+  }
+});
+q('#player').addEventListener('timeupdate', e=>{const v=e.currentTarget; if(v.dataset.file && !v.paused) activateForTime(v.dataset.file, v.currentTime, true);});
+q('#player').addEventListener('play',()=>setAutoScroll(autoScroll));
+q('#player').addEventListener('pause',()=>setAutoScroll(autoScroll));
+q('#player').addEventListener('ended', playNextClip);
+q('#toggle-scroll').addEventListener('click',()=>setAutoScroll(!autoScroll));
+setMode('split');
+applyFontScale(fontScale);
+installResizers();
+installFloat();
+setAutoScroll(true);
+lastTier = currentTier();
+applyTier(lastTier);
+// #14: a single-segment lecture has nothing to overview → skip the home page, go straight in
+const singleSeg = segments.length <= 1;
+if(singleSeg){ document.body.classList.add('no-home'); if(segments[0]) showSegment(segments[0].segment_id, true); }
+else showHome();
+// a ?f=&t= deep link wins over the default first-segment cue
+if(!applyDeepLink() && segments[0]){ const s0=segments[0]; setVideo(s0.media_file, Number(s0.start_sec||0), false); }
+</script>
+</body>
+</html>

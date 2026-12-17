@@ -548,6 +548,30 @@ cornea-supply-q-15	single	屈光手術、角膜屈光力	有關角膜的應用�
 cornea-supply-q-16	single	隱形眼鏡、角膜形狀	驗配隱形眼鏡時要注意角膜周邊的形態：下列哪些方向的角膜變平得比較快？	核心觀念 ：周邊變平呈非球面，其中 鼻側、上方 較顳側、下方變化更快。 - A：寫反了。 - B 正確 。 - C、D：
 cornea-supply-q-17	single	角膜移植	白內障手術後出現偽晶體泡性角膜病變（PBK），但前、中層基質沒有疤痕。最適合的角膜移植方式是：	核心觀念 ：只換壞的層：PBK 是 內皮失代償 ，前、中基質健康 → EK 。 - A：現在可以只移植內皮層，不需要全層
 cornea-supply-q-18	open	角膜移植、角膜內皮	請說明深層前層角膜移植（DALK）與內皮角膜移植（EK）各自「換掉什麼、保留什麼、適用哪些疾病」，並說明依據的解剖原理。	評分重點： ① DALK 換／留的構造正確（2 分）與適應症（1 分） ② EK 換／留的構造正確（2 分）、DSEK 
+cornea-disease-q-1	single	Fuchs 內皮失養症	【講義小試身手 1】傅氏內皮細胞角膜失養症（Fuchs endothelial corneal dystrophy）的敘	B 錯 ：內皮細胞減少後 Descemet 膜會 增厚 （並出現 guttata 小凸起）。 - A、C、D 正確：雙側
+cornea-disease-q-2	single	細菌性角膜炎	【講義小試身手 2】因配戴軟式隱形眼鏡所造成之細菌性角膜潰瘍，最常見之致病菌為何？	C 綠膿桿菌 （Pseudomonas，革蘭氏陰性）：隱形眼鏡相關細菌性角膜炎最常見，進展很快，一天內就可能整片潰瘍。 
+cornea-disease-q-3	single	單純皰疹角膜炎、角膜敏感度	【講義小試身手 3】下列何種角膜疾病比較不會疼痛？	A ：皰疹病毒躲在三叉神經節，反覆發作會讓 角膜敏感度下降 ，所以比較不痛。 - 磨損、糜爛、大疱破裂都會暴露神經末梢而
+cornea-disease-q-4	single	圓錐角膜、不規則散光	【講義小試身手 4】有關圓錐角膜的敘述，下列何者錯誤？	B 錯 ：圓錐角膜造成的是 不規則散光 。 - A 對（初期常單眼，最後兩眼）；C 對；D 對（剪刀狀反射）。 🧑‍🏫 
+cornea-disease-q-5	single	翼狀胬肉	【講義小試身手 5】嚴重的眼翳（pterygium，翼狀胬肉）生成，容易造成何種屈光變化？	C 散光 ：胬肉往角膜長、牽拉壓迫角膜，改變角膜形狀而產生散光。 🧑‍🏫 老師：「長進去……會產生散光」，白內障術前會先
+cornea-disease-q-6	single	感染性浸潤、前房蓄膿、PEDAL	【講義小試身手 6】相較於非感染性角膜潰瘍，下列有關感染性角膜潰瘍之敘述何者正確？	D 正確 ：感染性潰瘍多半有上皮（表皮）缺損——細菌要先突破上皮才進得去。 - A 錯：常與外傷、隱形眼鏡有關。 - B
+cornea-disease-q-7	single	圓錐角膜	【講義小試身手 7】有關圓錐角膜的敘述，下列何者正確？	A 正確 ：與過敏體質、揉眼有關。 - B 錯：多在 青春期、十幾二十歲 開始。 - C 錯：特徵是散光（不規則散光）越
+cornea-disease-q-8	single	單純皰疹角膜炎	【講義小試身手 8】下列何種角膜炎，治療好後較容易再復發？	C ：單純皰疹病毒感染後潛伏在三叉神經節，免疫力差時會再跑出來。 🧑‍🏫 老師：「它躲起來，所以如果你免疫力差它會跑出來
+cornea-disease-q-9	single	Fleischer ring、Kayser-Fleischer ring	Fleischer ring 與 Kayser-Fleischer ring 分別是哪一種物質沉積？	B ：Fleischer ring＝ 鐵 （圓錐角膜、角膜塑形、屈光手術後）；Kayser-Fleischer ring
+cornea-disease-q-10	single	帶狀角膜病變	帶狀角膜病變（band keratopathy）是哪一種物質沉積在角膜？	C 鈣 ：常見於副甲狀腺功能異常、慢性發炎、洗腎；位在瞼裂區橫帶；可刮除並用 EDTA 螯合。 - 對照：Fleisch
+cornea-disease-q-11	single	角膜膠原交聯、圓錐角膜	圓錐角膜的角膜膠原交聯（corneal crosslinking）使用哪一種光？	A ：核黃素（riboflavin）滴在角膜上，用 UVA 照射讓膠原交聯變硬；UVB 能量太強會傷角膜。 🧑‍🏫 老師
+cornea-disease-q-12	single	渦狀角膜病變	長期服用下列哪一種藥物，最典型會造成渦狀（vortex）角膜沉積？	A amiodarone （另有 indomethacin、tamoxifen），停藥早可逆。 🧑‍🏫 老師：眼科一看到
+cornea-disease-q-13	single	PEDAL、感染性浸潤	PEDAL 是用來分辨角膜浸潤的哪一件事？	B ：Pain、Epithelial defect、Discharge、Anterior chamber reactio
+cornea-disease-q-14	single	感染性浸潤、自體免疫角膜炎	下列哪一項比較符合「非感染性（免疫性）角膜浸潤」？	B ：免疫性多發、常雙側、偏 周邊 （靠角膜緣血管）、較不痛、分泌物偏黏液。其他選項是感染性的特徵。 🧑‍🏫 老師：「感
+cornea-disease-q-15	single	單純皰疹角膜炎、樹枝狀潰瘍	單純皰疹角膜炎最典型的樹枝狀潰瘍（dendritic ulcer）特徵是？	A ：樹枝狀潰瘍分支末端有 terminal bulb （常考）。 - B 黴菌；C 棘阿米巴；D 帶狀皰疹（pseud
+cornea-disease-q-16	single	棘阿米巴角膜炎	配戴隱形眼鏡去游泳後，眼睛「痛到不成比例、外觀看起來還好」，並出現環狀浸潤，最可能是？	A 棘阿米巴 （原蟲）：隱形眼鏡＋水，環狀浸潤、沿神經的放射狀角膜神經炎，症狀比外觀嚴重很多。 🧑‍🏫 老師連說兩次「大
+cornea-disease-q-17	single	黴菌性角膜炎	被植物枝葉刮傷後發生、進展較慢、潰瘍邊緣呈羽毛狀並有衛星病灶，最可能是？	B 黴菌 ：植物外傷史很重要；灰白潰瘍、羽毛狀邊緣、satellite lesion；抗生素無效時要刮下來送驗。 🧑‍🏫
+cornea-disease-q-18	single	螢光素染色、rose bengal	有關 fluorescein（螢光素）與 rose bengal 染色，下列何者正確？	C 正確 ：fluorescein 染缺損空隙，藍光下發綠色螢光；無刺激、最常用，也用於 BUT 與隱形眼鏡配適。 - 
+cornea-disease-q-19	single	內皮細胞、內皮細胞密度	成人角膜內皮細胞密度大約多少？低於多少時一般不宜進行內眼手術？	A ：新生兒約 3000～4000、成人約 2500 cells/mm²，隨年齡下降；低於約 1000 開刀容易永久水腫
+cornea-disease-q-20	single	復發性角膜上皮剝落、hemidesmosome	病人常在早上醒來一睜眼就劇痛、流淚後好一點；過去曾被紙張邊緣刮傷。最可能的診斷與病因？	A recurrent corneal erosion：上皮長好但「地基」（hemidesmosome）沒做好，睡醒睜眼
+cornea-disease-q-21	single	點狀上皮糜爛	點狀上皮糜爛（PEE）若集中在角膜「下方」，較常見的原因是？	B ：下方＝瞼緣炎、兔眼、倒睫、內翻等。 - 上方：VKC、披衣菌、SLK；瞼裂區：乾眼、紫外線、暴露；中央：長期隱形眼
+cornea-disease-q-22	single	暴露性角膜病變、神經營養性角膜炎	甲狀腺眼疾造成暴露性角膜病變的機轉，下列敘述何者較正確？	A ：甲狀腺→交感興奮→Müller 肌（上瞼板肌）收縮→眼瞼後縮（lid retraction）、scleral sh
+cornea-disease-q-23	single	角膜屈光力	角膜約佔全眼屈光力的多少？	C ：角膜約 40～48 D，佔全眼約 58～60 D 的 2/3～3/4；前表面曲率半徑 7.8 mm、後表面 6.5
+cornea-disease-q-24	single	Descemet 膜、descemetocele	關於 Descemet's membrane（德士密氏膜），下列何者正確？	B ：Descemet 膜是內皮的基底膜，角膜最強韌的一層、可再生、隨年齡變厚，主要為第 IV、VIII 型膠原。 - 
 cornea-handout-1	single	角膜營養、角膜氧氣	下列的組織部位中，可以同時提供角膜所需之「氧氣」及「養分」為：①脈絡膜 ②虹膜 ③房水 ④玻璃體 ⑤輪部（limbus）	核心觀念 ：角膜的營養與氧氣來自淚膜、房水、角鞏膜緣（輪部）血管網。 - ③ 房水：內皮的氧與大部分葡萄糖都來自房水 ✔
 cornea-handout-2	single	角膜神經	眼角膜的感覺神經，源自於下列哪一條腦神經？	核心觀念 ：角膜感覺來自三叉神經的眼神經（V1），經鼻睫神經 → 長、短睫狀神經。 - A：視神經傳遞視覺。 - B：動
 cornea-handout-3	single	角膜厚度	正常角膜組織的厚度是從中央向輪部邊緣：	核心觀念 ：中央 0.5–0.6 mm、周邊約 1.2 mm → 由中央往輪部 逐漸變厚 。 - A：寫反了，是常見錯誤
