@@ -18,6 +18,7 @@ const assert = require('assert');
       localStorage.setItem(SKEY('learn'), JSON.stringify(d));
     });
     await page.reload();
+    await page.waitForSelector('#screen .panel'); // Wait until async imports and the initial hub render have finished.
     await page.evaluate(() => App.go('learn', { pack: 'eyelab-midterm' }));
     await page.locator('[data-play="0"]').click();
     await page.locator('#lpNext').click();
