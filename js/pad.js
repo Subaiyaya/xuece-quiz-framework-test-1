@@ -101,6 +101,7 @@ const PAD = (() => {
     if (!drawing || e.pointerId !== drawing.id) return;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     paintLive(); style(ctx, drawing); tail(ctx, drawing);
+    if (drawing.t === 'pen' && e.type === 'pointerup') document.dispatchEvent(new Event('inkstroke'));
     delete drawing.id; D.items.push(drawing); drawing = null; drawnTo = 0; save();
     inking(false);
   }

@@ -5,6 +5,7 @@
     "battle.js": "c3a91acb713efabffc30d06fef7988c9fe834606c156acdd0ceb8030a4e420fa",
     "content.js": "d749b827f6a70b85d77797abf0c5dfb4f14f020b0797538efccaf67e513e1584",
     "pad.js": "aded9afab35c0ea698da3a0a4487258275fdd183c02ebc7c26ce1cecfb939028",
-    "run.js": "1854faca1f6846a5b385968d5c68b2e3b145a0bbf8485e874280beda75e60a1e"
+    "run.js": "1854faca1f6846a5b385968d5c68b2e3b145a0bbf8485e874280beda75e60a1e",
+    "ink-fx.js": "0eeb1bd7d29d3c41e7ced99e8d01258066ff1cc18b498c9f0f300e5f7905e717"
   }
 }

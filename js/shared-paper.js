@@ -1,7 +1,7 @@
 // 只在共用引擎模式載入。保留本站原有題號、儲存鍵與畫紙。
 const Realm=(()=>{
   const storage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)}
-  let active
+  let active,hudFrame=0
   function releasePaper(){
     const wasBound=!!active
     active=null
@@ -46,7 +46,12 @@ const Realm=(()=>{
         else{s.phase='dead';r.save();releasePaper();return end()}
       }
     }
-    r.save();refresh();hud()
+    r.save()
+    // 密集筆畫仍逐筆入帳，畫面只在下一個顯示畫格更新一次。
+    if(!hudFrame)hudFrame=requestAnimationFrame(()=>{
+      hudFrame=0
+      if(active?.r===r && active.q===q){refresh();hud()}
+    })
   })
   function answerPaper(r,q,res,ev){
     const {s,p}=r,i=s.ink

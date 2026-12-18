@@ -11,7 +11,7 @@ const StudyCore=(()=>{
   function load(name){
     const file=name+'.js'
     if(!Object.hasOwn(versions,file))throw Error('未知的遊戲模組')
-    const url=enabled?'shared/game/'+file+'?v='+versions[file]:'js/'+file+'?v=242'
+    const url=enabled?'shared/game/'+file+'?v='+versions[file]:'js/'+file+'?v=243'
     document.write('<script src="'+url+'"></script>')
   }
   return Object.freeze({enabled,load,version:enabled?'3.1.1':'v241'})
