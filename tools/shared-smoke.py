@@ -88,6 +88,22 @@ with sync_playwright()as pl:
    counts=p.evaluate('[QB.questions.length,QB.exams.length,LEARN.packs.length,Object.keys(Store.Q).length]')
    print('data',width,counts,flush=True)
    assert counts[0]==counts[3] and counts[0]>1000
+   # Regression: an automatically opened pad must not steal the boss confirmation.
+   load(1)
+   assert p.locator('#shared-modal-order').count()==1
+   p.evaluate('''()=>{
+     const q=QB.questions.find(q=>q.type==='single')
+     const r=Run.create({mode:'free',subjects:[Store.EX[q.exam].subj],types:['single']},[q.id,q.id,q.id])
+     const old=q.calc
+     try{q.calc=true;App.go('run',r)}finally{q.calc=old}
+   }''')
+   p.wait_for_selector('.modal button.red')
+   assert p.evaluate('PAD.open && CUR.s.mon.boss')
+   shot('boss-'+str(width));press('.modal button.red')
+   p.wait_for_selector('.pad-paper canvas')
+   press('.pad .calc-x');press('#btnHome')
+   p.evaluate('Store.saveRun(null)')
+   load(0)
    start('free');p.wait_for_selector('.opt[data-l]')
    legacy=p.evaluate('Store.exportAll()')
    current=p.evaluate('CUR.s.curQ');press('#btnHome')

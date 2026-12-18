@@ -40,6 +40,7 @@
 <script>StudyCore.load('content')</script>
 <script>
 if(StudyCore.enabled){
+  document.write('<style id="shared-modal-order">body:has(#qpanel) #modalRoot .modal-bg{z-index:65}</style>')
   C.GEMS.peglin={quizRight:3,learnRight:3,cooldownH:12}
   document.write('<script src="js/shared-paper.js?v=242"><\/script>')
 }
