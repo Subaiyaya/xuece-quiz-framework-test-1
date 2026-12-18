@@ -99,6 +99,7 @@ with sync_playwright()as pl:
    }''')
    p.wait_for_selector('.modal button.red')
    assert p.evaluate('PAD.open && CUR.s.mon.boss')
+   if width<=640:assert p.evaluate("document.querySelector('#padPanel').getBoundingClientRect().top>=innerHeight*.5")
    shot('boss-'+str(width));press('.modal button.red')
    p.wait_for_selector('.pad-paper canvas')
    press('.pad .calc-x');press('#btnHome')

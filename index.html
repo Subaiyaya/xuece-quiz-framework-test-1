@@ -40,7 +40,7 @@
 <script>StudyCore.load('content')</script>
 <script>
 if(StudyCore.enabled){
-  document.write('<style id="shared-modal-order">body:has(#qpanel) #modalRoot .modal-bg{z-index:65}</style>')
+  document.write('<style id="shared-modal-order">body:has(#qpanel) #modalRoot .modal-bg{z-index:65}@media(max-width:640px){body:has(#qpanel) #padPanel{top:auto;bottom:6px;height:var(--mh,max(270px,43vh))!important;max-height:48vh}}</style>')
   C.GEMS.peglin={quizRight:3,learnRight:3,cooldownH:12}
   document.write('<script src="js/shared-paper.js?v=242"><\/script>')
 }

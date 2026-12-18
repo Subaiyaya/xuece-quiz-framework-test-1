@@ -120,6 +120,8 @@ async function runWidth(browser, width) {
         CUR.p.atk = 1000000; CUR.p.crit = 0;
         return Store.Q[CUR.s.curQ].key[0];
       });
+      // A calculation question may open the shared scratchpad over the answer area.
+      if (await page.locator('.pad .calc-x:visible').count()) await page.locator('.pad .calc-x').click();
       await page.locator(`.opt[data-l="${answer}"]`).click();
       await page.waitForFunction(() => CUR.s.mon.hp <= 0 && document.querySelector('.next-btn')?.textContent.includes('怪物被擊敗'));
       await page.locator('.next-btn').click();
