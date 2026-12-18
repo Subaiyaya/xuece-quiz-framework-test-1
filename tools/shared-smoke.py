@@ -16,6 +16,10 @@ def load(mode):
  p.goto(url+'?sharedCore='+str(mode))
  p.wait_for_function("typeof App!=='undefined' && document.querySelector('#camp')")
  assert p.evaluate('StudyCore.enabled')==bool(mode)
+ # 事件與營地也使用 QV，但不一定會設定戰鬥專用的 curQ。
+ p.evaluate('''()=>{const render=QV.render;QV.render=(box,q,...args)=>{
+  box.dataset.smokeQ=q.id;return render(box,q,...args)
+ }}''')
  assert p.evaluate('C.GEMS.peglin.quizRight===3 && C.GEMS.peglin.learnRight===3 && C.GEMS.peglin.cooldownH===12')
  p.wait_for_timeout(600);close_news()
 def start(mode):
@@ -57,7 +61,10 @@ def play(mode):
        window.refund=[debt,from,r.p.hp,r.p.maxHp,dmg]
        return dmg
      }}''')
-   key=p.evaluate('Store.Q[CUR.s.curQ].key')
+   qid=p.locator('.opt[data-l]:not(:disabled)').first.evaluate("el=>el.closest('[data-smoke-q]')?.dataset.smokeQ")
+   if phase=='battle':
+    assert p.evaluate('CUR.s.curQ')==qid
+   key=p.evaluate('id=>Store.Q[id].key',qid)
    press('.opt[data-l="'+key+'"]')
    p.wait_for_selector('.next-btn')
   elif phase=='shop':press('button.big.mt')
@@ -80,7 +87,9 @@ with sync_playwright()as pl:
   p=ctx.new_page();p.set_default_timeout(9000)
   err=[];p.on('pageerror',lambda e:err.append(str(e)))
   p.goto(url);p.wait_for_selector('#screen .panel')
+  assert p.evaluate('StudyCore.enabled')
   initial=p.evaluate('({...localStorage})')
+  p.goto(url+'?sharedCore=0');p.wait_for_selector('#screen .panel')
   try:
    assert not p.evaluate('StudyCore.enabled')
    if p.locator('#stp').count():press('.modal .gold')
