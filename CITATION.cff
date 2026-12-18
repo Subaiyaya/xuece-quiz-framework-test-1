@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "引用本專案時，請使用以下資訊。"
+type: software
+title: "刷題地牢（Study Dungeon）"
+authors:
+  - name: "蘇白"
+version: "244"
+date-released: 2026-12-18
+repository-code: "https://github.com/yc0935019269cloud-create/xuece-quiz-framework-test-1"
+url: "https://github.com/yc0935019269cloud-create/xuece-quiz-framework-test-1"
+license: Apache-2.0

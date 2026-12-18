@@ -1,5 +1,13 @@
 # 刷題地牢：通用刷題庫遊戲框架
 
+## 作者與原創
+
+**蘇白**於 2026-09-27 首次提交自行構想、設計與開發的[刷題地牢（Study Dungeon）](https://github.com/yc0935019269cloud-create/xuece-quiz-framework-test-1)。[刷框架](https://github.com/yc0935019269cloud-create/study-dungeon)是其開源空白框架版本，於 2026-12-18 首次提交。
+
+自 2026-12-19 本次變更起，原創程式採 [Apache-2.0](LICENSE)。先前以 MIT 發布的版本仍適用 MIT。素材與第三方授權見 [NOTICE](NOTICE)。引用資訊見 [CITATION.cff](CITATION.cff)。
+
+---
+
 把**任何科目**的題目和教材，變成一款可以離線遊玩的 Roguelike 刷題遊戲：答對＝攻擊、答錯＝被反擊，還有深淵遠征、職業、寵物、營地、番茄鐘、學習模式、錯題本與間隔複習。
 
 - 純 HTML／JS，**雙擊 `index.html` 就能玩**，不需安裝、不需網路。
