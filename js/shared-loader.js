@@ -19,7 +19,7 @@ const StudyCore=(()=>{
   const versions={
     "battle.js": "c3a91acb713efabf",
     "content.js": "d749b827f6a70b85",
-    "pad.js": "007a2990d47bfe06",
+    "pad.js": "89616092d9c8f8e4",
     "run.js": "1854faca1f6846a5"
 }
   function load(name){
