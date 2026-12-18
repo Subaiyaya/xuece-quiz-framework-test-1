@@ -138,6 +138,7 @@ async function runWidth(browser, width) {
       ok(await page.evaluate(id => LEARN_UI.exportData().les[id + '/route'].run.bt.ults === 1, fixture), prefix + ' real learning ultimate is cast');
       await page.screenshot({ path: path.join(shots, `hero-expansion-learning-${cls}-${width}.png`), fullPage: false, animations: 'disabled' });
       await page.evaluate(() => App.go('hub'));
+      if (await page.getByRole('button', { name: '知道了', exact: true }).count()) await page.getByRole('button', { name: '知道了', exact: true }).click();
       await page.locator('#voucherUse').click(); await page.locator(`[data-vc="${cls}"]`).click();
       ok(await page.locator(`[data-vs="px_${cls}_m1"], [data-vs="px_${cls}_f1"]`).count() === 0, prefix + ' vouchers exclude both free defaults');
       const voucherBefore = await page.evaluate(() => ({ gems: Store.profile.gems, n: Store.profile.skinVouchers }));
@@ -152,7 +153,8 @@ async function runWidth(browser, width) {
       await avatar(page, '#cHero [data-hero-actor]', `px_${cls}_f8`, prefix + ' premium hub');
     }
     // Existing no-cost actor also must not consume a voucher.
-    await page.locator('#voucherUse').click(); await page.locator('[data-vc="knight"]').click();
+    if (await page.getByRole('button', { name: '知道了', exact: true }).count()) await page.getByRole('button', { name: '知道了', exact: true }).click();
+      await page.locator('#voucherUse').click(); await page.locator('[data-vc="knight"]').click();
     ok(await page.locator('[data-vs="px_knight_m2"]').count() === 0, `${width}: vouchers exclude existing free knight actor`);
     await closeModal(page);
     const expected = await page.evaluate(() => {

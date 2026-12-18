@@ -278,6 +278,15 @@ const Store = (() => {
   function importAll(txt) {
     const d = JSON.parse(txt);
     if (!d.profile) throw new Error('格式不符');
+    if (typeof StudyCore !== 'undefined' && StudyCore.enabled && d.run && d.run.v === 2) {
+      const r = d.run;
+      const fields = ['hp','maxHp','atk','def','crit','critDmg','gold','xp','lv','atkMul','hurtMul','goldMul','xpMul','regen','comboCap','killHeal','dodge','revive'];
+      if (!r.p || !fields.every(k => Number.isFinite(r.p[k]) && r.p[k] >= 0 && r.p[k] <= 1e9) ||
+          !r.stats || !r.cfg || !Array.isArray(r.queue) || !Array.isArray(r.used) ||
+          !Number.isSafeInteger(r.qi) || r.qi < 0 || r.qi > r.queue.length) {
+        throw new Error('遠征存檔缺少必要資料，未覆蓋原進度。');
+      }
+    }
     profile = grantSpecial(Object.assign(defProfile(), d.profile)); migrateRelics(d.profile, profile); qs = d.qs || {}; wrong = d.wrong || {}; settings = Object.assign(settings, d.settings || {});
     // 舊備份沒有收藏欄位時保留本機收藏；新版備份（包括空收藏）則完整還原。
     if (Object.hasOwn(d, 'favorites')) { favorites = normalizeFavorites(d.favorites); saveFavorites(); }

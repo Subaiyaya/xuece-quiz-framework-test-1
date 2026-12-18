@@ -50,7 +50,7 @@ function world() {
         dispatchEvent: () => true
       },
       U: { toast: (m) => p.toasts.push(m), esc: s => String(s), modal: () => { throw new Error('unexpected modal'); }, confirm: async () => false },
-      C: { RELICS: [] },
+      C: { RELICS: [], PETS: [{ id: 'socks', special: true }] },
       QB: { meta: { id: PID }, subjects: [], exams: [{ id: 'ex1', subj: 's' }], groups: {}, questions: ['qA', 'qB', 'qC', 'qD'].map(id => ({ id, exam: 'ex1', type: 'single' })) },
       CLOUD_CFG: cloud ? { url: 'https://cloud.test', key: 'anon' } : undefined
     };

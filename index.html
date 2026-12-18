@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
-<link rel="stylesheet" href="css/font.css?v=241">
-<link rel="stylesheet" href="css/style.css?v=241">
-<link rel="stylesheet" href="css/decor.css?v=241">
-<link rel="stylesheet" href="css/peglin.css?v=241">
+<link rel="stylesheet" href="css/font.css?v=242">
+<link rel="stylesheet" href="css/style.css?v=242">
+<link rel="stylesheet" href="css/decor.css?v=242">
+<link rel="stylesheet" href="css/peglin.css?v=242">
 </head>
 <body>
 <div id="app">
@@ -29,48 +29,55 @@
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
 
-<script src="data/bank.js?v=241"></script>
-<script src="data/learn.js?v=241"></script>
-<script src="data/prompts.js?v=241"></script>
-<script src="js/util.js?v=241"></script>
-<script src="js/sprites.js?v=241"></script>
-<script src="js/pets.js?v=241"></script>
-<script src="js/audio.js?v=241"></script>
-<script src="js/content.js?v=241"></script>
-<script src="js/content2.js?v=241"></script>
-<script src="js/pet-skins-data.js?v=241"></script>
-<script src="js/monsters.js?v=241"></script>
-<script src="js/world.js?v=241"></script>
-<script src="js/hero-atlas.js?v=241"></script>
-<script src="js/heroes.js?v=241"></script>
-<script src="js/store.js?v=241"></script>
-<script src="js/favorites.js?v=241"></script>
-<script src="js/secrets.js?v=241"></script>
-<script src="js/question.js?v=241"></script>
-<script src="js/run.js?v=241"></script>
-<script src="js/pixelfx-bundle.js?v=241"></script>
-<script src="js/pfx.js?v=241"></script>
-<script src="js/fx.js?v=241"></script>
-<script src="js/battle.js?v=241"></script>
-<script src="js/screens.js?v=241"></script>
-<script src="js/camp.js?v=241"></script>
-<script src="js/decor-data.js?v=241"></script>
-<script src="js/decor.js?v=241"></script>
-<script src="js/pomo.js?v=241"></script>
-<script src="js/calc.js?v=241"></script>
-<script src="js/learn.js?v=241"></script>
-<script src="js/glossary.js?v=241"></script>
+<script src="data/bank.js?v=242"></script>
+<script src="data/learn.js?v=242"></script>
+<script src="data/prompts.js?v=242"></script>
+<script src="js/util.js?v=242"></script>
+<script src="js/sprites.js?v=242"></script>
+<script src="js/pets.js?v=242"></script>
+<script src="js/audio.js?v=242"></script>
+<script src="js/shared-loader.js?v=242"></script>
+<script>StudyCore.load('content')</script>
+<script>
+if(StudyCore.enabled){
+  C.GEMS.peglin={quizRight:3,learnRight:3,cooldownH:12}
+  document.write('<script src="js/shared-paper.js?v=242"><\/script>')
+}
+</script>
+<script src="js/content2.js?v=242"></script>
+<script src="js/pet-skins-data.js?v=242"></script>
+<script src="js/monsters.js?v=242"></script>
+<script src="js/world.js?v=242"></script>
+<script src="js/hero-atlas.js?v=242"></script>
+<script src="js/heroes.js?v=242"></script>
+<script src="js/store.js?v=242"></script>
+<script src="js/favorites.js?v=242"></script>
+<script src="js/secrets.js?v=242"></script>
+<script src="js/question.js?v=242"></script>
+<script>StudyCore.load('run')</script>
+<script src="js/pixelfx-bundle.js?v=242"></script>
+<script src="js/pfx.js?v=242"></script>
+<script src="js/fx.js?v=242"></script>
+<script>StudyCore.load('battle')</script>
+<script src="js/screens.js?v=242"></script>
+<script src="js/camp.js?v=242"></script>
+<script src="js/decor-data.js?v=242"></script>
+<script src="js/decor.js?v=242"></script>
+<script src="js/pomo.js?v=242"></script>
+<script src="js/calc.js?v=242"></script>
+<script src="js/learn.js?v=242"></script>
+<script src="js/glossary.js?v=242"></script>
 <script src="js/picfind.js"></script>
-<script src="js/novel-audio-data.js?v=241"></script>
-<script src="js/novel-audio.js?v=241"></script>
-<script src="js/importer.js?v=241"></script>
-<script src="js/prompts_ui.js?v=241"></script>
-<script src="js/peglin.js?v=241"></script>
-<script src="js/cloud-config.js?v=241"></script>
-<script src="js/cloud.js?v=241"></script>
-<script src="js/pad.js?v=241"></script>
-<script src="js/ai.js?v=241"></script>
-<script src="js/toolmenu.js?v=241"></script>
-<script src="js/main.js?v=241"></script>
+<script src="js/novel-audio-data.js?v=242"></script>
+<script src="js/novel-audio.js?v=242"></script>
+<script src="js/importer.js?v=242"></script>
+<script src="js/prompts_ui.js?v=242"></script>
+<script src="js/peglin.js?v=242"></script>
+<script src="js/cloud-config.js?v=242"></script>
+<script src="js/cloud.js?v=242"></script>
+<script>StudyCore.load('pad')</script>
+<script src="js/ai.js?v=242"></script>
+<script src="js/toolmenu.js?v=242"></script>
+<script src="js/main.js?v=242"></script>
 </body>
 </html>

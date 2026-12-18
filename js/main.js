@@ -14,6 +14,7 @@ const App = (() => {
     if (!fromBack && curEntry && curEntry.name !== 'run' && (curEntry.name !== name || curEntry.arg !== arg)) hist.push(curEntry);
     curEntry = { name, arg };
     const btnBack = U.$('#btnBack'); if (btnBack) btnBack.disabled = !hist.length;
+    if (typeof Realm !== 'undefined') Realm.releasePaper();
     RunUI.stopTimer && RunUI.stopTimer();
     typeof LEARN_UI !== 'undefined' && LEARN_UI.leave();
     U.clearModals();

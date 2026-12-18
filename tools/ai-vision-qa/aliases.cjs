@@ -31,7 +31,7 @@ const ok = (name, pass) => { out.checks.push({ name, ok: !!pass }); if (!pass) o
           const q = Object.values(Store.Q).find(q => q.type === 'fill' && q.ans === (en.startsWith('short') ? '睫狀後短動脈' : '睫狀後長動脈') + ' / ' + en);
           QV.render(document.querySelector('#fixture'), q);
         }, en);
-        await page.locator('.fill-in').fill(name + ' / ' + en); await page.locator('.answers button').click();
+        await page.locator('.fill-in[data-part="zh"]').fill(name); await page.locator('.fill-in[data-part="en"]').fill(en); await page.locator('.answers button').click();
         ok(type + ' bank accepts ' + name, await page.locator('.result-box .verdict.green-t').count() === 1);
       }
     }
