@@ -16,8 +16,12 @@ const Realm=(()=>{
     const s=r.s
     if(!s.ink||s.ink.id!==q.id)s.ink={id:q.id,n:0,debt:0}
     active={r,q,hud,end}
-    const theme=C.SUBJECTS[q.subj||Store.EX[q.exam]?.subj]?.theme
-    if((q.calc===true||['math','calc'].includes(theme))&&!PAD.open)PAD.toggle()
+    const id=q.subj||Store.EX[q.exam]?.subj
+    // 區域主題會把 physics 轉成 mix，科目判定需保留題庫原始標記。
+    const subject=QB.subjects.find(s=>s.id===id)
+    const calc=q.calc===true||[id,subject?.theme,C.SUBJECTS[id]?.theme].some(t=>['math','calc','physics'].includes(t))
+      || /^(數學|物理)(科|學)?$/.test(subject?.name)
+    if(calc&&!PAD.open)PAD.toggle()
     const indicator=document.createElement('button')
     indicator.className='px-btn small';indicator.textContent='📝 計算紙'
     indicator.onclick=()=>PAD.toggle()

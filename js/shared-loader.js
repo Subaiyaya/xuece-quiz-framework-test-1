@@ -19,13 +19,13 @@ const StudyCore=(()=>{
   const versions={
     "battle.js": "c3a91acb713efabf",
     "content.js": "d749b827f6a70b85",
-    "pad.js": "6523e133083351b0",
+    "pad.js": "007a2990d47bfe06",
     "run.js": "1854faca1f6846a5"
 }
   function load(name){
     const file=name+'.js'
     if(!Object.hasOwn(versions,file))throw Error('未知的遊戲模組')
-    const url=enabled?'shared/game/'+file+'?v='+versions[file]:'js/'+file+'?v=244'
+    const url=(enabled||name==='pad')?'shared/game/'+file+'?v='+versions[file]:'js/'+file+'?v=244'
     document.write('<script src="'+url+'"></script>')
   }
   return Object.freeze({enabled,load,version:enabled?'3.2.1':'v241'})
