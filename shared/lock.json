@@ -1,6 +1,6 @@
 {
-  "base": "7a609367891a7a0d0261c9b2759b12926c70b37f",
-  "version": "3.1.1",
+  "base": "65951a2048d414626d74bb3c04278a7411fa5ec0",
+  "version": "3.2.1",
   "files": {
     "battle.js": "c3a91acb713efabffc30d06fef7988c9fe834606c156acdd0ceb8030a4e420fa",
     "content.js": "d749b827f6a70b85d77797abf0c5dfb4f14f020b0797538efccaf67e513e1584",

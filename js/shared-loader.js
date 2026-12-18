@@ -28,5 +28,5 @@ const StudyCore=(()=>{
     const url=enabled?'shared/game/'+file+'?v='+versions[file]:'js/'+file+'?v=244'
     document.write('<script src="'+url+'"></script>')
   }
-  return Object.freeze({enabled,load,version:enabled?'3.1.1':'v241'})
+  return Object.freeze({enabled,load,version:enabled?'3.2.1':'v241'})
 })()
