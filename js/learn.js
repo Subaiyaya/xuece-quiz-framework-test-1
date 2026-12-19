@@ -542,16 +542,20 @@ const LEARN_UI = (() => {
     ({ courses, review: reviewHome, notes, guide })[tab]();
   }
 
+  const LAB_BRANCHES = ['⏱ 來不及了', '期中總複習', '實驗課（依老師講義）', '實驗手冊名詞（考試範圍）', '其他'];
   const pathOf = p => {
     const path = p.path && p.path.length ? p.path : [p.unit || '其他'];
+    // 急救另列在視光課表最前面，避免把整個 115 學期移到 114 前面。
+    if (p.subject === 'optometry' && path[1] === '⏱ 來不及了') return [path[1], path[0], ...path.slice(2)];
     if (p.subject !== 'eye_anat') return path;
     const name = C.SUBJECTS[p.subject]?.name || '眼解剖實驗';
     const relative = path[0] === name || path[0] === p.subject ? path.slice(1) : path;
-    return ['期中總複習', '實驗課（依老師講義）', '實驗手冊名詞（考試範圍）', '其他'].includes(relative[0]) ? path : [name, '其他', ...relative];
+    return LAB_BRANCHES.includes(relative[0]) ? path : [name, '其他', ...relative];
   };
   const sortLabBranches = tree => {
-    const lab = tree.find(x => x.s === 'eye_anat'), order = ['期中總複習', '實驗課（依老師講義）', '實驗手冊名詞（考試範圍）', '其他'];
-    if (lab) lab.kids.sort((a, b) => (order.includes(a.name) ? order.indexOf(a.name) : 3) - (order.includes(b.name) ? order.indexOf(b.name) : 3));
+    const lab = tree.find(x => x.s === 'eye_anat');
+    const rank = name => LAB_BRANCHES.includes(name) ? LAB_BRANCHES.indexOf(name) : LAB_BRANCHES.length - 1;
+    if (lab) lab.kids.sort((a, b) => rank(a.name) - rank(b.name));
   };
   let searchQ = '';
   function courses() {
