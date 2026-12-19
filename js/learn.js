@@ -598,6 +598,12 @@ const LEARN_UI = (() => {
       <div class="dim small-t">${packs.length} 個單元・${packs.reduce((a, p) => a + p.lessons.length, 0)} 課</div>
       ${tree.map(sn => { const S = C.SUBJECTS[sn.s], st = stat(sn); return `<h3 class="mt ltree-subj" style="color:${S.color}">${U.esc(S.name)} <span class="dim small-t">${st.d}/${st.t} 課</span></h3>
         ${sn.kids.map(c => renderNode(c, sn.s, 0)).join('')}${sn.packs.length ? `<div class="grid g2">${sn.packs.map(packCard).join('')}</div>` : ''}`; }).join('') || '<p class="dim">找不到符合的單元。</p>'}`;
+    if (window.customElements?.get('remote-lesson')) {
+      const reader = document.createElement('remote-lesson');
+      reader.filter = subjF;
+      reader.keyword = kw;
+      body.querySelector('#lSearch').parentElement.after(reader);
+    }
     U.$$('[data-sf]', body).forEach(c => c.onclick = () => { subjF = c.dataset.sf; SFX.play('click'); courses(); });
     U.$$('[data-pack]', body).forEach(b => b.onclick = () => { SFX.play('click'); packView(PK[b.dataset.pack]); });
     U.$$('details.ltree', body).forEach(d => d.addEventListener('toggle', e => { if (e.target !== d) return; D.cfg.open[d.dataset.k] = d.open; save(); }));

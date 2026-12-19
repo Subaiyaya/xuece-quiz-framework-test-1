@@ -51,14 +51,45 @@ const CLOUD = (() => {
   function setSess(j) {
     M.sess = { at: j.access_token, rt: j.refresh_token, exp: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), uid: j.user.id, email: j.user.email };
     saveM();
+    document.dispatchEvent?.(new Event('cloud-session'));
   }
   async function token() {
     if (!M.sess) throw new Error('尚未登入');
     if (M.sess.exp - 60 > Date.now() / 1000) return M.sess.at;
     try { setSess(await api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: M.sess.rt } })); }
-    catch (e) { if (!e.net) { M.sess = null; saveM(); status(); throw new Error('登入已過期，請重新登入'); } throw e; }
+    catch (e) { if (!e.net) { M.sess = null; saveM(); document.dispatchEvent?.(new Event('cloud-session')); status(); throw new Error('登入已過期，請重新登入'); } throw e; }
     return M.sess.at;
   }
+  // 私密課只沿用現有登入。不要另存權杖，也不要為讀課程競爭更新同步用的 session。
+  function readerUntil() {
+    const s = M.sess, saved = rd(MK, {})?.sess;
+    if (!s?.at || !s.uid || saved?.uid !== s.uid || saved.at !== s.at) return 0;
+    return Number.isFinite(s.exp) && s.exp * 1000 > Date.now() ? s.exp * 1000 : 0;
+  }
+  async function readLesson(kind, signal, image) {
+    const c = cfg(), s = M.sess;
+    if (!readerUntil() || !c?.file || !c.key.startsWith('sb_publishable_') || !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(c.url)) throw Error();
+    let path;
+    if (kind === 'title') path = '/rest/v1/lesson_vault_f7c2?select=title:payload->>title,subject:payload->>subject&id=eq.1';
+    else if (kind === 'body') path = '/rest/v1/lesson_vault_f7c2?select=payload&id=eq.1';
+    else if (kind === 'image' && typeof image === 'string' && /^[a-z0-9_-]{1,80}\.(jpg|png|webp)$/.test(image))
+      path = '/storage/v1/object/authenticated/lesson-vault-f7c2/' + image;
+    else throw Error();
+    const response = await fetch(c.url + path, {
+      headers: { apikey: c.key, Authorization: 'Bearer ' + s.at },
+      cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', signal
+    });
+    if (!response.ok) throw Error();
+    const data = kind === 'image' ? await response.blob() : await response.json();
+    if (signal.aborted || s !== M.sess || !readerUntil()) throw Error();
+    if (kind === 'image') {
+      if (!/^image\/(jpeg|png|webp)$/.test(data.type) || !data.size) throw Error();
+      return data;
+    }
+    if (!Array.isArray(data) || data.length !== 1) throw Error();
+    return kind === 'title' ? data[0] : data[0].payload;
+  }
+
   const rowQ = () => `/rest/v1/saves?user_id=eq.${M.sess.uid}&project=eq.${encodeURIComponent(PROJECT)}`;
   async function head() { const a = await api(rowQ() + '&select=rev,device,updated_at', { token: await token() }); return a && a[0] || null; }
   async function full() { const a = await api(rowQ() + '&select=rev,device,updated_at,data', { token: await token() }); return a && a[0] || null; }
@@ -271,7 +302,7 @@ const CLOUD = (() => {
     const c = snap();
     if (c.hash !== M.hash) await sync('manual');            // 登出前先把最後的進度送上去
     try { await api('/auth/v1/logout', { method: 'POST', token: M.sess.at }); } catch (e) {}
-    M = { seenHash: M.seenHash, localAt: M.localAt }; saveM(); err = ''; status();
+    M = { seenHash: M.seenHash, localAt: M.localAt }; saveM(); document.dispatchEvent?.(new Event('cloud-session')); err = ''; status();
   }
 
   /* ---------- 介面 ---------- */
@@ -384,5 +415,5 @@ const CLOUD = (() => {
   });
   document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0));
 
-  return { open, panel, sync, cfg, token, peglinGet, peglinPut, _t: { progress, cmpProgress, backup, bestIdx }, get signedIn() { return !!M.sess; }, get email() { return M.sess ? M.sess.email : ''; } };
+  return { open, panel, sync, cfg, token, readerUntil, readLesson, peglinGet, peglinPut, _t: { progress, cmpProgress, backup, bestIdx }, get signedIn() { return !!M.sess; }, get email() { return M.sess ? M.sess.email : ''; } };
 })();
