@@ -10,9 +10,9 @@
   ],
   "unit": "⏱ 來不及了",
   "title": "⏱ 來不及了｜眼解剖實驗",
-  "desc": "先認 12/16 的 20 個標號與 10 張眼瞼圖。其餘四課是推測範圍。",
+  "desc": "先認 12/16 的 20 個標號與 10 張眼瞼圖。其餘四課是推測範圍。讀到一半的人請對該課按「從頭」。",
   "order": -1,
-  "minutes": 88,
+  "minutes": 91,
   "level": 2,
   "tags": [
     "115 大二上",
@@ -32,7 +32,8 @@
           "type": "intro",
           "title": "看圖先找方向，再寫中英文",
           "body": [
-            "課程規則第 3 頁採中英文合併跑台。12/16 是練習，正式題數、日期及範圍待確認。先讀書寫提醒，再花六分鐘順過四組標號和眼瞼，最後兩分鐘試寫。"
+            "約 10 分鐘｜學完一段就作答，最後再混合回想。",
+            "課程規則第 3 頁採中英文合併跑台。12/22 考試，12/16 是練習，正式題數與範圍待確認。看完每組就試寫，最後兩題跨圖回想。"
           ]
         },
         {
@@ -60,6 +61,25 @@
             "img/learn/eye_anat/s115b/final-practice/ans-01-02.jpg"
           ],
           "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；答案頁（未遮）"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 1 題（腦幹背面標本）：黃圈標號 1 是什麼？寫出中文與英文。",
+          "zh": [
+            "滑車神經",
+            "第四對腦神經",
+            "第四對顱神經"
+          ],
+          "en": [
+            "trochlear nerve",
+            "CN IV",
+            "cranial nerve IV"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q01.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**滑車神經 trochlear nerve**：中腦背側、下丘下方出腦的細神經；支配上斜肌。\n\n回想提示｜追靠近下丘下方的細線。英文開頭：t… n…",
+          "type": "check",
+          "id": "cwaeye01"
         },
         {
           "type": "card",
@@ -101,6 +121,21 @@
           "img_source": "12/16 期末練習考投影片答案頁（使用者翻拍）"
         },
         {
+          "kind": "name",
+          "q": "期末練習考第 14 題（視神經切片）：黃圈標號 14 是什麼？寫出中文與英文。",
+          "zh": [
+            "視網膜中央動脈"
+          ],
+          "en": [
+            "central retinal artery",
+            "CRA"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q14.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**視網膜中央動脈 central retinal artery**：走在視神經中央的血管；動脈管腔較細、管壁較厚。\n\n回想提示｜沿下方斜線找中央的管狀構造。英文開頭：c… r… a…",
+          "type": "check"
+        },
+        {
           "type": "card",
           "title": "17–20｜先分中腦與橋腦",
           "body": [
@@ -140,57 +175,36 @@
           "img_source": "老師講義《眼瞼腺體2026.pdf》第 5、6 頁"
         },
         {
-          "type": "practice",
-          "title": "遮住答案｜兩題練習考＋一張切片",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "期末練習考第 14 題（視神經切片）：黃圈標號 14 是什麼？寫出中文與英文。",
-              "zh": [
-                "視網膜中央動脈"
-              ],
-              "en": [
-                "central retinal artery",
-                "CRA"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q14.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "沿下方斜線找中央的管狀構造。英文開頭：c… r… a…",
-              "explain": "**視網膜中央動脈 central retinal artery**：走在視神經中央的血管；動脈管腔較細、管壁較厚。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 17 題（中腦橫切片）：黃圈標號 17 是什麼？寫出中文與英文。",
-              "zh": [
-                "上丘"
-              ],
-              "en": [
-                "superior colliculus"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q17.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "兩條線終點在背側成對的隆起。英文開頭：s… c…",
-              "explain": "**上丘 superior colliculus**：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視束（視徑）。"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "瞼板腺",
-                "麥氏腺",
-                "邁博姆腺"
-              ],
-              "en": [
-                "Meibomian gland",
-                "tarsal gland",
-                "Meibomian glands"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g06.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：M… g…",
-              "explain": "**瞼板腺 Meibomian gland**：埋在瞼板裡的大型皮脂腺，分泌淚膜最外層的油脂層。"
-            }
-          ]
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "瞼板腺",
+            "麥氏腺",
+            "邁博姆腺"
+          ],
+          "en": [
+            "Meibomian gland",
+            "tarsal gland",
+            "Meibomian glands"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g06.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**瞼板腺 Meibomian gland**：埋在瞼板裡的大型皮脂腺，分泌淚膜最外層的油脂層。\n\n回想提示｜英文開頭：M… g…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 17 題（中腦橫切片）：黃圈標號 17 是什麼？寫出中文與英文。",
+          "zh": [
+            "上丘"
+          ],
+          "en": [
+            "superior colliculus"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q17.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**上丘 superior colliculus**：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視束（視徑）。\n\n回想提示｜兩條線終點在背側成對的隆起。英文開頭：s… c…",
+          "type": "check"
         },
         {
           "type": "recap",
@@ -213,7 +227,8 @@
           "type": "intro",
           "title": "同一個構造換張圖也認得出來",
           "body": [
-            "先定腦幹背腹、眼瞼深淺和視網膜內外，再比角膜、視神經與水晶體。最後回到腦幹切片，拿眼瞼圖找十個位置。時間碼均為 12/16 合併影片。"
+            "約 34 分鐘｜學完一段就作答，最後再混合回想。",
+            "先定腦幹背腹、眼瞼深淺和視網膜內外，再比角膜、視神經與水晶體。再回到腦幹切片，拿眼瞼圖找十個位置。時間碼均為 12/16 合併影片。"
           ]
         },
         {
@@ -240,6 +255,38 @@
           "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；答案頁（未遮）"
         },
         {
+          "kind": "name",
+          "q": "期末練習考第 1 題（腦幹背面標本）：黃圈標號 1 是什麼？寫出中文與英文。",
+          "zh": [
+            "滑車神經",
+            "第四對腦神經",
+            "第四對顱神經"
+          ],
+          "en": [
+            "trochlear nerve",
+            "CN IV",
+            "cranial nerve IV"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q01.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**滑車神經 trochlear nerve**：中腦背側、下丘下方出腦的細神經；支配上斜肌。\n\n回想提示｜追靠近下丘下方的細線。英文開頭：t… n…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 2 題（腦幹背面標本）：黃圈標號 2 是什麼？寫出中文與英文。",
+          "zh": [
+            "上丘"
+          ],
+          "en": [
+            "superior colliculus"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q02.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**上丘 superior colliculus**：中腦背面四疊體上面那一對隆起；與視覺反射（眼球轉向）有關。\n\n回想提示｜看較長斜線末端的隆起。英文開頭：s… c…",
+          "type": "check"
+        },
+        {
           "type": "card",
           "title": "3–4｜睜眼與閉眼",
           "body": [
@@ -252,6 +299,46 @@
             "img/learn/eye_anat/s115b/final-practice/ans-03-04.jpg"
           ],
           "img_source": "12/16 期末練習考投影片答案頁（使用者翻拍）"
+        },
+        {
+          "type": "card",
+          "title": "先摸眼角，再想神經",
+          "body": [
+            "閉眼時摸得到的是外側眼輪匝肌。再睜眼，提起眼皮的是較深的肌肉。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 3 題（眼瞼切片）：黃圈標號 3 是什麼？寫出中文與英文。",
+          "zh": [
+            "提上眼瞼肌",
+            "提上瞼肌",
+            "上瞼提肌"
+          ],
+          "en": [
+            "levator palpebrae superioris",
+            "levator palpebrae superior",
+            "LPS"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q03.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**提上眼瞼肌 levator palpebrae superioris**：眼瞼深層（靠內）的骨骼肌；動眼神經（CN III）支配，負責睜眼。\n\n回想提示｜找左側兩個較圓的肌束。英文開頭：l… p… s…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 4 題（眼瞼切片）：黃圈標號 4 是什麼？寫出中文與英文。",
+          "zh": [
+            "眼輪匝肌"
+          ],
+          "en": [
+            "orbicularis oculi",
+            "orbicularis oculi muscle"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q04.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**眼輪匝肌 orbicularis oculi**：最靠近皮膚的骨骼肌；顏面神經（CN VII）支配，負責閉眼。\n\n回想提示｜順著兩條斜線找大片肌層。英文開頭：o… o…",
+          "type": "check"
         },
         {
           "type": "card",
@@ -268,6 +355,48 @@
             "img/learn/eye_anat/s115b/final-practice/ans-05-06.jpg"
           ],
           "img_source": "12/16 期末練習考投影片答案頁（使用者翻拍）"
+        },
+        {
+          "type": "card",
+          "title": "兩端定位",
+          "body": [
+            "放大框找深色細胞帶外緣，另一端沿內界膜往眼球中心看。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 5 題（視網膜切片（含脈絡膜放大框））：黃圈標號 5 是什麼？寫出中文與英文。",
+          "zh": [
+            "布魯赫氏膜",
+            "布魯赫膜",
+            "Bruch氏膜",
+            "玻璃膜"
+          ],
+          "en": [
+            "Bruch's membrane",
+            "Bruch’s membrane",
+            "Bruch membrane",
+            "Bruchs membrane"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q05.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "第 5 題看放大框，箭頭停在深色細胞帶外側。外層血液視網膜屏障靠相鄰視網膜色素上皮（RPE）細胞的緊密連接。第 5 題問 RPE 外側、脈絡膜微血管旁的布魯赫氏膜（Bruch’s membrane）。\n\n回想提示｜看右上放大框深色帶外緣。英文開頭：B… m…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 6 題（視網膜切片（含脈絡膜放大框））：黃圈標號 6 是什麼？寫出中文與英文。",
+          "zh": [
+            "玻璃體"
+          ],
+          "en": [
+            "vitreous body",
+            "vitreous"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q06.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "玻璃體 vitreous body 是貼著內界膜的透明膠體。12/16 03:57–04:24 談剝離類型，提到牽引性，第二個詞聽似「滲漏性」，是否指滲出性待確認。\n\n回想提示｜兩條線都越過最內側的薄膜。英文開頭：v… b…",
+          "type": "check"
         },
         {
           "type": "card",
@@ -294,6 +423,89 @@
         },
         {
           "type": "card",
+          "title": "7、8｜看染色深淺",
+          "body": [
+            "兩排密集細胞核之間是突觸區。沿玻璃體方向走，下一排密集的核是哪層？"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 7 題（視網膜切片）：黃圈標號 7 是什麼？寫出中文與英文。",
+          "zh": [
+            "外叢狀層"
+          ],
+          "en": [
+            "outer plexiform layer",
+            "OPL"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q07.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**外叢狀層 outer plexiform layer**：外核層與內核層之間的淡染纖維層：感光細胞與雙極、水平細胞的突觸。\n\n回想提示｜找兩排深色細胞核間的淡帶。英文開頭：o… p… l…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 8 題（視網膜切片）：黃圈標號 8 是什麼？寫出中文與英文。",
+          "zh": [
+            "內核層"
+          ],
+          "en": [
+            "inner nuclear layer",
+            "INL"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q08.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**內核層 inner nuclear layer**：中間那一排細胞核；含雙極、水平、無軸突與 Müller 細胞的本體。\n\n回想提示｜看上一題淡帶朝玻璃體方向的第一排核。英文開頭：i… n… l…",
+          "type": "check"
+        },
+        {
+          "type": "card",
+          "title": "9｜換成細胞辨認",
+          "body": [
+            "貼近內叢狀層，負責調節雙極和神經節細胞間訊號的是無軸突細胞。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "10｜最靠玻璃體的線",
+          "body": [
+            "順著 Müller 細胞找內端足板，別再把視網膜邊界看成玻璃體本身。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 9 題（視網膜切片（內核層放大框））：黃圈標號 9 是什麼？寫出中文與英文。",
+          "zh": [
+            "無軸突細胞",
+            "無長突細胞"
+          ],
+          "en": [
+            "amacrine cells",
+            "amacrine cell"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q09.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**無軸突細胞 amacrine cells**：位在內核層最內側、貼著內叢狀層的細胞；調節雙極細胞與神經節細胞之間的訊號。\n\n回想提示｜看右上放大框靠淡帶的細胞。英文開頭：a… c…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 10 題（視網膜切片）：黃圈標號 10 是什麼？寫出中文與英文。",
+          "zh": [
+            "內界膜"
+          ],
+          "en": [
+            "internal limiting membrane",
+            "inner limiting membrane",
+            "ILM"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q10.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**內界膜 internal limiting membrane**：視網膜最內層、貼著玻璃體的一條細線；Müller 細胞的足板形成。\n\n回想提示｜找兩個箭頭貼住的同一條薄線。英文開頭：i… l… m…",
+          "type": "check"
+        },
+        {
+          "type": "card",
           "title": "11–12｜角膜前兩個地標",
           "body": [
             "🧑‍🏫 12/16 07:14｜由前往後是上皮、鮑曼氏膜、基質、Descemet 膜、內皮。鮑曼氏膜無細胞，傷後不再生。基質約占九成厚度。",
@@ -305,6 +517,52 @@
             "img/learn/eye_anat/s115b/final-practice/ans-11-12.jpg"
           ],
           "img_source": "12/16 期末練習考投影片答案頁（使用者翻拍）"
+        },
+        {
+          "type": "card",
+          "title": "薄線和大片分開看",
+          "body": [
+            "先找角膜上皮，下面的無細胞薄層與更深處占九成厚度的基質分開認。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 11 題（角膜切片）：黃圈標號 11 是什麼？寫出中文與英文。",
+          "zh": [
+            "鮑曼氏膜",
+            "鮑曼氏層",
+            "鮑曼膜",
+            "前彈力層"
+          ],
+          "en": [
+            "Bowman's layer",
+            "Bowman's membrane",
+            "Bowman’s layer",
+            "Bowman’s membrane",
+            "Bowman layer",
+            "Bowman membrane"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q11.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**鮑曼氏膜 Bowman's layer**：上皮下方、無細胞的薄層；受損後不會再生，會留疤。\n\n回想提示｜看表面深染上皮下的薄線。英文開頭：B… l…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 12 題（角膜切片）：黃圈標號 12 是什麼？寫出中文與英文。",
+          "zh": [
+            "基質層",
+            "角膜基質",
+            "基質"
+          ],
+          "en": [
+            "stroma",
+            "corneal stroma"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q12.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**基質層 stroma**：角膜最厚的一層，約佔 9/10 厚度；膠原纖維規則排列。\n\n回想提示｜長括線跨越切片最大區域。英文開頭：s…",
+          "type": "check"
         },
         {
           "type": "card",
@@ -324,6 +582,49 @@
         },
         {
           "type": "card",
+          "title": "區段與血管",
+          "body": [
+            "上方括線問視神經的哪一段，下方問的是一條血管。名稱要能區分動脈和靜脈。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 13 題（視神經切片）：黃圈標號 13 是什麼？寫出中文與英文。",
+          "zh": [
+            "視神經篩板前段",
+            "篩板前段",
+            "眼球內段",
+            "視乳突",
+            "視神經乳頭"
+          ],
+          "en": [
+            "prelaminar region of optic nerve",
+            "prelaminar region",
+            "intraocular region",
+            "optic papilla"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q13.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "視神經篩板前段 prelaminar region of optic nerve。找篩板朝眼內的一側。12/16 07:44–08:13 對這段特徵的描述聽不清，無髓鞘與最短是否為老師原話待確認。\n\n回想提示｜上方引線末端是一段區域。英文開頭：p… r… o… o… n…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 14 題（視神經切片）：黃圈標號 14 是什麼？寫出中文與英文。",
+          "zh": [
+            "視網膜中央動脈"
+          ],
+          "en": [
+            "central retinal artery",
+            "CRA"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q14.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**視網膜中央動脈 central retinal artery**：走在視神經中央的血管；動脈管腔較細、管壁較厚。\n\n回想提示｜沿下方斜線找中央的管狀構造。英文開頭：c… r… a…",
+          "type": "check"
+        },
+        {
+          "type": "card",
           "title": "15–16｜虹膜與水晶體",
           "body": [
             "🧑‍🏫 12/16 08:32｜虹膜間的開口讓房水從後房流往前房。水晶體前囊下面有上皮，後面沒有這一排。",
@@ -339,6 +640,45 @@
         },
         {
           "type": "card",
+          "title": "開口與細胞列",
+          "body": [
+            "先想後房的水怎麼到前房，再找水晶體哪一面有一整排細胞。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 15 題（虹膜與水晶體切片）：黃圈標號 15 是什麼？寫出中文與英文。",
+          "zh": [
+            "瞳孔"
+          ],
+          "en": [
+            "pupil"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q15.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**瞳孔 pupil**：兩側虹膜之間的開口；房水由後房經瞳孔流到前房。\n\n回想提示｜線穿過虹膜邊緣，指向開口。英文開頭：p…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 16 題（虹膜與水晶體切片（放大框））：黃圈標號 16 是什麼？寫出中文與英文。",
+          "zh": [
+            "囊下上皮",
+            "前囊下上皮",
+            "水晶體上皮"
+          ],
+          "en": [
+            "subcapsular epithelium",
+            "anterior subcapsular epithelium",
+            "lens epithelium"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q16.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "囊下上皮 subcapsular epithelium。12/16 08:50–09:25 提醒補前字，完整寫前囊下上皮 anterior subcapsular epithelium。\n\n回想提示｜看右下放大框那一排細胞。英文開頭：s… e…",
+          "type": "check"
+        },
+        {
+          "type": "card",
           "title": "17–18｜上丘高度",
           "body": [
             "🧑‍🏫 12/16 09:27｜上丘在背側。找繞過大腦腳外側、走向外側膝狀體的視束（視徑），能幫你確認切面。",
@@ -350,6 +690,42 @@
             "img/learn/eye_anat/s115b/final-practice/ans-17-18.jpg"
           ],
           "img_source": "12/16 期末練習考投影片答案頁（使用者翻拍）"
+        },
+        {
+          "type": "card",
+          "title": "同一構造換個切面",
+          "body": [
+            "回想第 2 號的背側隆起。現在改看橫切，另找走向外側膝狀體的帶狀構造。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 17 題（中腦橫切片）：黃圈標號 17 是什麼？寫出中文與英文。",
+          "zh": [
+            "上丘"
+          ],
+          "en": [
+            "superior colliculus"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q17.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**上丘 superior colliculus**：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視束（視徑）。\n\n回想提示｜兩條線終點在背側成對的隆起。英文開頭：s… c…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 18 題（中腦橫切片）：黃圈標號 18 是什麼？寫出中文與英文。",
+          "zh": [
+            "視徑",
+            "視束"
+          ],
+          "en": [
+            "optic tract"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q18.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**視束（視徑） optic tract**：從視交叉繞過大腦腳外側、走向外側膝狀核的纖維束。\n\n回想提示｜長線指向右下外側的深色帶。英文開頭：o… t…",
+          "type": "check"
         },
         {
           "type": "card",
@@ -368,6 +744,48 @@
         },
         {
           "type": "card",
+          "title": "兩條纖維怎麼走",
+          "body": [
+            "VII 繞 VI 的核，VI 往腹側走。要寫箭頭指的神經，別把名稱寫成核。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 19 題（橋腦橫切片）：黃圈標號 19 是什麼？寫出中文與英文。",
+          "zh": [
+            "顏面神經",
+            "第七對顱神經",
+            "第七對腦神經"
+          ],
+          "en": [
+            "facial nerve",
+            "CN VII"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q19.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**顏面神經 facial nerve**：從顏面神經核出發、繞過外展神經核（形成顏面丘）再往腹外側出腦的纖維。\n\n回想提示｜注意外側斜行的纖維。英文開頭：f… n…",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 20 題（橋腦橫切片）：黃圈標號 20 是什麼？寫出中文與英文。",
+          "zh": [
+            "外展神經",
+            "外旋神經",
+            "第六對顱神經",
+            "第六對腦神經"
+          ],
+          "en": [
+            "abducens nerve",
+            "CN VI"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q20.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**外展神經 abducens nerve**：從外展神經核往腹側直直穿過橋腦出腦的纖維；支配外直肌。\n\n回想提示｜沿左下引線追向中線旁的纖維。英文開頭：a… n…",
+          "type": "check"
+        },
+        {
+          "type": "card",
           "title": "眼瞼切片一｜先認皮膚面",
           "body": [
             "毛囊 hair follicle 和角化上皮在外面，非角化結膜在裡面。先找毛囊，旋轉圖片也不會認反。",
@@ -380,6 +798,46 @@
             "img/learn/eye_anat/s115b/lid-gland/p4-conjunctiva.jpg"
           ],
           "img_source": "老師講義《眼瞼腺體2026.pdf》第 3、4 頁"
+        },
+        {
+          "type": "card",
+          "title": "切片｜先認肌束",
+          "body": [
+            "把前面睜眼與閉眼的兩條肌肉放回切片，分清左側圓形肌束和大片肌層。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "提上眼瞼肌",
+            "提上瞼肌"
+          ],
+          "en": [
+            "levator palpebrae superioris",
+            "levator palpebrae superior"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g02.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**提上眼瞼肌 levator palpebrae superioris**：切片左側（較深處）一顆顆圓形橫切的骨骼肌束。\n\n回想提示｜英文開頭：l… p… s…",
+          "id": "ceyelab115br2g02",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "眼輪匝肌"
+          ],
+          "en": [
+            "orbicularis oculi",
+            "orbicularis oculi muscle"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g03.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**眼輪匝肌 orbicularis oculi**：皮膚下方大片的骨骼肌，閉眼用。\n\n回想提示｜英文開頭：o… o…",
+          "id": "ceyelab115br2g03",
+          "type": "check"
         },
         {
           "type": "card",
@@ -403,12 +861,54 @@
           "img_source": "老師講義《眼瞼腺體2026.pdf》第 5、6 頁"
         },
         {
+          "type": "card",
+          "title": "切片｜毛囊旁的腺",
+          "body": [
+            "先認睫毛根部，再看旁邊小皮脂腺。位置比顏色好用。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "毛囊"
+          ],
+          "en": [
+            "hair follicle",
+            "eyelash follicle"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g01.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**毛囊 hair follicle**：皮膚側（角化上皮下方）圓圈狀的構造，裡面是睫毛／毛髮的根。\n\n回想提示｜英文開頭：h… f…",
+          "id": "ceyelab115br2g01",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "Zeis腺",
+            "蔡氏腺",
+            "睫毛皮脂腺"
+          ],
+          "en": [
+            "gland of Zeis",
+            "Zeis gland",
+            "glands of Zeis"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g04.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**Zeis腺 gland of Zeis**：開口在睫毛毛囊旁的小皮脂腺。\n\n回想提示｜英文開頭：g… o… Z…",
+          "id": "ceyelab115br2g04",
+          "type": "check"
+        },
+        {
           "type": "diagram",
           "title": "眼瞼切片：點點看",
           "body": "點圖上的標記看名稱；按「遮住名稱」自我測驗。",
           "img": "img/learn/eye_anat/s115b/lid-gland/base.jpg",
           "source": "老師講義《眼瞼腺體2026.pdf》第 1 頁（無標籤）；標記位置依第 4、5 頁標籤箭頭",
-          "mode": "both",
+          "mode": "explore",
           "points": [
             {
               "name": "毛囊 hair follicle",
@@ -474,6 +974,93 @@
         },
         {
           "type": "card",
+          "title": "切片｜從瞼緣往深處",
+          "body": [
+            "先找分前後兩層的灰線，往瞼板內再找供應淚膜油脂的大腺。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "灰線"
+          ],
+          "en": [
+            "gray line",
+            "grey line"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g05.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**灰線 gray line**：瞼緣上把眼瞼分成前、後兩層的界線（眼輪匝肌睫毛部 Riolan 肌的位置）。\n\n回想提示｜英文開頭：g… l…",
+          "id": "ceyelab115br2g05",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "瞼板腺",
+            "麥氏腺",
+            "邁博姆腺"
+          ],
+          "en": [
+            "Meibomian gland",
+            "tarsal gland",
+            "Meibomian glands"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g06.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**瞼板腺 Meibomian gland**：埋在瞼板裡的大型皮脂腺，分泌淚膜最外層的油脂層。\n\n回想提示｜英文開頭：M… g…",
+          "id": "ceyelab115br2g06",
+          "type": "check"
+        },
+        {
+          "type": "card",
+          "title": "切片｜從眼瞼走到眼球",
+          "body": [
+            "先貼著瞼板背面走，再繞過袋狀反折處，最後到鞏膜表面。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "換方向認結膜",
+          "body": [
+            "圖片旋轉時，先找眼瞼和眼球，分別對應瞼結膜與球結膜。"
+          ]
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "瞼結膜"
+          ],
+          "en": [
+            "palpebral conjunctiva",
+            "tarsal conjunctiva"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g09.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**瞼結膜 palpebral conjunctiva**：貼在眼瞼內面（瞼板後方）的結膜。\n\n回想提示｜英文開頭：p… c…",
+          "id": "ceyelab115br2g09",
+          "type": "check"
+        },
+        {
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "球結膜"
+          ],
+          "en": [
+            "bulbar conjunctiva"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g10.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**球結膜 bulbar conjunctiva**：覆蓋在眼球（鞏膜）表面的結膜。\n\n回想提示｜英文開頭：b… c…",
+          "id": "ceyelab115br2g10",
+          "type": "check"
+        },
+        {
+          "type": "card",
           "title": "遮住名稱前｜三組最容易寫反",
           "body": [
             "鮑曼氏膜在角膜，布魯赫氏膜在 RPE 外。",
@@ -482,541 +1069,45 @@
           ]
         },
         {
-          "type": "practice",
-          "title": "練習考原圖 1–4",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "期末練習考第 1 題（腦幹背面標本）：黃圈標號 1 是什麼？寫出中文與英文。",
-              "zh": [
-                "滑車神經",
-                "第四對腦神經",
-                "第四對顱神經"
-              ],
-              "en": [
-                "trochlear nerve",
-                "CN IV",
-                "cranial nerve IV"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q01.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "追靠近下丘下方的細線。英文開頭：t… n…",
-              "explain": "**滑車神經 trochlear nerve**：中腦背側、下丘下方出腦的細神經；支配上斜肌。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 2 題（腦幹背面標本）：黃圈標號 2 是什麼？寫出中文與英文。",
-              "zh": [
-                "上丘"
-              ],
-              "en": [
-                "superior colliculus"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q02.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看較長斜線末端的隆起。英文開頭：s… c…",
-              "explain": "**上丘 superior colliculus**：中腦背面四疊體上面那一對隆起；與視覺反射（眼球轉向）有關。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 3 題（眼瞼切片）：黃圈標號 3 是什麼？寫出中文與英文。",
-              "zh": [
-                "提上眼瞼肌",
-                "提上瞼肌",
-                "上瞼提肌"
-              ],
-              "en": [
-                "levator palpebrae superioris",
-                "levator palpebrae superior",
-                "LPS"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q03.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "找左側兩個較圓的肌束。英文開頭：l… p… s…",
-              "explain": "**提上眼瞼肌 levator palpebrae superioris**：眼瞼深層（靠內）的骨骼肌；動眼神經（CN III）支配，負責睜眼。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 4 題（眼瞼切片）：黃圈標號 4 是什麼？寫出中文與英文。",
-              "zh": [
-                "眼輪匝肌"
-              ],
-              "en": [
-                "orbicularis oculi",
-                "orbicularis oculi muscle"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q04.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "順著兩條斜線找大片肌層。英文開頭：o… o…",
-              "explain": "**眼輪匝肌 orbicularis oculi**：最靠近皮膚的骨骼肌；顏面神經（CN VII）支配，負責閉眼。"
-            }
+          "type": "card",
+          "title": "最後兩題｜一個找細胞，一個找位置",
+          "body": [
+            "回想哪種細胞供應黏液、哪裡是眼瞼和眼球表面交接的反折處。"
           ]
         },
         {
-          "type": "practice",
-          "title": "練習考原圖 5–10",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "期末練習考第 5 題（視網膜切片（含脈絡膜放大框））：黃圈標號 5 是什麼？寫出中文與英文。",
-              "zh": [
-                "布魯赫氏膜",
-                "布魯赫膜",
-                "Bruch氏膜",
-                "玻璃膜"
-              ],
-              "en": [
-                "Bruch's membrane",
-                "Bruch’s membrane",
-                "Bruch membrane",
-                "Bruchs membrane"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q05.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看右上放大框深色帶外緣。英文開頭：B… m…",
-              "explain": "第 5 題看放大框，箭頭停在深色細胞帶外側。外層血液視網膜屏障靠相鄰視網膜色素上皮（RPE）細胞的緊密連接。第 5 題問 RPE 外側、脈絡膜微血管旁的布魯赫氏膜（Bruch’s membrane）。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 6 題（視網膜切片（含脈絡膜放大框））：黃圈標號 6 是什麼？寫出中文與英文。",
-              "zh": [
-                "玻璃體"
-              ],
-              "en": [
-                "vitreous body",
-                "vitreous"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q06.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "兩條線都越過最內側的薄膜。英文開頭：v… b…",
-              "explain": "玻璃體 vitreous body 是貼著內界膜的透明膠體。12/16 03:57–04:24 談剝離類型，提到牽引性，第二個詞聽似「滲漏性」，是否指滲出性待確認。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 7 題（視網膜切片）：黃圈標號 7 是什麼？寫出中文與英文。",
-              "zh": [
-                "外叢狀層"
-              ],
-              "en": [
-                "outer plexiform layer",
-                "OPL"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q07.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "找兩排深色細胞核間的淡帶。英文開頭：o… p… l…",
-              "explain": "**外叢狀層 outer plexiform layer**：外核層與內核層之間的淡染纖維層：感光細胞與雙極、水平細胞的突觸。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 8 題（視網膜切片）：黃圈標號 8 是什麼？寫出中文與英文。",
-              "zh": [
-                "內核層"
-              ],
-              "en": [
-                "inner nuclear layer",
-                "INL"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q08.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看上一題淡帶朝玻璃體方向的第一排核。英文開頭：i… n… l…",
-              "explain": "**內核層 inner nuclear layer**：中間那一排細胞核；含雙極、水平、無軸突與 Müller 細胞的本體。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 9 題（視網膜切片（內核層放大框））：黃圈標號 9 是什麼？寫出中文與英文。",
-              "zh": [
-                "無軸突細胞",
-                "無長突細胞"
-              ],
-              "en": [
-                "amacrine cells",
-                "amacrine cell"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q09.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看右上放大框靠淡帶的細胞。英文開頭：a… c…",
-              "explain": "**無軸突細胞 amacrine cells**：位在內核層最內側、貼著內叢狀層的細胞；調節雙極細胞與神經節細胞之間的訊號。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 10 題（視網膜切片）：黃圈標號 10 是什麼？寫出中文與英文。",
-              "zh": [
-                "內界膜"
-              ],
-              "en": [
-                "internal limiting membrane",
-                "inner limiting membrane",
-                "ILM"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q10.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "找兩個箭頭貼住的同一條薄線。英文開頭：i… l… m…",
-              "explain": "**內界膜 internal limiting membrane**：視網膜最內層、貼著玻璃體的一條細線；Müller 細胞的足板形成。"
-            }
-          ]
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "杯狀細胞"
+          ],
+          "en": [
+            "goblet cell",
+            "goblet cells"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g07.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**杯狀細胞 goblet cell**：結膜上皮裡分泌黏液的細胞，提供淚膜最內層的黏液層。\n\n回想提示｜英文開頭：g… c…",
+          "id": "ceyelab115br2g07",
+          "type": "check"
         },
         {
-          "type": "practice",
-          "title": "練習考原圖 11–16",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "期末練習考第 11 題（角膜切片）：黃圈標號 11 是什麼？寫出中文與英文。",
-              "zh": [
-                "鮑曼氏膜",
-                "鮑曼氏層",
-                "鮑曼膜",
-                "前彈力層"
-              ],
-              "en": [
-                "Bowman's layer",
-                "Bowman's membrane",
-                "Bowman’s layer",
-                "Bowman’s membrane",
-                "Bowman layer",
-                "Bowman membrane"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q11.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看表面深染上皮下的薄線。英文開頭：B… l…",
-              "explain": "**鮑曼氏膜 Bowman's layer**：上皮下方、無細胞的薄層；受損後不會再生，會留疤。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 12 題（角膜切片）：黃圈標號 12 是什麼？寫出中文與英文。",
-              "zh": [
-                "基質層",
-                "角膜基質",
-                "基質"
-              ],
-              "en": [
-                "stroma",
-                "corneal stroma"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q12.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "長括線跨越切片最大區域。英文開頭：s…",
-              "explain": "**基質層 stroma**：角膜最厚的一層，約佔 9/10 厚度；膠原纖維規則排列。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 13 題（視神經切片）：黃圈標號 13 是什麼？寫出中文與英文。",
-              "zh": [
-                "視神經篩板前段",
-                "篩板前段",
-                "眼球內段",
-                "視乳突",
-                "視神經乳頭"
-              ],
-              "en": [
-                "prelaminar region of optic nerve",
-                "prelaminar region",
-                "intraocular region",
-                "optic papilla"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q13.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "上方引線末端是一段區域。英文開頭：p… r… o… o… n…",
-              "explain": "視神經篩板前段 prelaminar region of optic nerve。找篩板朝眼內的一側。12/16 07:44–08:13 對這段特徵的描述聽不清，無髓鞘與最短是否為老師原話待確認。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 14 題（視神經切片）：黃圈標號 14 是什麼？寫出中文與英文。",
-              "zh": [
-                "視網膜中央動脈"
-              ],
-              "en": [
-                "central retinal artery",
-                "CRA"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q14.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "沿下方斜線找中央的管狀構造。英文開頭：c… r… a…",
-              "explain": "**視網膜中央動脈 central retinal artery**：走在視神經中央的血管；動脈管腔較細、管壁較厚。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 15 題（虹膜與水晶體切片）：黃圈標號 15 是什麼？寫出中文與英文。",
-              "zh": [
-                "瞳孔"
-              ],
-              "en": [
-                "pupil"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q15.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "線穿過虹膜邊緣，指向開口。英文開頭：p…",
-              "explain": "**瞳孔 pupil**：兩側虹膜之間的開口；房水由後房經瞳孔流到前房。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 16 題（虹膜與水晶體切片（放大框））：黃圈標號 16 是什麼？寫出中文與英文。",
-              "zh": [
-                "囊下上皮",
-                "前囊下上皮",
-                "水晶體上皮"
-              ],
-              "en": [
-                "subcapsular epithelium",
-                "anterior subcapsular epithelium",
-                "lens epithelium"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q16.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "看右下放大框那一排細胞。英文開頭：s… e…",
-              "explain": "囊下上皮 subcapsular epithelium。12/16 08:50–09:25 提醒補前字，完整寫前囊下上皮 anterior subcapsular epithelium。"
-            }
-          ]
-        },
-        {
-          "type": "practice",
-          "title": "練習考原圖 17–20",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "期末練習考第 17 題（中腦橫切片）：黃圈標號 17 是什麼？寫出中文與英文。",
-              "zh": [
-                "上丘"
-              ],
-              "en": [
-                "superior colliculus"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q17.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "兩條線終點在背側成對的隆起。英文開頭：s… c…",
-              "explain": "**上丘 superior colliculus**：中腦背側的隆起；此切面同時看得到外側膝狀核、內側膝狀核與視束（視徑）。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 18 題（中腦橫切片）：黃圈標號 18 是什麼？寫出中文與英文。",
-              "zh": [
-                "視徑",
-                "視束"
-              ],
-              "en": [
-                "optic tract"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q18.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "長線指向右下外側的深色帶。英文開頭：o… t…",
-              "explain": "**視束（視徑） optic tract**：從視交叉繞過大腦腳外側、走向外側膝狀核的纖維束。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 19 題（橋腦橫切片）：黃圈標號 19 是什麼？寫出中文與英文。",
-              "zh": [
-                "顏面神經",
-                "第七對顱神經",
-                "第七對腦神經"
-              ],
-              "en": [
-                "facial nerve",
-                "CN VII"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q19.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "注意外側斜行的纖維。英文開頭：f… n…",
-              "explain": "**顏面神經 facial nerve**：從顏面神經核出發、繞過外展神經核（形成顏面丘）再往腹外側出腦的纖維。"
-            },
-            {
-              "kind": "name",
-              "q": "期末練習考第 20 題（橋腦橫切片）：黃圈標號 20 是什麼？寫出中文與英文。",
-              "zh": [
-                "外展神經",
-                "外旋神經",
-                "第六對顱神經",
-                "第六對腦神經"
-              ],
-              "en": [
-                "abducens nerve",
-                "CN VI"
-              ],
-              "img": "img/learn/eye_anat/s115b/final-practice/q/q20.jpg",
-              "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
-              "hint": "沿左下引線追向中線旁的纖維。英文開頭：a… n…",
-              "explain": "**外展神經 abducens nerve**：從外展神經核往腹側直直穿過橋腦出腦的纖維；支配外直肌。"
-            }
-          ]
-        },
-        {
-          "type": "practice",
-          "title": "眼瞼紅圈 1–5",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "毛囊"
-              ],
-              "en": [
-                "hair follicle",
-                "eyelash follicle"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g01.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：h… f…",
-              "explain": "**毛囊 hair follicle**：皮膚側（角化上皮下方）圓圈狀的構造，裡面是睫毛／毛髮的根。",
-              "id": "ceyelab115br2g01"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "提上眼瞼肌",
-                "提上瞼肌"
-              ],
-              "en": [
-                "levator palpebrae superioris",
-                "levator palpebrae superior"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g02.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：l… p… s…",
-              "explain": "**提上眼瞼肌 levator palpebrae superioris**：切片左側（較深處）一顆顆圓形橫切的骨骼肌束。",
-              "id": "ceyelab115br2g02"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "眼輪匝肌"
-              ],
-              "en": [
-                "orbicularis oculi",
-                "orbicularis oculi muscle"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g03.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：o… o…",
-              "explain": "**眼輪匝肌 orbicularis oculi**：皮膚下方大片的骨骼肌，閉眼用。",
-              "id": "ceyelab115br2g03"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "Zeis腺",
-                "蔡氏腺",
-                "睫毛皮脂腺"
-              ],
-              "en": [
-                "gland of Zeis",
-                "Zeis gland",
-                "glands of Zeis"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g04.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：g… o… Z…",
-              "explain": "**Zeis腺 gland of Zeis**：開口在睫毛毛囊旁的小皮脂腺。",
-              "id": "ceyelab115br2g04"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "灰線"
-              ],
-              "en": [
-                "gray line",
-                "grey line"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g05.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：g… l…",
-              "explain": "**灰線 gray line**：瞼緣上把眼瞼分成前、後兩層的界線（眼輪匝肌睫毛部 Riolan 肌的位置）。",
-              "id": "ceyelab115br2g05"
-            }
-          ]
-        },
-        {
-          "type": "practice",
-          "title": "眼瞼紅圈 6–10",
-          "checks": [
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "瞼板腺",
-                "麥氏腺",
-                "邁博姆腺"
-              ],
-              "en": [
-                "Meibomian gland",
-                "tarsal gland",
-                "Meibomian glands"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g06.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：M… g…",
-              "explain": "**瞼板腺 Meibomian gland**：埋在瞼板裡的大型皮脂腺，分泌淚膜最外層的油脂層。",
-              "id": "ceyelab115br2g06"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "杯狀細胞"
-              ],
-              "en": [
-                "goblet cell",
-                "goblet cells"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g07.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：g… c…",
-              "explain": "**杯狀細胞 goblet cell**：結膜上皮裡分泌黏液的細胞，提供淚膜最內層的黏液層。",
-              "id": "ceyelab115br2g07"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "穹窿結膜",
-                "穹隆結膜"
-              ],
-              "en": [
-                "fornix conjunctiva",
-                "fornical conjunctiva",
-                "conjunctival fornix"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g08.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：f… c…",
-              "explain": "**穹窿結膜 fornix conjunctiva**：瞼結膜轉折到球結膜的那個袋狀凹處。",
-              "id": "ceyelab115br2g08"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "瞼結膜"
-              ],
-              "en": [
-                "palpebral conjunctiva",
-                "tarsal conjunctiva"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g09.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：p… c…",
-              "explain": "**瞼結膜 palpebral conjunctiva**：貼在眼瞼內面（瞼板後方）的結膜。",
-              "id": "ceyelab115br2g09"
-            },
-            {
-              "kind": "name",
-              "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "球結膜"
-              ],
-              "en": [
-                "bulbar conjunctiva"
-              ],
-              "img": "img/learn/eye_anat/s115b/lid-gland/q/g10.jpg",
-              "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
-              "hint": "英文開頭：b… c…",
-              "explain": "**球結膜 bulbar conjunctiva**：覆蓋在眼球（鞏膜）表面的結膜。",
-              "id": "ceyelab115br2g10"
-            }
-          ]
+          "kind": "name",
+          "q": "眼瞼切片（H&E）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "穹窿結膜",
+            "穹隆結膜"
+          ],
+          "en": [
+            "fornix conjunctiva",
+            "fornical conjunctiva",
+            "conjunctival fornix"
+          ],
+          "img": "img/learn/eye_anat/s115b/lid-gland/q/g08.jpg",
+          "img_source": "老師講義《眼瞼腺體2026.pdf》第 1 頁；紅圈依第 4、5 頁標籤",
+          "explain": "**穹窿結膜 fornix conjunctiva**：瞼結膜轉折到球結膜的那個袋狀凹處。\n\n回想提示｜英文開頭：f… c…",
+          "id": "ceyelab115br2g08",
+          "type": "check"
         },
         {
           "type": "recap",
@@ -1039,6 +1130,7 @@
           "type": "intro",
           "title": "標本看出口，切面看核，路徑看交叉",
           "body": [
+            "約 20 分鐘｜學完一段就作答，最後再混合回想。",
             "先翻腦底與腦幹兩面，再把神經核放回切片。最後比較看見東西與瞳孔縮小兩條路。圖上能遮名自測。"
           ]
         },
@@ -1176,6 +1268,23 @@
               "y": 82.1
             }
           ]
+        },
+        {
+          "type": "check",
+          "kind": "name",
+          "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "視交叉",
+            "視神經交叉"
+          ],
+          "en": [
+            "optic chiasm",
+            "optic chiasma",
+            "chiasm"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/base-04.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+          "explain": "視交叉 optic chiasm：腦下垂體柄正前方的 X 形會合\n\n回想提示｜英文開頭：o… c…"
         },
         {
           "type": "card",
@@ -1394,6 +1503,37 @@
           ]
         },
         {
+          "type": "check",
+          "kind": "name",
+          "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "滑車神經"
+          ],
+          "en": [
+            "trochlear nerve",
+            "CN IV",
+            "cranial nerve IV"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/ant-09.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+          "explain": "滑車神經 trochlear nerve：大腦腳外側繞過來的細神經（從背側出腦）\n\n回想提示｜英文開頭：t… n…"
+        },
+        {
+          "type": "check",
+          "kind": "name",
+          "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "顏面丘",
+            "面神經丘"
+          ],
+          "en": [
+            "facial colliculus"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/post-10.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+          "explain": "顏面丘 facial colliculus：第四腦室底、正中溝旁的小隆起（下面是外展神經核）\n\n回想提示｜英文開頭：f… c…"
+        },
+        {
           "type": "card",
           "title": "核的位置｜高度比編號可靠",
           "body": [
@@ -1520,6 +1660,23 @@
             "6-29B 靠間腦，找第三腦室、後連合與頂蓋前核。6-28B 以上丘和導水管定位，找 E-W 核、動眼神經核。",
             "6-27B 追 III 纖維往腹側出腦。由背往腹先見導水管周圍灰質，再找紅核、黑質與大腦腳。"
           ]
+        },
+        {
+          "type": "check",
+          "kind": "name",
+          "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "外展神經核",
+            "外旋神經核"
+          ],
+          "en": [
+            "abducens nucleus",
+            "nucleus of abducens nerve",
+            "abducent nucleus"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-05.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+          "explain": "外展神經核 abducens nucleus：橋腦、最內側那一欄（講義 5）\n\n回想提示｜英文開頭：a… n…"
         },
         {
           "type": "diagram",
@@ -1702,6 +1859,22 @@
           ]
         },
         {
+          "type": "check",
+          "kind": "name",
+          "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "動眼神經核",
+            "動眼核"
+          ],
+          "en": [
+            "oculomotor nucleus",
+            "nucleus of oculomotor nerve"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/s628-05.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+          "explain": "動眼神經核 oculomotor nucleus：E-W 核下方、中線兩旁的 V 形核\n\n回想提示｜英文開頭：o… n…"
+        },
+        {
           "type": "card",
           "title": "下丘到橋腦｜別把核當成出腦的線",
           "body": [
@@ -1838,6 +2011,21 @@
           ]
         },
         {
+          "type": "check",
+          "kind": "name",
+          "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "滑車神經核"
+          ],
+          "en": [
+            "trochlear nucleus",
+            "nucleus of trochlear nerve"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/s626-03.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+          "explain": "滑車神經核 trochlear nucleus：導水管周圍灰質腹側、嵌在內側縱束背面的小核\n\n回想提示｜英文開頭：t… n…"
+        },
+        {
           "type": "diagram",
           "title": "瞳孔光反射路徑（The pupillary light reflex）",
           "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
@@ -1941,131 +2129,40 @@
           ]
         },
         {
-          "type": "practice",
-          "title": "原標本快認｜由腦底到反射",
-          "checks": [
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "視交叉",
-                "視神經交叉"
-              ],
-              "en": [
-                "optic chiasm",
-                "optic chiasma",
-                "chiasm"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/base-04.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
-              "hint": "英文開頭：o… c…",
-              "explain": "視交叉 optic chiasm：腦下垂體柄正前方的 X 形會合"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "滑車神經"
-              ],
-              "en": [
-                "trochlear nerve",
-                "CN IV",
-                "cranial nerve IV"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/ant-09.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
-              "hint": "英文開頭：t… n…",
-              "explain": "滑車神經 trochlear nerve：大腦腳外側繞過來的細神經（從背側出腦）"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "顏面丘",
-                "面神經丘"
-              ],
-              "en": [
-                "facial colliculus"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/post-10.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
-              "hint": "英文開頭：f… c…",
-              "explain": "顏面丘 facial colliculus：第四腦室底、正中溝旁的小隆起（下面是外展神經核）"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "外展神經核",
-                "外旋神經核"
-              ],
-              "en": [
-                "abducens nucleus",
-                "nucleus of abducens nerve",
-                "abducent nucleus"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-05.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
-              "hint": "英文開頭：a… n…",
-              "explain": "外展神經核 abducens nucleus：橋腦、最內側那一欄（講義 5）"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "動眼神經核",
-                "動眼核"
-              ],
-              "en": [
-                "oculomotor nucleus",
-                "nucleus of oculomotor nerve"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/s628-05.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
-              "hint": "英文開頭：o… n…",
-              "explain": "動眼神經核 oculomotor nucleus：E-W 核下方、中線兩旁的 V 形核"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "滑車神經核"
-              ],
-              "en": [
-                "trochlear nucleus",
-                "nucleus of trochlear nerve"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/s626-03.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
-              "hint": "英文開頭：t… n…",
-              "explain": "滑車神經核 trochlear nucleus：導水管周圍灰質腹側、嵌在內側縱束背面的小核"
-            },
-            {
-              "type": "check",
-              "kind": "name",
-              "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
-              "zh": [
-                "梅氏環",
-                "邁耶氏環",
-                "Meyer 環"
-              ],
-              "en": [
-                "Meyer's loop",
-                "Meyer loop",
-                "Meyers loop"
-              ],
-              "img": "img/learn/eye_anat/s115b/brainstem/q/vp-01.jpg",
-              "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
-              "hint": "英文開頭：M… l…",
-              "explain": "梅氏環 Meyer's loop：外側膝狀體出來往前繞進顳葉的一段（管上方視野）"
-            }
-          ]
+          "type": "check",
+          "kind": "name",
+          "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+          "zh": [
+            "梅氏環",
+            "邁耶氏環",
+            "Meyer 環"
+          ],
+          "en": [
+            "Meyer's loop",
+            "Meyer loop",
+            "Meyers loop"
+          ],
+          "img": "img/learn/eye_anat/s115b/brainstem/q/vp-01.jpg",
+          "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+          "explain": "梅氏環 Meyer's loop：外側膝狀體出來往前繞進顳葉的一段（管上方視野）\n\n回想提示｜英文開頭：M… l…"
+        },
+        {
+          "kind": "name",
+          "q": "期末練習考第 19 題（橋腦橫切片）：黃圈標號 19 是什麼？寫出中文與英文。",
+          "zh": [
+            "顏面神經",
+            "第七對顱神經",
+            "第七對腦神經"
+          ],
+          "en": [
+            "facial nerve",
+            "CN VII"
+          ],
+          "img": "img/learn/eye_anat/s115b/final-practice/q/q19.jpg",
+          "img_source": "12/16 期末練習考投影片（使用者在課堂翻拍，雲端 2026-12-17 上傳）；已遮去投影片下方的答案文字，黃圈為本題標號",
+          "explain": "**顏面神經 facial nerve**：從顏面神經核出發、繞過外展神經核（形成顏面丘）再往腹外側出腦的纖維。\n\n回想提示｜注意外側斜行的纖維。英文開頭：f… n…",
+          "type": "check",
+          "id": "cwaeye319"
         },
         {
           "type": "recap",
@@ -2087,6 +2184,7 @@
           "type": "intro",
           "title": "從眼睛做不到的動作找失力肌肉",
           "body": [
+            "約 9 分鐘｜學完一段就作答，最後再混合回想。",
             "看模型認肌肉與附著，再用右眼上偏案例練 Parks 三步驟。課堂流程只需知道模型、腦幹、顱底、病例四站。"
           ]
         },
@@ -2122,6 +2220,19 @@
           ]
         },
         {
+          "type": "check",
+          "kind": "fill",
+          "q": "【原單元檢核】跑台練習：肌腱穿過眼眶內上方「滑車」的那條眼外肌叫什麼？（中文或英文皆可）",
+          "answer": [
+            "上斜肌",
+            "superior oblique",
+            "superior oblique muscle",
+            "SO",
+            "上斜肌superior oblique"
+          ],
+          "explain": "**上斜肌 superior oblique**：唯一穿過滑車的肌肉，由滑車神經（第四對）支配。\n\n回想提示｜名字裡有「斜」，而且在上面。"
+        },
+        {
           "type": "card",
           "title": "看拉力｜附著在赤道前還是後",
           "body": [
@@ -2146,6 +2257,32 @@
           ],
           "img": "img/learn/eye_anat/s115b/d1117-p04.jpg",
           "img_source": "《眼解剖生理 實驗 1117.pdf》第 4 頁（老師講義）"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】上斜肌的三個作用是？",
+          "choices": [
+            "上轉、內轉、內旋",
+            "下轉、內轉、外旋",
+            "下轉、外轉、內旋",
+            "上轉、外轉、外旋"
+          ],
+          "answer": "C",
+          "explain": "上直肌＝上、內、內旋 → 上斜肌上下、內外相反＝下、外；附著在上面＝內旋。\n\n回想提示｜從上直肌（上、內、內旋）出發：上下相反、內外相反，旋轉看附著在上面。"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】右眼「往內轉」時才看得出往下看受限，最可能是哪一條肌肉沒力？",
+          "choices": [
+            "右上斜肌",
+            "右下直肌",
+            "右上直肌",
+            "右下斜肌"
+          ],
+          "answer": "A",
+          "explain": "斜肌走向朝內，眼睛內轉時斜肌負責上下；往下拉的斜肌＝上斜肌。下直肌要在外轉時才看得出來。\n\n回想提示｜眼睛往內轉時，誰和視線對齊？往下拉的又是哪一條？"
         },
         {
           "type": "card",
@@ -2179,48 +2316,6 @@
         },
         {
           "type": "check",
-          "kind": "fill",
-          "q": "【原單元檢核】跑台練習：肌腱穿過眼眶內上方「滑車」的那條眼外肌叫什麼？（中文或英文皆可）",
-          "answer": [
-            "上斜肌",
-            "superior oblique",
-            "superior oblique muscle",
-            "SO",
-            "上斜肌superior oblique"
-          ],
-          "hint": "名字裡有「斜」，而且在上面。",
-          "explain": "**上斜肌 superior oblique**：唯一穿過滑車的肌肉，由滑車神經（第四對）支配。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】上斜肌的三個作用是？",
-          "choices": [
-            "上轉、內轉、內旋",
-            "下轉、內轉、外旋",
-            "下轉、外轉、內旋",
-            "上轉、外轉、外旋"
-          ],
-          "answer": "C",
-          "hint": "從上直肌（上、內、內旋）出發：上下相反、內外相反，旋轉看附著在上面。",
-          "explain": "上直肌＝上、內、內旋 → 上斜肌上下、內外相反＝下、外；附著在上面＝內旋。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】右眼「往內轉」時才看得出往下看受限，最可能是哪一條肌肉沒力？",
-          "choices": [
-            "右上斜肌",
-            "右下直肌",
-            "右上直肌",
-            "右下斜肌"
-          ],
-          "answer": "A",
-          "hint": "眼睛往內轉時，誰和視線對齊？往下拉的又是哪一條？",
-          "explain": "斜肌走向朝內，眼睛內轉時斜肌負責上下；往下拉的斜肌＝上斜肌。下直肌要在外轉時才看得出來。"
-        },
-        {
-          "type": "check",
           "kind": "single",
           "q": "【原單元檢核】Parks 三步驟第三步：頭往「左」歪時，左眼需要哪一種旋轉？靠哪兩條肌肉？",
           "choices": [
@@ -2230,8 +2325,7 @@
             "內旋；左上直肌＋左上斜肌"
           ],
           "answer": "D",
-          "hint": "頭往哪邊歪，那一側的眼睛就要往鼻側轉回來。附著在上面的肌肉負責哪種旋轉？",
-          "explain": "頭往左歪 → 左眼內旋（上直肌、上斜肌，都附著在上面）；右眼外旋（下直肌、下斜肌）。所以左上斜肌麻痺時，頭往左歪會更糟。"
+          "explain": "頭往左歪 → 左眼內旋（上直肌、上斜肌，都附著在上面）；右眼外旋（下直肌、下斜肌）。所以左上斜肌麻痺時，頭往左歪會更糟。\n\n回想提示｜頭往哪邊歪，那一側的眼睛就要往鼻側轉回來。附著在上面的肌肉負責哪種旋轉？"
         },
         {
           "type": "check",
@@ -2244,8 +2338,7 @@
             "Parks 三步驟"
           ],
           "answer": "B",
-          "hint": "講的是「同一隻眼」裡的一對拮抗肌。",
-          "explain": "同一眼內「一收一放」＝軒立頓氏定律；海利氏定律講兩眼共軛肌。"
+          "explain": "同一眼內「一收一放」＝軒立頓氏定律；海利氏定律講兩眼共軛肌。\n\n回想提示｜講的是「同一隻眼」裡的一對拮抗肌。"
         },
         {
           "type": "recap",
@@ -2267,6 +2360,7 @@
           "type": "intro",
           "title": "把眼球拆成三層壁和三種內容物",
           "body": [
+            "約 10 分鐘｜學完一段就作答，最後再混合回想。",
             "先看整顆眼球判方向，沿七個觀察步驟看外層、內層、水晶體與玻璃體，最後比較紅白肌。"
           ]
         },
@@ -2294,8 +2388,23 @@
             "| 晶體（放大、前後差異） | lens |",
             "| 睫狀體與懸韌帶 | ciliary body／zonule |",
             "| 角膜與虹膜 | cornea／iris |",
-            "| 瞳孔 | pupil |"
+            "| 瞳孔 | pupil |",
+            "半透明的神經視網膜掀起後，下面是黑色單層的視網膜色素上皮。"
           ]
+        },
+        {
+          "type": "check",
+          "kind": "fill",
+          "q": "【原單元檢核】跑台練習：神經性視網膜剝開後，底下那層黑黑的單層細胞叫什麼？（中文或英文皆可）",
+          "answer": [
+            "視網膜色素上皮",
+            "色素上皮",
+            "色素上皮層",
+            "retinal pigment epithelium",
+            "pigment epithelium",
+            "RPE"
+          ],
+          "explain": "**視網膜色素上皮 retinal pigment epithelium（RPE）**：只有一層，很容易被手指抹掉、沾黑手套。\n\n回想提示｜它含黑色素，英文縮寫三個字母。"
         },
         {
           "type": "card",
@@ -2319,6 +2428,19 @@
           ],
           "img": "img/learn/eye_anat/s115b/d1124-p05.jpg",
           "img_source": "《眼球解剖實驗課操作 1124.pdf》第 5 頁（老師講義）"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】把豬眼角膜朝向自己、上方朝上，發現離角膜最近的那條直肌（內直肌）在你的左手邊。這是哪一隻眼睛？",
+          "choices": [
+            "右眼",
+            "左眼",
+            "無法判斷",
+            "上下顛倒了"
+          ],
+          "answer": "B",
+          "explain": "面對面看時，右眼的鼻側（內側）在你右手邊、左眼的鼻側在你左手邊。內直肌在左手邊 → 左眼。\n\n回想提示｜面對一個人時，他右眼的鼻側在你的哪一手邊？"
         },
         {
           "type": "card",
@@ -2345,6 +2467,19 @@
           ],
           "img": "img/learn/eye_anat/s115b/d1124-p08.jpg",
           "img_source": "《眼球解剖實驗課操作 1124.pdf》第 8 頁（老師講義）"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】包在視神經外面、往前和鞏膜相連的那層腦膜是哪一層？",
+          "choices": [
+            "軟腦膜",
+            "蜘蛛膜",
+            "灰質",
+            "硬腦膜"
+          ],
+          "answer": "D",
+          "explain": "鞏膜往後延續成視神經的硬腦膜鞘，所以視神經屬於中樞神經。\n\n回想提示｜清掉眼外肌後摸得到的那層，是最外、最硬的。"
         },
         {
           "type": "card",
@@ -2376,49 +2511,6 @@
         },
         {
           "type": "check",
-          "kind": "fill",
-          "q": "【原單元檢核】跑台練習：神經性視網膜剝開後，底下那層黑黑的單層細胞叫什麼？（中文或英文皆可）",
-          "answer": [
-            "視網膜色素上皮",
-            "色素上皮",
-            "色素上皮層",
-            "retinal pigment epithelium",
-            "pigment epithelium",
-            "RPE"
-          ],
-          "hint": "它含黑色素，英文縮寫三個字母。",
-          "explain": "**視網膜色素上皮 retinal pigment epithelium（RPE）**：只有一層，很容易被手指抹掉、沾黑手套。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】把豬眼角膜朝向自己、上方朝上，發現離角膜最近的那條直肌（內直肌）在你的左手邊。這是哪一隻眼睛？",
-          "choices": [
-            "右眼",
-            "左眼",
-            "無法判斷",
-            "上下顛倒了"
-          ],
-          "answer": "B",
-          "hint": "面對一個人時，他右眼的鼻側在你的哪一手邊？",
-          "explain": "面對面看時，右眼的鼻側（內側）在你右手邊、左眼的鼻側在你左手邊。內直肌在左手邊 → 左眼。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】包在視神經外面、往前和鞏膜相連的那層腦膜是哪一層？",
-          "choices": [
-            "軟腦膜",
-            "蜘蛛膜",
-            "灰質",
-            "硬腦膜"
-          ],
-          "answer": "D",
-          "hint": "清掉眼外肌後摸得到的那層，是最外、最硬的。",
-          "explain": "鞏膜往後延續成視神經的硬腦膜鞘，所以視神經屬於中樞神經。"
-        },
-        {
-          "type": "check",
           "kind": "single",
           "q": "【原單元檢核】把取出的水晶體分前後，下列敘述何者正確？",
           "choices": [
@@ -2428,8 +2520,7 @@
             "前面較平、沒有上皮細胞；後面較彎、有上皮細胞"
           ],
           "answer": "A",
-          "hint": "哪一面泡在房水裡、拿得到養分？",
-          "explain": "前面泡在房水裡，有上皮細胞、前囊較厚、表面較平；後面貼著玻璃體、沒有細胞、比較彎。"
+          "explain": "水晶體前面較平，後面較凸。上皮細胞只在前囊下與赤道部，後囊下沒有上皮細胞，但仍有水晶體纖維細胞。\n\n回想提示｜哪一面泡在房水裡、拿得到養分？"
         },
         {
           "type": "check",
@@ -2442,8 +2533,7 @@
             "心肌"
           ],
           "answer": "C",
-          "hint": "眼睛要快速、精準地轉動；豬眼的眼外肌顏色偏白。",
-          "explain": "依講義分類選快肌，著重收縮速度。實際眼外肌包含不同肌纖維。"
+          "explain": "依講義分類選快肌，著重收縮速度。實際眼外肌包含不同肌纖維。\n\n回想提示｜眼睛要快速、精準地轉動；豬眼的眼外肌顏色偏白。"
         },
         {
           "type": "check",
@@ -2456,8 +2546,7 @@
             "脈絡膜與鞏膜"
           ],
           "answer": "B",
-          "hint": "豬眼解剖時，哪一層一碰就和下面分開？",
-          "explain": "神經性視網膜和 RPE 之間本來就黏得不緊，分開就是視網膜剝離。"
+          "explain": "神經性視網膜和 RPE 之間本來就黏得不緊，分開就是視網膜剝離。\n\n回想提示｜豬眼解剖時，哪一層一碰就和下面分開？"
         },
         {
           "type": "recap",
@@ -2479,6 +2568,7 @@
           "type": "intro",
           "title": "從複視方向倒推哪面眼窩壁受傷",
           "body": [
+            "約 8 分鐘｜學完一段就作答，最後再混合回想。",
             "先看七骨四壁，再看骨折卡住哪條肌肉、影響哪條神經，最後用孔裂追路徑。這堂是否列入期末待確認。"
           ]
         },
@@ -2519,6 +2609,31 @@
           "img_source": "《骨質眼窩the bony orbit pbl 實驗.pptx》第 8 頁（老師講義）"
         },
         {
+          "type": "check",
+          "kind": "fill",
+          "q": "【原單元檢核】跑台練習：眼眶正下方、最大的鼻竇叫什麼？（中文或英文皆可）",
+          "answer": [
+            "上頷竇",
+            "上頜竇",
+            "maxillary sinus",
+            "上頷竇maxillary sinus"
+          ],
+          "explain": "**上頷竇 maxillary sinus**：在眶底下面，最大，也是爆裂性骨折時骨片掉進去的地方。\n\n回想提示｜在上頜骨裡面。"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】眼窩四壁中，「最薄」的是哪一面？",
+          "choices": [
+            "外壁",
+            "眼窩底",
+            "頂壁",
+            "內壁（篩骨紙狀板）"
+          ],
+          "answer": "D",
+          "explain": "最薄＝內壁（紙狀板）；最厚＝外壁；最常骨折＝眼窩底。\n\n回想提示｜薄到像紙、幾乎透光的那片骨頭在哪？"
+        },
+        {
           "type": "card",
           "title": "爆裂性骨折｜最薄和最常破分開答",
           "body": [
@@ -2539,6 +2654,19 @@
           ],
           "img": "img/learn/eye_anat/s115b/pbl-s10.jpg",
           "img_source": "《骨質眼窩the bony orbit pbl 實驗.pptx》第 10 頁（老師講義）"
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元檢核】眼窩底爆裂性骨折後，病人最可能在哪個方向出現眼球運動受限與複視？",
+          "choices": [
+            "往外看",
+            "往內看",
+            "往上看",
+            "完全不受影響"
+          ],
+          "answer": "C",
+          "explain": "下直肌卡在眼窩底裂縫，往上看時伸不開 → 往上看受限、垂直複視。\n\n回想提示｜眼窩底上面躺著哪一條直肌？往哪個方向看時它要伸長？"
         },
         {
           "type": "card",
@@ -2563,47 +2691,6 @@
         },
         {
           "type": "check",
-          "kind": "fill",
-          "q": "【原單元檢核】跑台練習：眼眶正下方、最大的鼻竇叫什麼？（中文或英文皆可）",
-          "answer": [
-            "上頷竇",
-            "上頜竇",
-            "maxillary sinus",
-            "上頷竇maxillary sinus"
-          ],
-          "hint": "在上頜骨裡面。",
-          "explain": "**上頷竇 maxillary sinus**：在眶底下面，最大，也是爆裂性骨折時骨片掉進去的地方。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】眼窩四壁中，「最薄」的是哪一面？",
-          "choices": [
-            "外壁",
-            "眼窩底",
-            "頂壁",
-            "內壁（篩骨紙狀板）"
-          ],
-          "answer": "D",
-          "hint": "薄到像紙、幾乎透光的那片骨頭在哪？",
-          "explain": "最薄＝內壁（紙狀板）；最厚＝外壁；最常骨折＝眼窩底。"
-        },
-        {
-          "type": "check",
-          "kind": "single",
-          "q": "【原單元檢核】眼窩底爆裂性骨折後，病人最可能在哪個方向出現眼球運動受限與複視？",
-          "choices": [
-            "往外看",
-            "往內看",
-            "往上看",
-            "完全不受影響"
-          ],
-          "answer": "C",
-          "hint": "眼窩底上面躺著哪一條直肌？往哪個方向看時它要伸長？",
-          "explain": "下直肌卡在眼窩底裂縫，往上看時伸不開 → 往上看受限、垂直複視。"
-        },
-        {
-          "type": "check",
           "kind": "single",
           "q": "【原單元檢核】眼窩底骨折後，病人說臉頰和上嘴唇麻麻的，最可能傷到哪一條神經？",
           "choices": [
@@ -2613,8 +2700,7 @@
             "顏面神經"
           ],
           "answer": "A",
-          "hint": "哪條神經走在眼窩底的溝和管裡，最後從眶下孔出來？",
-          "explain": "眶下神經走在眶下溝、眶下管，從眶下孔出來管臉頰皮膚感覺，眼窩底骨折時最常受傷。"
+          "explain": "眶下神經走在眶下溝、眶下管，從眶下孔出來管臉頰皮膚感覺，眼窩底骨折時最常受傷。\n\n回想提示｜哪條神經走在眼窩底的溝和管裡，最後從眶下孔出來？"
         },
         {
           "type": "check",
@@ -2627,8 +2713,7 @@
             "淚骨與顴骨"
           ],
           "answer": "B",
-          "hint": "它夾在外壁和眼窩底之間。",
-          "explain": "眶下裂＝蝶骨大翼（外壁後段）＋上頜骨（眼窩底）；小翼與大翼之間是眶上裂。"
+          "explain": "眶下裂＝蝶骨大翼（外壁後段）＋上頜骨（眼窩底）；小翼與大翼之間是眶上裂。\n\n回想提示｜它夾在外壁和眼窩底之間。"
         },
         {
           "type": "recap",
