@@ -1,0 +1,518 @@
+{
+  "schema": "xd-learn/1",
+  "id": "optom2-star",
+  "subject": "optometry",
+  "path": [
+    "115 大二上",
+    "⏱ 來不及了",
+    "視光學二",
+    "⏱ 來不及了｜視光學二・期末搶分與 47 組單字"
+  ],
+  "unit": "⭐ 老師說會考｜視光學二",
+  "title": "⭐ 老師說會考｜視光學二",
+  "desc": "期末表 47 組＋色覺常考、遮蓋要記、視野曾考。25 題選擇，30 分鐘。",
+  "level": 2,
+  "minutes": 12,
+  "order": -2,
+  "source": "OP202 期末單字表、講義與 2026/11/11、11/18、12/16 校訂逐字稿",
+  "tags": [
+    "期末",
+    "急救"
+  ],
+  "lessons": [
+    {
+      "id": "ast",
+      "title": "散光｜認工具和方向",
+      "pace": "free",
+      "teaches": [
+        "散光｜認工具和方向"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "散光｜認工具和方向",
+          "body": [
+            "12/16 01:25:16–01:25:38「基本上就是25題選擇題」「迷你的國考」「你也是30分鐘」。每題約 72 秒。期末表共 47 組，老師沒說每個詞都出題。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "slit 是縫，dial 是盤。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| Stenopaic slit | 裂孔板 |",
+            "| Clock / fan dial | 鐘錶盤／扇形圖 |",
+            "| Rule of 30 | 30 法則 |",
+            "| Jackson's cross-cylinder lens | 傑克森交叉圓柱鏡 |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編回想】Stenopaic slit 指的是哪件工具？",
+          "choices": [
+            "裂孔板",
+            "色覺鏡",
+            "稜鏡",
+            "眼底鏡"
+          ],
+          "answer": "A",
+          "explain": "slit 指窄縫，先從縫的形狀想裂孔板。",
+          "id": "cop202starast1"
+        },
+        {
+          "type": "card",
+          "title": "WTR 順規，ATR 逆規。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| With-the-rule (WTR) | 順規散光 |",
+            "| Against-the-rule (ATR) | 逆規散光 |",
+            "| Oblique | 斜向散光 |",
+            "| keratoconus | 圓錐角膜 |",
+            "| principle meridians | 主子午線 |",
+            "表上 principle 指 principal（主子午線）。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】處方註記 oblique，表示哪種散光？",
+          "choices": [
+            "順規",
+            "斜向",
+            "逆規"
+          ],
+          "answer": 1,
+          "explain": "Oblique 是斜向，逆規寫 ATR。",
+          "id": "cop202starast2"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "裂孔板看 slit，鐘面看 dial。",
+            "WTR 順、ATR 逆、oblique 斜。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "色覺｜種類、工具與遺傳",
+      "pace": "free",
+      "teaches": [
+        "色覺｜種類、工具與遺傳"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "色覺｜種類、工具與遺傳",
+          "body": [
+            "先認人，再認檢查。最後一題是老師說常考的遺傳。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "看字首分單色、二色、三色視。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "- **Congenital / inherited color deficiency** → 先天／遺傳性色覺缺陷",
+            "- **anomalous trichromat** → 異常三色視",
+            "- **Monochromat / dichromat / trichromat** → 單色／二色／三色視者"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】dichromat 指哪一種人？",
+          "choices": [
+            "單色視者",
+            "二色視者",
+            "三色視者"
+          ],
+          "answer": 1,
+          "explain": "mono、di、tri 分別指一、二、三。",
+          "id": "cop202starcolor1"
+        },
+        {
+          "type": "card",
+          "title": "Ishihara 看圖，D-15 排色。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "- **Ishihara test** → 石原氏色盲檢查",
+            "- **D-15 test / 100 hue test** → D-15／100 色相排列測驗",
+            "- **Color Vision Testing Made Easy** → CVTME 兒童色覺測驗",
+            "| Hardy-Rand-Rittler (HRR) plates | HRR 假同色表 |",
+            "| City University Test | City University 色覺測驗 |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】哪一項要排列色片？",
+          "choices": [
+            "D-15",
+            "Ishihara",
+            "HRR"
+          ],
+          "answer": 0,
+          "explain": "D-15 要排色片，另兩項看色板。",
+          "id": "cop202starcolor2"
+        },
+        {
+          "type": "card",
+          "title": "Lantern 看燈，anomaloscope 配色。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| Lantern test | 燈籠測試 |",
+            "| Anomaloscope | 色覺鏡（異常鏡） |",
+            "| Kollner's rule | Köllner 法則 |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元】期末單字 anomaloscope 是用來檢查什麼？",
+          "choices": [
+            "角膜弧度",
+            "視野",
+            "眼壓",
+            "色覺"
+          ],
+          "answer": 3,
+          "hint": "它用紅綠混色去配黃色。",
+          "explain": "色覺鏡（anomaloscope）是色覺診斷的標準儀器。",
+          "id": "cop202starcolor3"
+        },
+        {
+          "type": "card",
+          "title": "常考｜紅綠色覺異常看媽媽傳哪條 X。",
+          "body": [
+            "🎙 2026/11/11 第 1 段 00:23:30–00:24:26｜「這個還蠻常考」",
+            "常見先天紅綠缺陷屬 X 連鎖隱性。媽媽帶因、爸爸正常時，兒子有一半異常，女兒有一半帶因。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "fill",
+          "q": "【急救原題】母親是紅綠色覺異常的帶因者（色覺正常），父親色覺正常。他們的兒子有紅綠色覺異常的機率是百分之多少？（只寫數字）",
+          "answer": [
+            "50",
+            "50%",
+            "1/2"
+          ],
+          "explain": "兒子拿到媽媽的 X 或 X* 各一半 → **50%** 異常；女兒 50% 帶因、50% 正常。\n\n回想提示｜畫 Punnett 方格：兒子拿爸爸的 Y、媽媽兩條 X 其中一條。",
+          "id": "cop202starcolor4"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "D-15 排色，色覺鏡配色。",
+            "媽媽帶因、爸爸正常，兒子有 50% 機率異常。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cover",
+      "title": "遮蓋｜看哪眼、怎麼寫",
+      "pace": "free",
+      "teaches": [
+        "遮蓋｜看哪眼、怎麼寫"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "遮蓋｜看哪眼、怎麼寫",
+          "body": [
+            "先分清顯斜與隱斜，再讀方向。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "看到 tropia 想顯斜，phoria 想隱斜。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "- **Cover-uncover test / unilateral cover test** → 單邊遮蓋測試",
+            "- **Alternating cover test** → 交替遮蓋測試",
+            "- **Heterophoria / heterotropia** → 隱斜視／顯斜視",
+            "- **Strabismus** → 斜視",
+            "- **frequency / laterality / direction** → 頻率／側別／方向"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】heterophoria 指什麼？",
+          "choices": [
+            "顯斜視",
+            "隱斜視",
+            "眼球震顫"
+          ],
+          "answer": 1,
+          "explain": "phoria 是隱斜，tropia 是顯斜。",
+          "id": "cop202starcover1"
+        },
+        {
+          "type": "card",
+          "title": "要記｜單邊遮蓋當下看沒遮的眼。",
+          "body": [
+            "🎙 2026/11/18 第 2 段 00:13:19–00:13:28｜「我們只要記得我們是觀察沒有被遮蓋的那隻眼」",
+            "遮左看右，遮右看左。看它有沒有移動回來注視。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】遮住右眼的瞬間，要看哪眼有沒有回正？",
+          "choices": [
+            "右眼",
+            "左眼"
+          ],
+          "answer": 1,
+          "explain": "左眼沒有被遮住，觀察左眼。",
+          "id": "cop202starcover2"
+        },
+        {
+          "type": "card",
+          "title": "Exo、Eso 看眼位，BI、BO 看稜鏡底。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "- **Exo / Eso / Hyper / Hypo / Incyclo / Excyclo** → 外／內／上／下／內旋／外旋",
+            "- **BI / BO / BU / BD** → 底朝內／外／上／下稜鏡",
+            "Prism diopter＝稜鏡度（Δ）。Prentice’s rule＝Prentice 法則。",
+            "原表 BI 重複，第二格原意待確認。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】BU 表示稜鏡底朝哪裡？",
+          "choices": [
+            "內",
+            "外",
+            "上",
+            "下"
+          ],
+          "answer": 2,
+          "explain": "U 是 up，D 是 down。",
+          "id": "cop202starcover3"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "遮左看右，遮右看左。",
+            "BI 底朝內，BO 底朝外。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "title": "眼動｜肌肉、定律與閱讀",
+      "pace": "free",
+      "teaches": [
+        "眼動｜肌肉、定律與閱讀"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "眼動｜肌肉、定律與閱讀",
+          "body": [
+            "先分同一眼和兩眼，再想閱讀時怎麼動。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Sherrington 管同眼，Hering 管雙眼。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| SR / IR / SO / IO / MR / LR | 上直／下直／上斜／下斜／內直／外直肌 |",
+            "| Park's 3-steps | Parks 三步驟 |",
+            "Sherrington’s law＝同眼拮抗肌交互支配。",
+            "Hering’s law＝雙眼配偶肌等量支配（表寫 Herring）。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】同一眼的拮抗肌交互支配是哪個定律？",
+          "choices": [
+            "Hering",
+            "Sherrington",
+            "Prentice"
+          ],
+          "answer": 1,
+          "explain": "同眼拮抗選 Sherrington，雙眼配偶肌選 Hering。",
+          "id": "cop202starmove1"
+        },
+        {
+          "type": "card",
+          "title": "換行是回掃，追移動目標是追視。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| Saccade / pursuit | 掃視／追視 |",
+            "| Endpoint nystagmus | 終點眼震 |",
+            "| fixation | 注視（固視） |",
+            "| return sweep | 回掃（閱讀換行） |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元】期末單字 return sweep 是指？",
+          "choices": [
+            "遮蓋後回正",
+            "眼球震顫",
+            "眼睛追蹤移動物體",
+            "閱讀換行時眼睛從行尾掃回下一行開頭"
+          ],
+          "answer": 3,
+          "hint": "和閱讀有關的掃視。",
+          "explain": "return sweep＝閱讀換行的大掃視。",
+          "id": "cop202starmove2"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "同眼 Sherrington，雙眼 Hering。",
+            "return sweep 是換行回掃。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "title": "特殊檢查｜反光和注視",
+      "pace": "free",
+      "teaches": [
+        "特殊檢查｜反光和注視"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "特殊檢查｜反光和注視",
+          "body": [
+            "先看反光，再分清瞳孔和屈光度。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "Brückner 比紅反射，Hirschberg 看角膜反光。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| Brückner test | Brückner 紅反射測試 |",
+            "| Hirschberg / Krimsky test | Hirschberg／Krimsky 測試 |",
+            "| Monocular light fixation | 單眼光注視測驗 |",
+            "| Angle Kappa / Lambda | κ 角／λ 角 |",
+            "| Direct ophthalmoscope | 直接眼底鏡 |",
+            "| Visuoscope | 視標鏡（偏心注視視標） |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】比較雙眼紅反射用哪個測試？",
+          "choices": [
+            "Hirschberg",
+            "Brückner",
+            "Krimsky"
+          ],
+          "answer": 1,
+          "explain": "Brückner 看紅反射。另兩個看角膜反光。",
+          "id": "cop202starspecial1"
+        },
+        {
+          "type": "card",
+          "title": "anisocoria 比瞳孔，anisometropia 比屈光度。",
+          "body": [
+            "🎙 2026/12/16 01:12:05｜「單字都是在那個期末考」",
+            "| 英文 | 中文 |",
+            "|---|---|",
+            "| Anisocoria | 瞳孔不等大 |",
+            "| Anisometropia | 雙眼屈光不等 |",
+            "| Eccentric fixation | 偏心注視 |",
+            "| Cataract | 白內障 |"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【原單元】期末單字 anisocoria 的中文是？",
+          "choices": [
+            "斜視",
+            "偏心注視",
+            "雙眼屈光不等",
+            "瞳孔不等大"
+          ],
+          "answer": 3,
+          "hint": "aniso＝不相等，coria＝瞳孔。",
+          "explain": "anisocoria＝瞳孔不等大；anisometropia＝雙眼屈光不等。",
+          "id": "cop202starspecial2"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "Brückner 看雙眼紅反射。",
+            "瞳孔不等大用 anisocoria。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "視野｜盲點判左右眼",
+      "pace": "free",
+      "teaches": [
+        "視野｜盲點判左右眼"
+      ],
+      "steps": [
+        {
+          "type": "intro",
+          "title": "視野｜盲點判左右眼",
+          "body": [
+            "老師說以前考過，沒說這次一定再考。"
+          ]
+        },
+        {
+          "type": "card",
+          "title": "曾考｜盲點在哪一側，就是哪一眼。",
+          "body": [
+            "🎙 2026/12/16 00:08:26–00:08:58｜「之前考試有考到」「所以這樣子的視野是左眼還是右眼」",
+            "標準單眼視野圖：生理盲點在注視中心顳側約 15°。圖右是右眼，圖左是左眼。"
+          ]
+        },
+        {
+          "type": "check",
+          "kind": "single",
+          "q": "【自編】單眼視野圖上，生理盲點在中心左方約 15°，是哪一眼？",
+          "choices": [
+            "左眼",
+            "右眼"
+          ],
+          "answer": 0,
+          "explain": "左眼的顳側在左，所以選左眼。",
+          "id": "cop202starfield1"
+        },
+        {
+          "type": "recap",
+          "points": [
+            "先找生理盲點。",
+            "顳側約 15°，盲點在右是右眼、在左是左眼。"
+          ]
+        }
+      ]
+    }
+  ]
+}
