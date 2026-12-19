@@ -6,16 +6,16 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const base = 'https://test.invalid';
 const title = '虛構課程測試字串';
-const lesson = { title, subject:'', slides:['a','b'].map((key,i) => ({
+const lesson = { title, subject:'', slides:Array.from('abcdefghijklmnopqrstuvwx',(key,i) => ({
   title:'圖 ' + key, page:String(i+1), image:key+'.png',
-  labels:[{no:key, zh:'<b>合成資料</b>', en:'Sample', source:'範例', note:'測試'}]
+  labels:['A','B'].map(letter=>({no:letter, zh:'<b>合成資料</b>', en:'Sample', source:'範例', note:'測試'}))
 }))};
 async function check(browser,width) {
   const ctx = await browser.newContext({viewport:{width,height:840}, serviceWorkers:'block'});
   const page = await ctx.newPage(), errors = [];
   page.setDefaultTimeout(6000);
   page.on('pageerror', e => errors.push(e.message));
-  let mode='allow', calls=0, late;
+  let mode='allow', calls=0, late=[];
   await ctx.addInitScript(() => {
     const create = Element.prototype.attachShadow;
     window.inspectReader = new WeakMap();
@@ -48,7 +48,7 @@ async function check(browser,width) {
     if (p.startsWith('/storage/')) {
       if (mode==='badImage') return json({},403);
       if (!p.startsWith('/storage/v1/object/authenticated/')) errors.push('圖片路徑錯誤');
-      if (mode==='delay') return new Promise(resolve=>{late=()=>route.abort().catch(()=>{}).finally(resolve);});
+      if (mode==='delay') return new Promise(resolve=>{late.push(()=>route.abort().catch(()=>{}).finally(resolve));});
       return route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64')});
     }
     if(mode==='deny') return json([]);
@@ -59,7 +59,7 @@ async function check(browser,width) {
   const courses = () => page.evaluate(()=>LEARN_UI.screen({tab:'courses'}));
   const wait = selector => page.waitForFunction(s=>!!inspectNode(s),selector);
   const click = selector => page.evaluate(s=>inspectNode(s).click(),selector);
-  const hidden = () => page.waitForFunction(()=>!inspectNode('.card') && !inspectNode('dialog') && !urls.size);
+  const hidden = () => page.waitForFunction(()=>!inspectNode('.lpack') && !inspectNode('dialog') && !urls.size);
   // DOM load 事件可能早於匯入素材及營地啟動完成。等到原站可以操作再進課表。
   const ready = () => page.waitForFunction(()=>!!document.querySelector('#screen .panel') && !!document.querySelector('#btnHome').onclick);
   const signIn = async () => {
@@ -77,40 +77,69 @@ async function check(browser,width) {
     await courses(); await page.waitForTimeout(220);
     assert(calls>n); await hidden();
   }
-  mode='allow'; await courses(); await wait('.card'); await click('.card'); await wait('img');
+  mode='allow'; await courses(); await wait('.lpack'); await click('.lpack'); await wait('img');
   assert(await page.evaluate(()=>inspectNode('strong').textContent==='<b>合成資料</b>' && !inspectNode('strong b') && !document.body.innerText.includes('虛構課程測試字串')));
-  assert(await page.evaluate(()=>inspectNode('dialog').scrollWidth <= inspectNode('dialog').clientWidth+1));
-  await click('nav button:nth-of-type(2)'); await wait('img');
-  assert(await page.evaluate(()=>inspectNode('b').textContent==='b' && urls.size===1));
+  const count = lesson.slides.length;
+  assert(await page.evaluate(total=>{
+    const list=inspectNode('html');
+    return list.querySelectorAll('.lp-body').length===total &&
+      list.querySelectorAll('.lp-step').length===total * 2 &&
+      !list.querySelector('select,dialog') && urls.size < total &&
+      list.scrollWidth <= innerWidth && document.documentElement.scrollWidth <= innerWidth;
+  },count));
+  for (const light of [false,true]) {
+    if (light) await click('.lp-head button:last-child');
+    const matches=await page.evaluate(()=>{
+      const native=document.createElement('div');
+      native.className='panel learn lp';
+      native.innerHTML='<section class="lp-body t-card"><h3>示意</h3><div class="lp-step"><b>A</b></div></section>';
+      document.querySelector('#screen').append(native);
+      const matches=['.lp-body','h3','.lp-step b'].every(sel=>{
+        const a=getComputedStyle(native.querySelector(sel)),b=getComputedStyle(inspectNode(sel));
+        return ['fontFamily','fontSize','color','backgroundColor','borderTop','borderLeft','boxShadow'].every(k=>a[k]===b[k]);
+      });
+      native.remove();
+      return matches;
+    });
+    assert(matches, '必須沿用學習頁樣式');
+  }
+  await click('.lp-head button:last-child');
+  await click('.lp-img'); await wait('dialog[open] img');
+  await page.keyboard.press('Escape'); await page.waitForFunction(()=>!inspectNode('dialog'));
+  for (let i=0; i<count; i++) {
+    await page.evaluate(i=>inspectNode('html').querySelectorAll('section')[i].scrollIntoView({block:'center'}),i);
+    await page.waitForFunction(i=>inspectNode('html').querySelectorAll('section')[i].querySelector('img')?.naturalWidth>0,i);
+  }
+  assert(await page.evaluate(n=>urls.size===n && window.scrollY>0,count));
   assert(!await page.evaluate(t=>[JSON.stringify(localStorage),Store.exportAll(),JSON.stringify(LEARN_UI.pageCtx())].join('').includes(t),title));
   assert.equal(await page.evaluate(()=>localStorage.getItem(SKEY('learn'))),before);
-  await page.keyboard.press('Escape'); await page.waitForFunction(()=>!inspectNode('dialog') && !urls.size);
-  mode='badImage'; await click('.card'); await hidden();
-  mode='allow'; await courses(); await wait('.card'); await click('.card'); await wait('img');
+  await click('.lp-head button:first-child'); await wait('.lpack'); await page.waitForFunction(()=>!inspectNode('.lp-body') && !urls.size);
+  mode='badImage'; await click('.lpack'); await hidden();
+  mode='allow'; await courses(); await wait('.lpack'); await click('.lpack'); await wait('img');
   await page.evaluate(()=>window.dispatchEvent(new Event('pagehide'))); await hidden();
-  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow'))); await wait('.card');
-  await click('.card'); await wait('img');
+  await page.evaluate(()=>window.dispatchEvent(new Event('pageshow'))); await wait('.lpack');
+  await click('.lpack'); await wait('img');
   await page.evaluate(()=>{localStorage.removeItem(SKEY('cloud')); window.dispatchEvent(new StorageEvent('storage',{key:SKEY('cloud')}));});
   await hidden();
-  await signIn(); await wait('.card'); await click('.card'); await wait('img');
+  await signIn(); await wait('.lpack'); await click('.lpack'); await wait('img');
   await page.evaluate(()=>{
     const key=SKEY('cloud');
     localStorage.setItem(key, JSON.stringify({sess:{uid:'another',at:'other'}}));
     window.dispatchEvent(new StorageEvent('storage',{key}));
   });
   await hidden();
-  await signIn(); await wait('.card'); await click('.card'); await wait('img');
+  await signIn(); await wait('.lpack'); await click('.lpack'); await wait('img');
   await page.evaluate(()=>LEARN_UI.screen({tab:'guide'}));
   await hidden();
-  await courses(); await wait('.card'); mode='delay'; await click('.card');
-  for(let i=0;i<40 && !late;i++) await page.waitForTimeout(50);
-  assert(late);
+  await courses(); await wait('.lpack'); mode='delay'; await click('.lpack');
+  for(let i=0;i<40 && !late.length;i++) await page.waitForTimeout(50);
+  assert(late.length>0 && late.length<=2);
   await page.evaluate(()=>{U.confirm=async()=>true; const panel=document.createElement('div');document.body.append(panel);CLOUD.panel(panel);panel.querySelector('#ccOut').click()});
   await page.waitForFunction(()=>!CLOUD.signedIn);
-  await late(); await hidden();
+  await Promise.all(late.map(f=>f())); await hidden();
   assert.deepEqual(errors,[]);
   await ctx.close();
-  console.log(width+'px 通過，未登入、空資料、拒絕、允許、縮圖、隔離、換頁、跨分頁、登出與切換圖片');
+  console.log(width+'px 通過，未登入、空資料、拒絕、允許、連續捲動、延遲載入、深淺樣式、放大、隔離、跨分頁與登出');
 }
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true,args:['--mute-audio','--disable-background-networking']});

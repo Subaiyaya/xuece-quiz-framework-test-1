@@ -261,11 +261,14 @@ const LEARN_UI = (() => {
   const readLight = () => { try { return localStorage.getItem('readLight') === '1'; } catch (e) { return false; } };
   const applyRead = () => document.documentElement.classList.toggle('read-light', readLight());
   applyRead();
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-read-toggle]'); if (!b) return;
+  function toggleRead() {
     try { localStorage.setItem('readLight', readLight() ? '0' : '1'); } catch (err) {}
     applyRead();
     document.querySelectorAll('[data-read-toggle]').forEach(x => { x.textContent = readLight() ? '🌙 深色' : '📖 閱讀模式'; });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-read-toggle]'); if (!b) return;
+    toggleRead();
   });
   const ABC = i => String.fromCharCode(65 + i);
   function checkText(c) {
@@ -2517,7 +2520,7 @@ const LEARN_UI = (() => {
     return step ? starButton({ kind: 'page', p: p.id, l: l.id, i: stepIndex, t: stepTitle(step, l) }) : '';
   }
   const curPage = () => cur && cur.st && document.body.contains(cur.el) ? { p: cur.p.id, l: cur.l.id, i: cur.st.i, style: cur.p.style || '' } : null;   // 連載小說朗讀（js/novel-audio.js）用
-  return { curPage, aiStar, aiUnstar, aiFind, pageStar, starredQids, starredTermCount, reindex, screen, tileDesc, lastInfo, exportData, applyPeglin, leave: cleanup, renderCheck, sameAns, pageCtx, glossStar, get packs() { return packs; },
+  return { toggleRead, curPage, aiStar, aiUnstar, aiFind, pageStar, starredQids, starredTermCount, reindex, screen, tileDesc, lastInfo, exportData, applyPeglin, leave: cleanup, renderCheck, sameAns, pageCtx, glossStar, get packs() { return packs; },
     /* 可以「上課」的單元清單：去掉 launch 課（給彈珠學習、AI 收藏選課用） */
     get lessonPacks() { return packs.map(p => { if (!p.lessons.some(l => l.launch)) return p; let c = NOLAUNCH.get(p); if (!c) NOLAUNCH.set(p, c = Object.assign({}, p, { lessons: p.lessons.filter(l => !l.launch) })); return c; }); } };
 })();
