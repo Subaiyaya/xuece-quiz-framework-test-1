@@ -325,6 +325,20 @@ def build_bank(pj, args):
                 rec['opts'] = nopt
                 rec['key'] = ''.join(chr(65 + i) for i in idx)
                 rec['ans'] = rec['key']
+                # 官方更正可接受多種組合，或全題給分。key 包含所有可給分選項，供提示與排除法使用。
+                if q.get('fullCredit') is True:
+                    rec['fullCredit'] = True
+                    rec['key'] = 'ABCDEFGHIJ'[:nopt]
+                    rec['ans'] = '一律給分'
+                elif 'acceptedKeys' in q:
+                    keys = q['acceptedKeys']
+                    if (t != 'multi' or not isinstance(keys, list) or rec['key'] not in keys
+                            or any(not isinstance(k, str) or not k or k != ''.join(sorted(set(k)))
+                                   or not set(k) <= set(rec['key']) for k in keys)):
+                        R.err(W, 'acceptedKeys 須包含完整解答及可接受的選項組合')
+                        continue
+                    rec['acceptedKeys'] = keys
+                    rec['ans'] = '、'.join(keys) + ' 均給分'
             elif t == 'tf':
                 a = q.get('answer')
                 if not isinstance(a, bool):
