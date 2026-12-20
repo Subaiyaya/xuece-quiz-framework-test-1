@@ -1,0 +1,68 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "eye-fang-lens-2026",
+    "subject": "eye_ans",
+    "name": "方醫師講義｜水晶體與玻璃體・小試身手補題",
+    "order": 36116,
+    "path": [
+      "115 大二上",
+      "講義練習",
+      "水晶體與玻璃體"
+    ],
+    "source": "方醫師講義 structure of lens and vitreous (2026).pdf，p.73、75。答案為整理，講義未附。"
+  },
+  "questions": [
+    {
+      "n": 1,
+      "type": "single",
+      "stem": "有關水晶體的敘述，下列何者錯誤？",
+      "choices": [
+        "水晶體其大小和重量不會隨著年紀增長而改變",
+        "水晶體在正常新生嬰兒是無色透明的組織",
+        "隨年紀的增長，水晶體內部會逐漸成淡黃色而硬化",
+        "年紀越大水晶體硬化程度越大，且顏色越深"
+      ],
+      "answer": "A",
+      "explain": "**A**　講義 p.4 列出出生時約 65 mg，70～80 歲約 260 mg，重量會隨年齡增加。p.7 也說明水晶體會逐漸變黃。\n\n答案為整理，講義未附。\n\n方醫師講義《structure of lens and vitreous (2026).pdf》p.73，小試身手水晶體第 5 題。",
+      "tags": [
+        "方醫師講義 p.73",
+        "水晶體老化"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "single",
+      "stem": "有關正常水晶體的敘述，下列何者錯誤？",
+      "choices": [
+        "為一個雙凸型結構",
+        "所需營養完全靠房水供應",
+        "有豐富的血管支配",
+        "為透明的結晶體"
+      ],
+      "answer": "C",
+      "explain": "**C**　講義 p.9 明列正常水晶體沒有血管，故「有豐富的血管支配」錯誤。\n\n答案為整理，講義未附。\n\n方醫師講義《structure of lens and vitreous (2026).pdf》p.73，小試身手水晶體第 6 題。",
+      "tags": [
+        "方醫師講義 p.73",
+        "水晶體構造"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "single",
+      "stem": "關於玻璃體老化的敘述，下列何者錯誤？",
+      "choices": [
+        "後玻璃體剝離(posterior vitreous detachment)與玻璃體老化有關",
+        "玻璃體老化多起始於玻璃體視網膜交界處(vitreoretinal interface)",
+        "玻璃體老化與核黃素(riboflavin)經光線照射產生自由基有關",
+        "蛋白質非酶醣基化(nonenzymatic glycosylation)與玻璃體老化有關"
+      ],
+      "answer": "B",
+      "explain": "**B**　講義 p.63–64 指出液化主要在玻璃體中央，玻璃體與視網膜交界則是黏附力減弱的位置。兩者要分開記。\n\n答案為整理，講義未附。\n\n方醫師講義《structure of lens and vitreous (2026).pdf》p.75，小試身手玻璃體第 5 題。",
+      "tags": [
+        "方醫師講義 p.75",
+        "玻璃體老化"
+      ]
+    }
+  ]
+}

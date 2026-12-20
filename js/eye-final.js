@@ -175,10 +175,6 @@ window.EyeFinal = (() => {
   },
   "神經支配與眼生理（一）": {
     "顱底孔洞與總腱環": [
-      "ans-trigeminal-q-6",
-      "ans-trigeminal-q-7",
-      "ans-trigeminal-q-8",
-      "ans-trigeminal-q-9",
       "s114-eye-ans-exam110-u13-q0170",
       "s114-eye-ans-exam111-u13-q0175",
       "eye115-exam-ans-trigeminal-106-202",
@@ -200,30 +196,17 @@ window.EyeFinal = (() => {
       "eyelab-s115b-orbit-exam-106-112",
       "eyelab-s115b-orbit-exam-109-22",
       "eyelab-s115b-orbit-exam-113-7",
-      "eye-anat-orbit-49",
-      "eye-anat-orbit-50",
-      "eye-anat-orbit-54",
-      "eye-anat-orbit-55",
-      "eye-anat-orbit-57",
-      "eye-anat-orbit-58",
       "eyelab-exam-muscle-106-110"
     ],
     "腦幹、神經核與海綿竇": [
-      "ans-pathways-q-19",
-      "ans-clinical-q-4",
-      "ans-clinical-q-5",
       "s114-eye-ans-exam107-u16-q0055",
       "eye115-exam-ans-clinical-106-5",
       "eye115-exam-ans-clinical-106-111",
       "eye115-exam-ans-clinical-108-20",
       "eye115-exam-ans-clinical-110-32",
-      "eye-moex-115-109-21",
-      "ans-clinical-q-6",
-      "ans-clinical-q-7"
+      "eye-moex-115-109-21"
     ],
     "眼外肌與神經分工": [
-      "ans-pathways-q-10",
-      "ans-pathways-q-11",
       "eye115-exam-ans-trigeminal-114-223",
       "eye115-exam-ans-clinical-106-107",
       "eye115-exam-ans-clinical-106-306",
@@ -252,8 +235,7 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-pathways-111-204",
       "eye115-exam-ans-clinical-111-26",
       "eye115-innervation-108-303",
-      "eyelab-exam-muscle-108-27",
-      "ans-pathways-q-22"
+      "eyelab-exam-muscle-108-27"
     ]
   },
   "神經支配與眼生理（二）": {
@@ -273,14 +255,6 @@ window.EyeFinal = (() => {
       "s114-eye-ans-exam111-u14-q0179",
       "s114-eye-ans-exam112-u14-q0200",
       "eye115-exam-ans-clinical-106-316",
-      "innervation-2-q-1",
-      "innervation-2-q-2",
-      "innervation-2-q-3",
-      "innervation-2-q-4",
-      "innervation-2-q-5",
-      "innervation-2-q-6",
-      "innervation-2-q-7",
-      "innervation-2-q-22",
       "eye115-retina-106-129",
       "eye115-retina-107-217",
       "eye115-retina-109-18",
@@ -289,15 +263,9 @@ window.EyeFinal = (() => {
       "eyelab-exam-nerve-109-312",
       "eyelab-exam-nerve-113-212",
       "eye-moex-115-109-18",
-      "eye115-retina-108-103",
-      "eye-anat-visual-path-25",
-      "eye-anat-visual-path-30",
-      "eye-anat-visual-path-31",
-      "eye-anat-visual-path-34"
+      "eye115-retina-108-103"
     ],
     "動眼、滑車與外旋神經": [
-      "ans-clinical-q-11",
-      "ans-clinical-q-12",
       "eye115-exam-ans-pathways-109-223",
       "eye115-exam-ans-pathways-112-222",
       "eye115-exam-ans-trigeminal-107-324",
@@ -327,11 +295,6 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-clinical-113-222",
       "eye115-exam-ans-clinical-114-30",
       "eye115-exam-ans-clinical-114-31",
-      "innervation-2-q-8",
-      "innervation-2-q-9",
-      "innervation-2-q-10",
-      "innervation-2-q-11",
-      "innervation-2-q-23",
       "eye115-innervation-106-226",
       "optom2-exam-u8-111-43",
       "eye-moex-115-109-33",
@@ -340,7 +303,6 @@ window.EyeFinal = (() => {
     ],
     "眼球運動與共軛肌": [
       "eye115-exam-ans-clinical-112-30",
-      "innervation-2-q-12",
       "eyelab-exam-muscle-106-26",
       "eyelab-exam-muscle-106-106",
       "eyelab-exam-muscle-106-108",
@@ -365,12 +327,6 @@ window.EyeFinal = (() => {
       "eyelab-exam-muscle-113-21"
     ],
     "三叉神經與角膜感覺": [
-      "ans-trigeminal-q-1",
-      "ans-trigeminal-q-2",
-      "ans-trigeminal-q-3",
-      "ans-trigeminal-q-4",
-      "ans-trigeminal-q-5",
-      "ans-trigeminal-q-13",
       "eye115-exam-ans-trigeminal-106-333",
       "eye115-exam-ans-trigeminal-108-222",
       "eye115-exam-ans-trigeminal-108-322",
@@ -380,15 +336,13 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-trigeminal-109-306",
       "eye115-exam-ans-trigeminal-110-221",
       "eye115-exam-ans-trigeminal-110-223",
-      "cornea-supply-q-9",
-      "cornea-supply-q-11",
-      "innervation-2-q-13",
-      "innervation-2-q-14",
       "eye115-exam-cornea-supply-106-205",
       "eye115-exam-cornea-supply-108-33",
       "eye115-exam-cornea-supply-111-31",
       "eye115-exam-cornea-supply-112-8",
-      "eye-moex-115-109-31"
+      "eye-moex-115-109-31",
+      "s114-eye-ans-exam109-u16-q0134",
+      "eye115-exam-ans-pathways-114-222"
     ],
     "顏面神經與淚腺": [
       "s114-eye-ans-exam107-u17-q0059",
@@ -403,65 +357,28 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-pathways-113-218",
       "eye115-exam-ans-pathways-114-221",
       "eye115-exam-ans-clinical-108-223",
-      "innervation-2-q-15",
-      "innervation-2-q-16",
       "eye115-exam-cornea-supply-114-29",
       "eye115-innervation-108-132"
-    ],
-    "角膜反射與傳入障礙": [
-      "s114-eye-ans-exam109-u16-q0134",
-      "eye115-exam-ans-pathways-114-222",
-      "innervation-2-q-17",
-      "innervation-2-q-19"
     ]
   },
   "角膜症狀與疾病": {
     "圓錐角膜與不規則散光": [
-      "cornea-general-q-9",
-      "cornea-general-q-10",
-      "cornea-general-q-11",
       "cornea-disease-q-4",
       "cornea-disease-q-7",
-      "cornea-disease-q-9",
-      "cornea-disease-q-11",
       "s114-optometry-exam111-u02-vh-op-4"
     ],
     "失養、沉積與內皮病變": [
-      "cornea-layers-q-17",
-      "cornea-layers-q-18",
-      "cornea-layers-q-21",
-      "cornea-layers-q-22",
-      "cornea-supply-q-17",
       "cornea-disease-q-1",
-      "cornea-disease-q-10",
-      "cornea-disease-q-12",
       "eye115-exam-cornea-layers-108-205",
       "eye115-exam-cornea-supply-107-206",
-      "eye-moex-115-109-35",
-      "cornea-layers-q-34"
+      "eye-moex-115-109-35"
     ],
-    "感染、浸潤與潰瘍": [
-      "cornea-layers-q-23",
-      "cornea-layers-q-32",
+    "感染、潰瘍與角膜症狀": [
       "cornea-disease-q-2",
       "cornea-disease-q-6",
       "cornea-disease-q-8",
-      "cornea-disease-q-13",
-      "cornea-disease-q-14",
-      "cornea-disease-q-15",
-      "cornea-disease-q-16",
-      "cornea-disease-q-17",
-      "cornea-layers-q-10"
-    ],
-    "疼痛、糜爛與暴露": [
-      "cornea-layers-q-31",
-      "cornea-supply-q-13",
       "cornea-disease-q-3",
-      "cornea-disease-q-5",
-      "cornea-disease-q-18",
-      "cornea-disease-q-20",
-      "cornea-disease-q-21",
-      "cornea-disease-q-22"
+      "cornea-disease-q-5"
     ]
   },
   "水晶體與玻璃體": {
@@ -489,7 +406,9 @@ window.EyeFinal = (() => {
       "eye115-lens-112-209",
       "eye115-lens-113-12",
       "physopt-s115b-u7-113-1",
-      "eye-moex-115-109-13"
+      "eye-moex-115-109-13",
+      "eye-fang-lens-2026-1",
+      "eye-fang-lens-2026-2"
     ],
     "調節與老花": [
       "eye115-exam-ans-reflex-106-301",
@@ -499,8 +418,7 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-reflex-111-209",
       "physopt-s115b-u9-109-139",
       "physopt-s115b-u9-111-38",
-      "s114-optometry-exam109-u09-opt-q0269",
-      "ans-reflex-q-10"
+      "s114-optometry-exam109-u09-opt-q0269"
     ],
     "白內障與術後變化": [
       "eye115-lens-106-232",
@@ -558,102 +476,34 @@ window.EyeFinal = (() => {
       "eye115-lens-108-212",
       "eye115-lens-108-229",
       "eye115-lens-109-16",
-      "eye115-lens-109-230"
+      "eye115-lens-109-230",
+      "eye-fang-lens-2026-3"
     ]
   }
 };
   const sources = {
   "eye-quiz-blood-supply-2": "講義／課堂",
   "eye-quiz-blood-supply-8": "講義／課堂",
-  "ans-trigeminal-q-6": "自編",
-  "ans-trigeminal-q-7": "自編",
-  "ans-trigeminal-q-8": "自編",
-  "ans-trigeminal-q-9": "自編",
-  "ans-pathways-q-19": "自編",
-  "ans-clinical-q-4": "自編",
-  "ans-clinical-q-5": "自編",
-  "ans-pathways-q-10": "自編",
-  "ans-pathways-q-11": "自編",
-  "innervation-2-q-1": "自編",
-  "innervation-2-q-2": "自編",
-  "innervation-2-q-3": "自編",
-  "innervation-2-q-4": "自編",
-  "innervation-2-q-5": "自編",
-  "innervation-2-q-6": "自編",
-  "innervation-2-q-7": "自編",
-  "innervation-2-q-22": "自編",
-  "ans-clinical-q-11": "自編",
-  "ans-clinical-q-12": "自編",
-  "innervation-2-q-8": "自編",
-  "innervation-2-q-9": "自編",
-  "innervation-2-q-10": "自編",
-  "innervation-2-q-11": "自編",
-  "innervation-2-q-23": "自編",
-  "innervation-2-q-12": "自編",
-  "ans-trigeminal-q-1": "自編",
-  "ans-trigeminal-q-2": "自編",
-  "ans-trigeminal-q-3": "自編",
-  "ans-trigeminal-q-4": "自編",
-  "ans-trigeminal-q-5": "自編",
-  "ans-trigeminal-q-13": "自編",
-  "cornea-supply-q-9": "自編",
-  "cornea-supply-q-11": "自編",
-  "innervation-2-q-13": "自編",
-  "innervation-2-q-14": "自編",
-  "innervation-2-q-15": "自編",
-  "innervation-2-q-16": "自編",
-  "innervation-2-q-17": "自編",
-  "innervation-2-q-19": "自編",
-  "cornea-general-q-9": "自編",
-  "cornea-general-q-10": "自編",
-  "cornea-general-q-11": "自編",
-  "cornea-disease-q-4": "講義／課堂",
-  "cornea-disease-q-7": "講義／課堂",
-  "cornea-disease-q-9": "自編",
-  "cornea-disease-q-11": "自編",
-  "cornea-layers-q-17": "自編",
-  "cornea-layers-q-18": "自編",
-  "cornea-layers-q-21": "自編",
-  "cornea-layers-q-22": "自編",
-  "cornea-supply-q-17": "自編",
-  "cornea-disease-q-1": "講義／課堂",
-  "cornea-disease-q-10": "自編",
-  "cornea-disease-q-12": "自編",
-  "cornea-layers-q-23": "自編",
-  "cornea-layers-q-32": "自編",
-  "cornea-disease-q-2": "講義／課堂",
-  "cornea-disease-q-6": "講義／課堂",
-  "cornea-disease-q-8": "講義／課堂",
-  "cornea-disease-q-13": "自編",
-  "cornea-disease-q-14": "自編",
-  "cornea-disease-q-15": "自編",
-  "cornea-disease-q-16": "自編",
-  "cornea-disease-q-17": "自編",
-  "cornea-layers-q-31": "自編",
-  "cornea-supply-q-13": "自編",
-  "cornea-disease-q-3": "講義／課堂",
-  "cornea-disease-q-5": "講義／課堂",
-  "cornea-disease-q-18": "自編",
-  "cornea-disease-q-20": "自編",
-  "cornea-disease-q-21": "自編",
-  "cornea-disease-q-22": "自編",
+  "cornea-disease-q-4": "方醫師講義 12/14 p.87・重複考點",
+  "cornea-disease-q-7": "方醫師講義 12/14 p.88・重複考點",
+  "cornea-disease-q-1": "方醫師講義 12/14 p.87",
+  "cornea-disease-q-2": "方醫師講義 12/14 p.87",
+  "cornea-disease-q-6": "方醫師講義 12/14 p.88",
+  "cornea-disease-q-8": "方醫師講義 12/14 p.88・重複考點",
+  "cornea-disease-q-3": "方醫師講義 12/14 p.87・重複考點",
+  "cornea-disease-q-5": "方醫師講義 12/14 p.88",
   "eye-quiz-blood-supply-29": "講義／課堂",
-  "eye-anat-orbit-49": "自編",
-  "eye-anat-orbit-50": "自編",
-  "eye-anat-orbit-54": "自編",
-  "eye-anat-orbit-55": "自編",
-  "eye-anat-orbit-57": "自編",
-  "eye-anat-orbit-58": "自編",
-  "ans-clinical-q-6": "自編",
-  "ans-clinical-q-7": "自編",
-  "ans-pathways-q-22": "自編",
-  "eye-anat-visual-path-25": "自編",
-  "eye-anat-visual-path-30": "自編",
-  "eye-anat-visual-path-31": "自編",
-  "eye-anat-visual-path-34": "自編",
-  "cornea-layers-q-34": "自編",
-  "cornea-layers-q-10": "自編",
-  "ans-reflex-q-10": "自編"
+  "eye115-lens-107-13": "方醫師講義 11/9 p.71・國考",
+  "eye115-aqueous-108-ts-309": "方醫師講義 11/9 p.71・國考",
+  "eye115-lens-107-126": "方醫師講義 11/9 p.72・國考",
+  "eye115-lens-108-111": "方醫師講義 11/9 p.72・國考",
+  "eye-fang-lens-2026-1": "方醫師講義 11/9 p.73",
+  "eye-fang-lens-2026-2": "方醫師講義 11/9 p.73",
+  "eye115-lens-106-327": "方醫師講義 11/9 p.74・國考",
+  "eye115-lens-107-311": "方醫師講義 11/9 p.74・國考",
+  "eye115-lens-108-212": "方醫師講義 11/9 p.74・國考",
+  "eye115-lens-108-16": "方醫師講義 11/9 p.74・國考",
+  "eye-fang-lens-2026-3": "方醫師講義 11/9 p.75"
 };
   const scopes = new Map();
   const key = (unit = '', topic = '') => 'eye-final/' + unit + '/' + topic;
@@ -665,6 +515,22 @@ window.EyeFinal = (() => {
     for (const [topic, group] of Object.entries(topics)) scopes.set(key(unit, topic), new Set(group));
   }
   scopes.set(key(), new Set(all));
+  const fang = '方醫師講義題';
+  scopes.set(key(fang), new Set(all.filter(id => sources[id]?.startsWith('方醫師講義'))));
+  // 保留舊遠征存檔的原範圍。
+  scopes.set(key('神經支配與眼生理（二）', '角膜反射與傳入障礙'), new Set([
+  "s114-eye-ans-exam109-u16-q0134",
+  "eye115-exam-ans-pathways-114-222"
+]));
+  scopes.set(key('角膜症狀與疾病', '疼痛、糜爛與暴露'), new Set([
+  "cornea-disease-q-3",
+  "cornea-disease-q-5"
+]));
+  scopes.set(key('角膜症狀與疾病', '感染、浸潤與潰瘍'), new Set([
+  "cornea-disease-q-2",
+  "cornea-disease-q-6",
+  "cornea-disease-q-8"
+]));
   const scope = exams => scopes.get(exams?.[0]);
   function mount(state, update) {
     const rows = ['#fsj', '#fy'].map(id => U.$(id).closest('.frow'));
@@ -677,9 +543,9 @@ window.EyeFinal = (() => {
       state.years = [];
       state.subjects = [...new Set([...scope(state.exams)].map(id => Store.EX[Store.Q[id].exam].subj))];
       const chip = (u, t, label) => `<button class="chip ${unit === u && topic === t ? 'on' : ''}" data-unit="${u}" data-topic="${t}">${label} · ${scopes.get(key(u,t)).size}</button>`;
-      menu.innerHTML = `<div class="row" style="flex-wrap:wrap">${chip('', '', '全部單元')}${Object.keys(units).map(u => chip(u, '', u)).join('')}</div>` +
-        (unit ? `<div class="row mt" style="flex-wrap:wrap">${chip(unit, '', '全主題')}${Object.keys(units[unit]).map(t => chip(unit,t,t)).join('')}</div>` : '') +
-        '<p class="small-t dim">含國考、講義／課堂及自編題。再按期末考可返回一般篩選。</p>';
+      menu.innerHTML = `<div class="row" style="flex-wrap:wrap">${chip('', '', '全部單元')}${chip(fang, '', fang)}${Object.keys(units).map(u => chip(u, '', u)).join('')}</div>` +
+        (units[unit] ? `<div class="row mt" style="flex-wrap:wrap">${chip(unit, '', '全主題')}${Object.keys(units[unit]).map(t => chip(unit,t,t)).join('')}</div>` : '') +
+        `<p class="small-t dim">${unit === fang ? '角膜 8 題、水晶體與玻璃體 11 題。重複考點為圓錐角膜、皰疹角膜炎。' : '收錄國考、講義與課堂題。'}再按期末考可返回一般篩選。</p>`;
       update();
     }
     menu.onclick = e => {
