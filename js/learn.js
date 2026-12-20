@@ -965,7 +965,7 @@ const LEARN_UI = (() => {
       R.sub = st.i === R.far ? (R.farSub || 0) : 0;
       save(); if (st.i >= l.steps.length) bossOrFinish(); else step();
     }
-    prev.onclick = () => goTo(st.i - 1);
+    const goPrev = () => goTo(st.i - 1);
     U.$$('#lpPips i').forEach(x => x.onclick = () => goTo(+x.dataset.i));
     // 手機／平板：在正文上左滑＝繼續、右滑＝上一頁。圖、互動、表格、輸入框等本身可拖曳或可橫向捲動的地方不觸發。
     {
@@ -1328,6 +1328,7 @@ const LEARN_UI = (() => {
       U.$('#lpCnt').textContent = `${st.i + 1} / ${l.steps.length}`;
       const review = !!R.jumpReview || st.i < R.far;
       U.$$('#lpPips i').forEach((x, i) => { x.classList.toggle('on', i < st.i); x.classList.toggle('cur', i === st.i); x.classList.toggle('seen', (st.done || i <= R.far) && i !== st.i); });
+      prev.onclick = goPrev;
       prev.hidden = st.i === 0;
       const body = U.$('#lpBody');
       body._key = null;
@@ -1355,8 +1356,21 @@ const LEARN_UI = (() => {
         });
         ready('開始 ▶');
       } else if (s.type === 'card' && Array.isArray(s.focus?.pairs)) {
-        body.innerHTML = head + `<h3>${U.esc(s.title)}</h3>` + focusCard(s);
-        ready();
+        // 兩面共用原步驟，保留舊存檔的頁碼、收藏和實戰題單。
+        const drawFocus = second => {
+          const face = second ? s.focus.second : s.focus;
+          body.innerHTML = head + `<h3>${U.esc(face.title || s.title)}</h3>` + focusCard({ ...s, focus: face });
+          body.scrollTop = 0;
+          window.scrollTo(0, 0);
+          ready(!second && s.focus.second ? '下一張 ▶' : '繼續 ▶');
+          prev.onclick = second ? () => { delete R.focusStep; save(); drawFocus(false); } : goPrev;
+          next.onclick = () => {
+            SFX.play('click');
+            if (!second && s.focus.second) { R.focusStep = st.i; save(); drawFocus(true); }
+            else { delete R.focusStep; advance(); }
+          };
+        };
+        drawFocus(!!s.focus.second && R.focusStep === st.i);
       } else if (s.type === 'card') {
         const atlasLesson = l.id === 'review' && (p.path || []).includes('實驗課（依老師講義）') && s.title.startsWith('總圖｜')
           ? p.lessons.find(x => x.id !== 'review' && x.title === s.title.slice(3)) : null;

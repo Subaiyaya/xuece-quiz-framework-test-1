@@ -15,3 +15,7 @@ html.read-light .focus-memory { background:#def0df; color:#155737; }
 html.read-light .focus-trap { background:#fae3df; color:#892737; }
 button.focus-pair { font:inherit; width:100%; border:0; border-left:4px solid #6bd4ec; cursor:pointer; text-align:left; }
 button.focus-pair[aria-expanded=false] b { color:inherit; opacity:.85; font-weight:normal; }
+
+.focus-card:has(> .lp-img) .focus-pair { padding-block: 4px; }
+.focus-card:has(> .lp-img) .focus-memory { margin-top: 7px; }
+.focus-card:has(> .lp-img) .focus-trap { margin-bottom: 5px; }
