@@ -19,3 +19,12 @@ button.focus-pair[aria-expanded=false] b { color:inherit; opacity:.85; font-weig
 .focus-card:has(> .lp-img) .focus-pair { padding-block: 4px; }
 .focus-card:has(> .lp-img) .focus-memory { margin-top: 7px; }
 .focus-card:has(> .lp-img) .focus-trap { margin-bottom: 5px; }
+
+/* 講義 p.22 等比例放大，重標兩條原圖指線，點圖仍開完整原圖。 */
+.focus-zonules { position:relative; width:min(100%,300px); aspect-ratio:3/2; margin:4px auto; overflow:hidden; background:white; }
+.focus-zonules .lp-img { position:absolute; width:100%; height:auto; top:-20%; left:0; max-height:none; margin:0; border:0; }
+.focus-zonules span { position:absolute; left:56%; width:44%; top:20%; padding:3px; background:#18334d; color:#fff; text-align:center; pointer-events:none; font-weight:bold; }
+.focus-zonules span+span { top:43%; background:#663946; }
+.focus-card:has(.focus-zonules) .focus-pair { padding-block:4px; }
+.focus-card:has(.focus-zonules) .focus-memory { margin-top:4px; }
+.focus-card:has(.focus-zonules) .focus-trap { margin-bottom:4px; }

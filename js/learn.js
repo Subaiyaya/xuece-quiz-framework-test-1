@@ -2396,7 +2396,10 @@ const LEARN_UI = (() => {
   function focusCard(s) {
     const f = s.focus;
     const pairs = f.pairs.map(([a,b]) => `<div class="focus-pair"><span>${U.esc(a)}</span><i>→</i><b>${U.esc(b)}</b></div>`).join('');
-    const picture = f.image && s.img ? imgsHTML(s.img) : '';
+    const original = f.image && s.img ? imgsHTML(s.img) : '';
+    const picture = original && f.zonuleLabels
+      ? `<div class="focus-zonules">${original}<span>Petit</span><span>Hannover</span></div>`
+      : original;
     const detail = picture ? md(String(s.body).replace('[[img]]','')) + (s.img_source ? `<p>${U.esc(s.img_source)}</p>` : '') : cardBody(s);
     return `<section class="focus-card">${picture}${pairs}<div class="focus-memory">🧠 ${U.esc(f.memory)}</div><div class="focus-trap">別搞混　${U.esc(f.trap)}</div><details><summary>為什麼／老師原話／出處</summary>${detail}</details></section>`;
   }
