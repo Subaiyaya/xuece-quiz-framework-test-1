@@ -179,7 +179,8 @@ window.EyeFinal = (() => {
       "eye115-retina-109-332",
       "eye115-retina-110-234",
       "eye115-retina-114-234",
-      "eye-quiz-blood-supply-29"
+      "eye-quiz-blood-supply-29",
+      "lowvision-moex-115-109-31"
     ]
   },
   "神經支配與眼生理（一）": {
@@ -378,7 +379,8 @@ window.EyeFinal = (() => {
       "eye115-exam-cornea-supply-114-29",
       "eye115-innervation-108-132",
       "s114-eye-ans-exam109-u17-q0139",
-      "s114-eye-ans-exam111-u17-q0191"
+      "s114-eye-ans-exam111-u17-q0191",
+      "eye-moex-115-109-26"
     ],
     "瞳孔反射、調節與自律神經": [
       "eye115-exam-ans-reflex-107-309",
@@ -393,27 +395,40 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-pathways-109-218",
       "eye115-exam-ans-basics-109-219",
       "s114-eye-ans-exam109-u16-q0120",
-      "s114-eye-ans-exam109-u16-q0116"
+      "s114-eye-ans-exam109-u16-q0116",
+      "eye-moex-115-109-25",
+      "eye-moex-115-109-27"
     ]
   },
   "角膜症狀與疾病": {
     "圓錐角膜與不規則散光": [
       "cornea-disease-q-4",
       "cornea-disease-q-7",
-      "s114-optometry-exam111-u02-vh-op-4"
+      "s114-optometry-exam111-u02-vh-op-4",
+      "physopt-moex-115-109-6",
+      "contact-moex-115-109-11"
     ],
     "失養、沉積與內皮病變": [
       "cornea-disease-q-1",
       "eye115-exam-cornea-layers-108-205",
       "eye115-exam-cornea-supply-107-206",
-      "eye-moex-115-109-35"
+      "eye-moex-115-109-35",
+      "eye-moex-115-109-9",
+      "contact-moex-115-109-16"
     ],
     "感染、潰瘍與角膜症狀": [
       "cornea-disease-q-2",
       "cornea-disease-q-6",
       "cornea-disease-q-8",
       "cornea-disease-q-3",
-      "cornea-disease-q-5"
+      "cornea-disease-q-5",
+      "eye-moex-115-109-7",
+      "optometry-moex-115-109-21",
+      "contact-moex-115-109-21",
+      "lowvision-moex-115-109-27",
+      "lowvision-moex-115-109-38",
+      "lowvision-moex-115-109-33",
+      "lowvision-moex-115-109-37"
     ]
   },
   "水晶體與玻璃體": {
@@ -443,7 +458,8 @@ window.EyeFinal = (() => {
       "physopt-s115b-u7-113-1",
       "eye-moex-115-109-13",
       "eye-fang-lens-2026-1",
-      "eye-fang-lens-2026-2"
+      "eye-fang-lens-2026-2",
+      "physopt-moex-115-109-35"
     ],
     "調節與老花": [
       "eye115-exam-ans-reflex-106-301",
@@ -453,7 +469,10 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-reflex-111-209",
       "physopt-s115b-u9-109-139",
       "physopt-s115b-u9-111-38",
-      "s114-optometry-exam109-u09-opt-q0269"
+      "s114-optometry-exam109-u09-opt-q0269",
+      "physopt-moex-115-109-38",
+      "physopt-moex-115-109-43",
+      "physopt-moex-115-109-44"
     ],
     "白內障與術後變化": [
       "eye115-lens-106-232",
@@ -484,7 +503,8 @@ window.EyeFinal = (() => {
       "eye115-lens-110-227",
       "eye115-lens-111-227",
       "eye115-aqueous-108-ts-309",
-      "eye115-lens-113-2"
+      "eye115-lens-113-2",
+      "lowvision-moex-115-109-34"
     ],
     "玻璃體構造與附著": [
       "eye115-lens-106-135",
@@ -502,7 +522,8 @@ window.EyeFinal = (() => {
       "eye115-lens-113-15",
       "eye115-lens-113-17",
       "eye115-lens-114-12",
-      "eye115-lens-114-211"
+      "eye115-lens-114-211",
+      "lowvision-moex-115-109-39"
     ],
     "玻璃體退化、飛蚊與出血": [
       "eye115-lens-106-325",
@@ -512,7 +533,8 @@ window.EyeFinal = (() => {
       "eye115-lens-108-229",
       "eye115-lens-109-16",
       "eye115-lens-109-230",
-      "eye-fang-lens-2026-3"
+      "eye-fang-lens-2026-3",
+      "lowvision-moex-115-109-41"
     ]
   }
 };

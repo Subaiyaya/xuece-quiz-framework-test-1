@@ -177,7 +177,8 @@
       "innervation-2-q-3",
       "innervation-2-q-4",
       "innervation-2-q-6",
-      "innervation-2-q-7"
+      "innervation-2-q-7",
+      "eye-moex-115-109-18"
      ],
      "pick": {
       "match": [
@@ -358,7 +359,9 @@
       "eye115-exam-ans-clinical-112-31",
       "eye115-exam-ans-clinical-107-135",
       "innervation-2-q-9",
-      "innervation-2-q-12"
+      "innervation-2-q-12",
+      "eye-moex-115-109-22",
+      "eye-moex-115-109-33"
      ],
      "pick": {
       "match": [
@@ -551,7 +554,9 @@
       "eye115-exam-ans-pathways-111-224",
       "eye115-exam-ans-pathways-111-32",
       "eye115-exam-ans-pathways-108-32",
-      "eye115-exam-ans-trigeminal-108-222"
+      "eye115-exam-ans-trigeminal-108-222",
+      "eye-moex-115-109-31",
+      "eye-moex-115-109-26"
      ],
      "pick": {
       "match": [
@@ -763,7 +768,9 @@
       "eye115-exam-ans-reflex-106-334",
       "s114-eye-ans-exam109-u16-q0120",
       "s114-eye-ans-exam109-u16-q0134",
-      "s114-eye-ans-exam111-u17-q0191"
+      "s114-eye-ans-exam111-u17-q0191",
+      "eye-moex-115-109-25",
+      "eye-moex-115-109-27"
      ],
      "pick": {
       "match": [

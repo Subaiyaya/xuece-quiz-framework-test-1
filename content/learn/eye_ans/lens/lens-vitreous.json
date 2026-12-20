@@ -223,7 +223,9 @@
       "eye115-lens-106-119",
       "eye115-lens-109-13",
       "eye115-lens-109-112",
-      "eye115-lens-111-12"
+      "eye115-lens-111-12",
+      "eye-moex-115-109-13",
+      "physopt-moex-115-109-35"
      ],
      "pick": {
       "match": [
@@ -438,7 +440,11 @@
       "eye115-exam-ans-reflex-108-12",
       "eye115-lens-113-12",
       "eye115-lens-106-22",
-      "eye115-lens-108-111"
+      "eye115-lens-108-111",
+      "physopt-moex-115-109-38",
+      "physopt-moex-115-109-43",
+      "physopt-moex-115-109-44",
+      "lowvision-moex-115-109-34"
      ],
      "pick": {
       "match": [
@@ -623,7 +629,8 @@
       "eye115-lens-113-209",
       "eye115-lens-111-35",
       "eye115-lens-112-34",
-      "eye115-lens-108-10"
+      "eye115-lens-108-10",
+      "eye-moex-115-109-11"
      ],
      "pick": {
       "match": [
@@ -812,7 +819,8 @@
       "eye115-lens-110-1",
       "eye115-lens-113-17",
       "eye115-lens-107-118",
-      "eye115-lens-114-211"
+      "eye115-lens-114-211",
+      "lowvision-moex-115-109-39"
      ],
      "pick": {
       "match": [
@@ -972,7 +980,8 @@
       "eye115-lens-112-228",
       "eye115-lens-109-16",
       "eye115-lens-108-212",
-      "eye115-lens-106-325"
+      "eye115-lens-106-325",
+      "lowvision-moex-115-109-41"
      ],
      "pick": {
       "match": [

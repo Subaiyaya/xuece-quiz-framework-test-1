@@ -159,7 +159,10 @@
       "cornea-disease-q-18",
       "cornea-disease-q-17",
       "cornea-disease-q-23",
-      "cornea-disease-q-24"
+      "cornea-disease-q-24",
+      "eye-moex-115-109-35",
+      "eye-moex-115-109-9",
+      "contact-moex-115-109-16"
      ],
      "pick": {
       "match": [
@@ -486,7 +489,11 @@
       "cornea-disease-q-6",
       "cornea-disease-q-9",
       "cornea-disease-q-5",
-      "cornea-disease-q-21"
+      "cornea-disease-q-21",
+      "eye-moex-115-109-7",
+      "optometry-moex-115-109-21",
+      "lowvision-moex-115-109-33",
+      "lowvision-moex-115-109-37"
      ],
      "pick": {
       "match": [
@@ -638,7 +645,10 @@
       "cornea-disease-q-15",
       "cornea-disease-q-16",
       "cornea-disease-q-8",
-      "cornea-disease-q-11"
+      "cornea-disease-q-11",
+      "contact-moex-115-109-21",
+      "lowvision-moex-115-109-27",
+      "lowvision-moex-115-109-38"
      ],
      "pick": {
       "match": [
@@ -756,7 +766,9 @@
       "cornea-disease-q-1",
       "cornea-disease-q-4",
       "cornea-disease-q-7",
-      "cornea-disease-q-11"
+      "cornea-disease-q-11",
+      "physopt-moex-115-109-6",
+      "contact-moex-115-109-11"
      ],
      "pick": {
       "match": [
