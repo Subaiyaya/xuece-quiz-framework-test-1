@@ -3,7 +3,7 @@
  "subject": "optometry",
  "title": "視光學歷年國考：同題型分組",
  "rule": "同一組＝解題邏輯與算法完全相同，只換數字或小改選項（含同一題重考）。換未知數（例如反過來求距離）、多一個步驟（例如先換算焦距或扣工作距離）、換成另一種寫法（正柱鏡）都算不同題型，不放同一組。只收兩題以上的組；沒列出的題目各自是獨立題型。",
- "scope": "視光學科目的歷年國考題（114 大一下第01～09單元、115 大二上視光學二），共 810 題。",
+ "scope": "視光學科目的歷年國考題（114 大一下第01～09單元、115 大二上視光學二），另含 115 年驗光師國考全卷中符合分組規則的題目。",
  "groups": [
   {
    "id": "opt-t001",
@@ -55,7 +55,8 @@
     "s114-optometry-exam107-u01-sp-rf-15",
     "s114-optometry-exam106-u01-sp-rf-21",
     "s114-optometry-exam111-u01-sp-rf-8",
-    "s114-optometry-exam106-u01-vt-op-41"
+    "s114-optometry-exam106-u01-vt-op-41",
+    "optometry-moex-115-109-3"
    ]
   },
   {
@@ -703,7 +704,8 @@
     "s114-optometry-exam113-u05-opt-q0410",
     "s114-optometry-exam112-u05-opt-q0393",
     "s114-optometry-exam106-u05-opt-q0030",
-    "s114-optometry-exam106-u05-opt-q0049"
+    "s114-optometry-exam106-u05-opt-q0049",
+    "optometry-moex-115-109-24"
    ]
   },
   {
@@ -824,7 +826,8 @@
     "s114-optometry-exam114-u09-opt-q0434",
     "s114-optometry-exam106-u09-opt-q0075",
     "s114-optometry-exam107-u09-opt-q0101",
-    "s114-optometry-exam107-u09-opt-q0123"
+    "s114-optometry-exam107-u09-opt-q0123",
+    "optometry-moex-115-109-35"
    ]
   },
   {
@@ -1269,7 +1272,8 @@
    "name": "不用戴分離眼鏡的立體視測試：Lang、Frisby",
    "qids": [
     "s114-optometry-exam112-u08-opt-q0390",
-    "s114-optometry-exam111-u08-opt-q0333"
+    "s114-optometry-exam111-u08-opt-q0333",
+    "optometry-moex-115-109-22"
    ]
   },
   {
