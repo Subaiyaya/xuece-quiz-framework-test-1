@@ -180,12 +180,16 @@ const Store = (() => {
     let list = window.QB.questions;
     if (opt.ids) { const set = new Set(opt.ids); list = list.filter(q => set.has(q.id)); }
     const finalIds = window.EyeFinal?.scope(opt.exams);
+    const selected = new Set(opt.exams || []);
+    const virtual = window.EyeFinal?.hasBooks(opt.exams);
+    // 單次走訪原題庫，混選時每個 ID 至多出現一次。跨科原題依虛擬題本納入。
+    const inBook = q => virtual && selected.has(EyeFinal.bookOf.get(q.id));
     // 明選期末範圍時，沿用曾教授講義中兩道已有疑義註記的原題。一般題池仍排除 optIn。
     if (finalIds) list = list.filter(q => finalIds.has(q.id) && (!EX[q.exam].optIn ||
       q.id === 'eye115-disputed-28' || q.id === 'eye115-disputed-31'));
-    else if (opt.exams && opt.exams.length) { const s = new Set(opt.exams); list = list.filter(q => s.has(q.exam)); }
+    else if (selected.size) list = list.filter(q => selected.has(q.exam) || inBook(q));
     else if (!opt.ids) list = list.filter(q => !EX[q.exam].optIn);   // optIn 題本（例：答案疑義）只有明確勾選才出題，沒選題本＝全部時不含
-    if (opt.subjects && opt.subjects.length) { const s = new Set(opt.subjects); list = list.filter(q => s.has(EX[q.exam].subj)); }
+    if (opt.subjects && opt.subjects.length) { const s = new Set(opt.subjects); list = list.filter(q => inBook(q) || s.has(EX[q.exam].subj)); }
     if (opt.years && opt.years.length) { const s = new Set(opt.years.map(Number)); list = list.filter(q => s.has(q.year != null ? Number(q.year) : examYear(EX[q.exam]))); }   // 題目自己有 year（混合年份的題本，如老師抓的）時以它為準
     if (opt.types && opt.types.length) { const s = new Set(opt.types); list = list.filter(q => s.has(q.type)); }
     if (opt.starOnly && typeof LEARN_UI !== 'undefined') { const s = LEARN_UI.starredQids(opt.starOnly === 'exact' ? 'exact' : 'related'); list = list.filter(q => s.has(q.id)); }   // 只出學習模式加星號的部位／題目

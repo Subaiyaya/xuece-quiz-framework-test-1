@@ -659,6 +659,25 @@ window.EyeFinal = (() => {
   "cornea-disease-q-6",
   "cornea-disease-q-8"
 ]));
+  // 只供選題樹引用，不註冊成正式題本，也不改任何原題的 exam、科目或年份。
+  const books = new Map();
+  const bookOf = new Map();
+  const questions = new Map(window.QB.questions.map(q => [q.id, q]));
+  const exams = new Map(window.QB.exams.map(e => [e.id, e]));
+  for (const [unit, topics] of Object.entries(units)) {
+    for (const id of Object.values(topics).flat()) {
+      const q = questions.get(id), source = sources[id] || '';
+      if (!q) continue;
+      const label = source.startsWith('曾教授講義') ? '曾教授講義' : source.startsWith('方醫師講義') ? '方醫師講義' : source ? '課堂／隨堂考' : '';
+      const year = label ? null : q.year ?? exams.get(q.exam)?.year;
+      const name = label || year + ' 年國考', code = 'eye-final-book/' + unit + '/' + name;
+      if (!books.has(code)) books.set(code, { id: code, name, subj: 'eye_ans', year, path: [unit], years: year ? [year] : [], count: 0 });
+      books.get(code).count++;
+      bookOf.set(id, code);
+    }
+  }
+  const shelves = [...books.values()].sort((a,b) => (a.year || 999) - (b.year || 999));
+  const hasBooks = selected => selected?.some(id => books.has(id));
   const scope = exams => scopes.get(exams?.[0]);
   function mount(state, update) {
     const rows = ['#fsj', '#fy'].map(id => U.$(id).closest('.frow'));
@@ -694,5 +713,5 @@ window.EyeFinal = (() => {
       }
     };
   }
-  return { mount, scope, sources };
+  return { mount, scope, sources, books, bookOf, shelves, hasBooks, unitNames: Object.keys(units) };
 })();

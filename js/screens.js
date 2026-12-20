@@ -17,7 +17,7 @@ const Screens = (() => {
     const leaf = src.length ? src.join('・') : QV.exLabel(e).replace(/^【[^】]*】\s*/, '');
     return { dirs, leaf };
   }
-  function setTree(exams) {
+  function setTree(exams, shelves) {
     const mk = (name, key) => ({ name, key, kids: new Map(), sets: [] });
     const root = mk('', '');
     exams.forEach(e => {
@@ -29,8 +29,22 @@ const Screens = (() => {
     const sortN = (arr, name) => { const ks = arr.map(x => ordNum(name(x))); if (ks.every(k => k != null)) return arr.map((x, i) => [x, ks[i], i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); return arr; };
     const sortTree = n => { n.kids = new Map(sortN([...n.kids.entries()], ([k]) => k)); n.sets = sortN(n.sets, s => s.leaf); n.kids.forEach(sortTree); };
     sortTree(root);
+    // 在原本的學期內另掛一棵樹。上層全選與統計仍只遍歷原題本。
+    if (shelves?.length) {
+      const term = root.kids.get('115 大二上');
+      if (term) {
+        const name = '⭐ 眼解剖期末考', folder = mk(name, term.key + '/' + name);
+        folder.virtual = true;
+        for (const unit of EyeFinal.unitNames) {
+          const group = mk(unit, folder.key + '/' + unit);
+          group.sets = shelves.filter(e => e.path[0] === unit).map(e => ({ e, leaf: e.name }));
+          if (group.sets.length) folder.kids.set(unit, group);
+        }
+        term.kids = new Map([[name, folder], ...term.kids]);
+      }
+    }
     // 只有一個子層、本身沒有題本的層級併成「A › B」，少點一層
-    const squash = n => { n.kids.forEach(squash); if (n !== root) while (!n.sets.length && n.kids.size === 1) { const k = [...n.kids.values()][0]; n.name += ' › ' + k.name; n.key = k.key; n.kids = k.kids; n.sets = k.sets; } };
+    const squash = n => { n.kids.forEach(squash); if (n !== root) while (!n.virtual && !n.sets.length && n.kids.size === 1 && ![...n.kids.values()][0].virtual) { const k = [...n.kids.values()][0]; n.name += ' › ' + k.name; n.key = k.key; n.kids = k.kids; n.sets = k.sets; } };
     squash(root);
     return root;
   }
@@ -44,13 +58,15 @@ const Screens = (() => {
   const yearOf = e => { for (const x of e.path || []) { const m = /^\s*(\d{2,3})\s*年(國考)?\s*$/.exec(String(x)); if (m) return Number(m[1]); } return null; };
   /* 題本涵蓋的年份：題目各自帶 year 的混合年份題本（老師抓的）用 build 算好的 e.years；其他題本就是 path 上那一年 */
   const yearsOf = e => Array.isArray(e.years) && e.years.length ? e.years : (y => y == null ? [] : [y])(yearOf(e));
-  const allIds = n => [...n.sets.map(s => s.e.id), ...[...n.kids.values()].flatMap(allIds)];
+  const allIds = n => [...n.sets.map(s => s.e.id), ...[...n.kids.values()].filter(k => !k.virtual).flatMap(allIds)];
   // 上層「全選」不含 optIn 題本（答案疑義）；只有 optIn 題本的那一層，全選才會選到它們
   const treeIds = n => { const ids = allIds(n), plain = ids.filter(id => !(Store.EX[id] || {}).optIn); return plain.length ? plain : ids; };
   /* 題本挑選器（自由遠征、深淵遠征）：依分類樹收合，每層可一鍵全選；state.exams 空陣列＝全部。
    * 回傳重畫函式；科目改變時呼叫它。展開狀態在這次畫面內記住。 */
   function setPicker(box, state, onChange, opts = {}) {
     const open = {};
+    const exam = id => Store.EX[id] || window.EyeFinal?.books.get(id);
+    const pickerTree = (ex, sj, matches) => setTree(ex, sj === 'eye_ans' && opts.finalBooks ? window.EyeFinal?.shelves.filter(matches) : null);
     if (!state.years) state.years = [];   // 年份是篩選條件：和科目取交集，再在範圍內挑題本
     // opts.allIfNone：科目沒選＝全部科目（題庫頁），各科先收起來
     const subjs = () => state.subjects.length || !opts.allIfNone ? state.subjects : MAIN_SUBJ.filter(sj => SETS.some(e => e.subj === sj));
@@ -58,7 +74,7 @@ const Screens = (() => {
       const sjs = subjs();
       const yset = new Set(state.years);
       const inYear = e => !yset.size || yearsOf(e).some(y => yset.has(y));
-      state.exams = state.exams.filter(id => Store.EX[id] && sjs.includes(Store.EX[id].subj) && inYear(Store.EX[id]));
+      state.exams = state.exams.filter(id => exam(id) && sjs.includes(exam(id).subj) && inYear(exam(id)));
       const sel = new Set(state.exams);
       const pick = ids => { const on = ids.filter(id => sel.has(id)).length;
         return `<span class="dim small-t">${on ? `已選 ${on}／` : ''}${ids.length} 本</span><span class="grow"></span><button class="px-btn small" data-pick="${ids.join(',')}">${on === ids.length ? '取消' : '全選'}</button>`; };
@@ -74,7 +90,7 @@ const Screens = (() => {
           <div class="st-body">${[...n.kids.values()].map(c => node(c, sj, depth + 1)).join('')}${n.sets.length ? chips(n.sets) : ''}</div></details>`; };
       const html = sjs.map(sj => {
         const ex = SETS.filter(e => e.subj === sj && inYear(e)); if (!ex.length) return '';
-        const t = setTree(ex); t.name = C.SUBJECTS[sj].name;
+        const t = pickerTree(ex, sj, inYear); t.name = C.SUBJECTS[sj].name;
         return node(t, sj, sjs.length > 1 ? 1 : 0, true);   // 選多科時各科先收起來
       }).join('');
       const allYears = yearRow(SETS.filter(e => sjs.includes(e.subj)), '可複選；只留這些年，沒選＝全部');
@@ -88,7 +104,7 @@ const Screens = (() => {
         const v = yr.dataset.year;
         // 已經整組（全選）的資料夾，改年份後自動連同新年份的題本一起選，不用重按全選
         const groups = ys => { const ye = new Set(ys), out = new Map(), walk = (n, sj) => { out.set(sj + n.key, treeIds(n)); n.kids.forEach(k => walk(k, sj)); };
-          subjs().forEach(sj => { const ex = SETS.filter(e => e.subj === sj && (!ye.size || yearsOf(e).some(y => ye.has(y)))); if (ex.length) walk(setTree(ex), sj); }); return out; };
+          subjs().forEach(sj => { const ex = SETS.filter(e => e.subj === sj && (!ye.size || yearsOf(e).some(y => ye.has(y)))); if (ex.length) walk(pickerTree(ex, sj, e => !ye.size || yearsOf(e).some(y => ye.has(y))), sj); }); return out; };
         const before = groups(state.years), full = [...before].filter(([, ids]) => ids.length && ids.every(id => state.exams.includes(id))).map(([k]) => k);
         if (v === 'clear') state.years = []; else { const y = Number(v), i = state.years.indexOf(y); i >= 0 ? state.years.splice(i, 1) : state.years.push(y); }
         if (full.length) { const add = new Set(state.exams), after = groups(state.years); full.forEach(k => (after.get(k) || []).forEach(id => add.add(id))); state.exams = [...add]; }
@@ -615,7 +631,7 @@ const Screens = (() => {
       <p class="dim small-t">提示：題數越多，樓層越深、首領越強，獎勵也越多。題本不選＝全部。沒有標準答案的填答／非選題採「揭曉後自評」。</p>
       <div class="row"><button class="px-btn gold big" id="go">出發遠征！</button></div></div>`;
     const upd = () => { const list = Store.filter(state).filter(q => state.types.includes('open') || q.type !== 'open'), n = list.length; U.$('#cnt').innerHTML = `符合條件：${n} 題（將出 ${Math.min(n, Number(state.count))} 題）${scopeLine(list)}`; if (!n) typeHint(U.$('#cnt'), state, state, '#ft', upd); };
-    const drawSets = setPicker(U.$('#fy'), state, upd);
+    const drawSets = setPicker(U.$('#fy'), state, upd, { finalBooks: true });
     window.EyeFinal?.mount(state, upd);
     bindChips(scr(), '#fsj', state, 'subjects', true, () => { drawSets(); upd(); });
     drawSets();
@@ -672,7 +688,7 @@ const Screens = (() => {
       const ex = Store.EX[q.exam], st = Store.qs[q.id], w = Store.wrong[q.id];
       const stTag = !st ? '<span class="tag">未作答</span>' : st.last ? `<span class="tag ok">✔ ${st.c}/${st.a}</span>` : `<span class="tag ng">✘ ${st.c}/${st.a}</span>`;
       const row = U.h(`<article class="bank-card" data-qid="${U.esc(q.id)}">
-        <div class="bank-head"><div class="qmeta">${window.EyeFinal?.scope(state.exams) ? `<span class="tag">${EyeFinal.sources[q.id] || '國考'}</span>` : ''}<span class="tag" style="border-color:${(C.SUBJECTS[ex.subj] || {}).color || '#888'}">${U.esc(QV.exLabel(ex))}</span>
+        <div class="bank-head"><div class="qmeta">${(window.EyeFinal?.scope(state.exams) || state.exams.includes(window.EyeFinal?.bookOf.get(q.id))) ? `<span class="tag">${EyeFinal.sources[q.id] || '國考'}</span>` : ''}<span class="tag" style="border-color:${(C.SUBJECTS[ex.subj] || {}).color || '#888'}">${U.esc(QV.exLabel(ex))}</span>
           <span class="tag">第 ${U.esc(q.n)} 題</span><span class="tag ${q.type}">${QV.typeName(q)}</span>${q.label ? `<span class="tag">${U.esc(q.label)}</span>` : ''}
           ${w ? `<span class="small-t ${w.done ? 'green-t' : 'red-t'}">${w.done ? '（錯題已掌握）' : w.n ? `（錯 ${w.n} 次）` : '（手動加入）'}</span>` : ''}</div><div class="bank-status">${stTag}</div></div>
         <div class="bank-preview">${QV.previewHTML(q)}</div>
@@ -737,7 +753,7 @@ const Screens = (() => {
     };
     FAV_UI.watch(favoritesPicker, () => { drawFavorites(); draw(); });
     drawFavorites();
-    const drawSets = setPicker(U.$('#fy'), state, upd, { allIfNone: true });
+    const drawSets = setPicker(U.$('#fy'), state, upd, { allIfNone: true, finalBooks: true });
     window.EyeFinal?.mount(state, upd);
     bindChips(scr(), '#fsj', state, 'subjects', true, () => { drawSets(); upd(); });
     bindChips(scr(), '#ft', state, 'types', true, upd);
@@ -1058,9 +1074,9 @@ const Screens = (() => {
   function abyss() {
     const p = P(), A = p.abyss;
     const last = p.abyssCfg || {};
-    const state = { subjects: (last.subjects || MAIN_SUBJ.slice()).filter(x => C.SUBJECTS[x]), exams: (last.exams || []).filter(id => Store.EX[id]), types: last.types || ['single', 'multi', 'fill'], pref: last.pref2 ? last.pref : 'smart', patFirst: !!last.patFirst, starOnly: last.starOnly === true ? 'related' : (last.starOnly || false), diff: Math.min(last.diff ?? A.maxDiff, A.maxDiff) };
+    const state = { subjects: (last.subjects || MAIN_SUBJ.slice()).filter(x => C.SUBJECTS[x]), exams: (last.exams || []).filter(id => Store.EX[id] || window.EyeFinal?.books.has(id)), types: last.types || ['single', 'multi', 'fill'], pref: last.pref2 ? last.pref : 'smart', patFirst: !!last.patFirst, starOnly: last.starOnly === true ? 'related' : (last.starOnly || false), diff: Math.min(last.diff ?? A.maxDiff, A.maxDiff) };
     // 有選題本時，只有這些題本所屬的科目會登場（首領也只出這些科目）
-    const effSubj = () => window.EyeFinal?.scope(state.exams)
+    const effSubj = () => window.EyeFinal?.scope(state.exams) || window.EyeFinal?.hasBooks(state.exams)
       ? [...new Set(Store.filter(state).map(q => Store.EX[q.exam].subj))]
       : state.exams.length ? state.subjects.filter(x => state.exams.some(id => Store.EX[id].subj === x)) : state.subjects;
     scr().innerHTML = `<div class="abyss-grid">
@@ -1108,7 +1124,7 @@ const Screens = (() => {
       U.$('#cnt').innerHTML = `題池：${n} 題${window.EyeFinal?.scope(state.exams) ? '（期末考）' : state.exams.length ? `（已選 ${state.exams.length} 本題本）` : '（範圍不選＝所選科目全部題本）'}。冒險中會持續抽題、不限題數；首領戰只出該首領科目的題目。${scopeLine(list)}`; drawBoss();
       if (!n) typeHint(U.$('#cnt'), { subjects: state.subjects, exams: state.exams, years: state.years, starOnly: state.starOnly }, state, '#ft', upd);
     };
-    const drawSets = setPicker(U.$('#fy'), state, upd);
+    const drawSets = setPicker(U.$('#fy'), state, upd, { finalBooks: true });
     window.EyeFinal?.mount(state, upd);
     bindChips(scr(), '#fsj', state, 'subjects', true, () => { drawSets(); upd(); });
     bindChips(scr(), '#ft', state, 'types', true, upd);
