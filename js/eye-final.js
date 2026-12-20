@@ -662,7 +662,7 @@ window.EyeFinal = (() => {
   const scope = exams => scopes.get(exams?.[0]);
   function mount(state, update) {
     const rows = ['#fsj', '#fy'].map(id => U.$(id).closest('.frow'));
-    const box = U.h(`<section class="mb"><button class="px-btn gold" aria-expanded="false" id="eye-final">眼解剖生理學期末考</button><div class="mt" hidden></div></section>`);
+    const box = U.h(`<section class="mb"><button class="px-btn gold" aria-expanded="false" id="eye-final">眼解剖生理學期末考</button><div class="mt" style="border-left:3px solid #ecc359;padding-left:10px" hidden></div></section>`);
     U.$('#bankFilters, #fsj').closest('.panel').querySelector('h2').after(box);
     const [toggle, menu] = box.children;
     let previous;
@@ -671,8 +671,8 @@ window.EyeFinal = (() => {
       state.years = [];
       state.subjects = [...new Set([...scope(state.exams)].map(id => Store.EX[Store.Q[id].exam].subj))];
       const chip = (u, t, label) => `<button class="chip ${unit === u && topic === t ? 'on' : ''}" data-unit="${u}" data-topic="${t}">${label} · ${scopes.get(key(u,t)).size}</button>`;
-      menu.innerHTML = `<div class="row" style="flex-wrap:wrap">${chip('', '', '全部單元')}${chip(fang, '', fang)}${chip(zeng, '', zeng)}${Object.keys(units).map(u => chip(u, '', u)).join('')}</div>` +
-        (units[unit] ? `<div class="row mt" style="flex-wrap:wrap">${chip(unit, '', '全主題')}${Object.keys(units[unit]).map(t => chip(unit,t,t)).join('')}</div>` : '') +
+      menu.innerHTML = `<div class="small-t gold-t mb">期末考 › 全部或講義題</div><div class="row" style="flex-wrap:wrap">${chip('', '', '全部單元')}${chip(fang, '', fang)}${chip(zeng, '', zeng)}</div><div class="small-t gold-t mt mb">期末考 › 五單元</div><div class="row" style="flex-wrap:wrap">${Object.keys(units).map(u => chip(u, '', u)).join('')}</div>` +
+        (units[unit] ? `<div class="small-t gold-t mt">${unit} › 主題</div><div class="row mt" style="flex-wrap:wrap">${chip(unit, '', '全主題')}${Object.keys(units[unit]).map(t => chip(unit,t,t)).join('')}</div>` : '') +
         `<p class="small-t dim">${unit === zeng ? '三份講義去重後共 91 題。常重複考總腱環、眼外肌支配、視神經髓鞘與色素上皮。閉眼及下眼瞼感覺各有一題措辭有疑義，詳見解析。' : unit === fang ? '角膜 8 題、水晶體與玻璃體 11 題。重複考點為圓錐角膜、皰疹角膜炎。' : '收錄國考、講義與課堂題。'}再按期末考可返回一般篩選。</p>`;
       update();
     }

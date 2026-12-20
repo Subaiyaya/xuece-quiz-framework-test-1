@@ -560,6 +560,45 @@ const LEARN_UI = (() => {
     const rank = name => LAB_BRANCHES.includes(name) ? LAB_BRANCHES.indexOf(name) : LAB_BRANCHES.length - 1;
     if (lab) lab.kids.sort((a, b) => rank(a.name) - rank(b.name));
   };
+  // 僅改課表與麵包屑。舊複習範圍、筆記及存檔仍使用原路徑。
+  const courseGroups = [
+    { subject: 'eye_ans', term: '115 大二上', name: '期末考', branches: [
+      { name: '⏱ 來不及了', from: '⏱ 來不及了', priority: ['eye-emomo', '老廣複習', 'eye-ans-star', 'eye-ans-rescue'] },
+      { name: '視網膜', ids: ['retina-histo-physio'] },
+      { name: '神經支配與眼生理（一）', ids: ['innervation-physio-1'] },
+      { name: '神經支配與眼生理（二）', ids: ['innervation-physio-2'] },
+      { name: '角膜症狀與疾病', ids: ['cornea-disease'] },
+      { name: '水晶體與玻璃體', ids: ['lens-vitreous'] }
+    ] }
+  ];
+  const coursePath = p => {
+    const path = pathOf(p);
+    for (const group of courseGroups) {
+      if (p.subject !== group.subject || path[0] !== group.term) continue;
+      const branch = group.branches.find(b => b.ids?.includes(p.id) || (b.from && path[1] === b.from));
+      if (branch) return [group.term, group.name, branch.name];
+    }
+    return path;
+  };
+  function sortCourseGroups(tree) {
+    for (const group of courseGroups) {
+      const term = tree.find(x => x.s === group.subject)?.kids.find(x => x.name === group.term);
+      const parent = term?.kids.find(x => x.name === group.name);
+      if (!parent) continue;
+      term.kids.sort((a,b) => Number(b === parent) - Number(a === parent));
+      const names = group.branches.map(b => b.name);
+      parent.kids.sort((a,b) => names.indexOf(a.name) - names.indexOf(b.name));
+      for (const node of parent.kids) {
+        const order = group.branches.find(b => b.name === node.name)?.priority;
+        if (!order) continue;
+        const rank = p => {
+          const i = order.findIndex(x => x === p.id || p.title.includes(x));
+          return i < 0 ? order.length : i;
+        };
+        node.packs.sort((a,b) => rank(a) - rank(b));
+      }
+    }
+  }
   let searchQ = '';
   function courses() {
     const body = U.$('#learnBody');
@@ -571,16 +610,17 @@ const LEARN_UI = (() => {
     if (subjF !== 'all' && !subs.includes(subjF)) subjF = 'all';
     const kw = searchQ.trim().toLowerCase();
     const list = packs.filter(p => C.SUBJECTS[p.subject] && (subjF === 'all' || p.subject === subjF) &&
-      (!kw || [p.title, p.desc, p.unit, ...pathOf(p), ...p.lessons.map(l => l.title)].join(' ').toLowerCase().includes(kw)));
+      (!kw || [p.title, p.desc, p.unit, ...pathOf(p), ...coursePath(p), ...p.lessons.map(l => l.title)].join(' ').toLowerCase().includes(kw)));
     // 建立樹：科目 → path 各層 → 單元
     const tree = [];
     list.forEach(p => {
       let sNode = tree.find(n => n.s === p.subject); if (!sNode) tree.push(sNode = { s: p.subject, kids: [], packs: [] });
-      const pth = pathOf(p), nm = C.SUBJECTS[p.subject].name;
+      const pth = coursePath(p), nm = C.SUBJECTS[p.subject].name;
       let node = sNode; (pth[0] === nm || pth[0] === p.subject ? pth.slice(1) : pth).forEach(name => { let k = node.kids.find(x => x.name === name); if (!k) node.kids.push(k = { name, kids: [], packs: [] }); node = k; });
       node.packs.push(p);
     });
     sortLabBranches(tree);
+    sortCourseGroups(tree);
     const stat = node => { let d = 0, t = 0; const walk = n => { n.packs.forEach(p => { const pr = packProgress(p); d += pr.done; t += pr.total; }); n.kids.forEach(walk); }; walk(node); return { d, t }; };
     const packCard = p => {
       const pr = packProgress(p), best = p.lessons.reduce((a, l) => a + ((D.les[lkey(p, l)] || {}).best || 0), 0);
@@ -623,7 +663,7 @@ const LEARN_UI = (() => {
     const S = C.SUBJECTS[p.subject];
     const qids = packQids(p);
     scr().innerHTML = `<div class="panel learn">
-      <div class="row"><button class="px-btn small" id="lBack">← 課程列表</button><span class="grow"></span><span class="tag" style="border-color:${S.color}">${U.esc(S.name)}・${pathOf(p).map(U.esc).join(' › ')}</span><span class="tag">${LEVEL[p.level || 2]}</span></div>
+      <div class="row"><button class="px-btn small" id="lBack">← 課程列表</button><span class="grow"></span><span class="tag" style="border-color:${S.color}">${U.esc(S.name)}・${coursePath(p).map(U.esc).join(' › ')}</span><span class="tag">${LEVEL[p.level || 2]}</span></div>
       <h2 class="mt">${U.esc(p.title)}</h2>
       ${p.desc ? `<p>${U.esc(p.desc)}</p>` : ''}
       ${p.source ? `<p class="dim small-t">資料來源：${U.esc(p.source)}</p>` : ''}
