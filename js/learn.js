@@ -1354,6 +1354,9 @@ const LEARN_UI = (() => {
           el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter') go(e); };
         });
         ready('開始 ▶');
+      } else if (s.type === 'card' && Array.isArray(s.focus?.pairs)) {
+        body.innerHTML = head + `<h3>${U.esc(s.title)}</h3>` + focusCard(s);
+        ready();
       } else if (s.type === 'card') {
         const atlasLesson = l.id === 'review' && (p.path || []).includes('實驗課（依老師講義）') && s.title.startsWith('總圖｜')
           ? p.lessons.find(x => x.id !== 'review' && x.title === s.title.slice(3)) : null;
@@ -1464,6 +1467,23 @@ const LEARN_UI = (() => {
             body._key = e => box._key ? box._key(e) : false;
           }
         }
+      } else if (s.type === 'recap' && s.recallPairs?.length) {
+        const drawPairs = page => {
+          const pages = Math.ceil(s.recallPairs.length / 6);
+          const items = s.recallPairs.slice(page * 6, page * 6 + 6);
+          body.innerHTML = head + `<h3>${U.esc(s.title || '考前 2 分鐘速記')}</h3><section class="focus-card">
+            ${items.map(([a,b]) => `<button type="button" class="focus-pair" aria-expanded="false"><span>${U.esc(a)}</span><i>→</i><b>點我看答案</b></button>`).join('')}
+            <div class="row" style="justify-content:space-between"><button class="px-btn small" data-prev ${page ? '' : 'disabled'}>上一頁</button>${page+1} / ${pages}<button class="px-btn small" data-more ${page+1 < pages ? '' : 'disabled'}>下一頁</button></div></section>`;
+          U.$$('.focus-pair',body).forEach((btn,i) => btn.onclick = () => {
+            const reveal = btn.getAttribute('aria-expanded') === 'false';
+            btn.setAttribute('aria-expanded', String(reveal));
+            btn.querySelector('b').textContent = reveal ? items[i][1] : '點我看答案';
+          });
+          body.querySelector('[data-prev]').onclick = () => drawPairs(page-1);
+          body.querySelector('[data-more]').onclick = () => drawPairs(page+1);
+        };
+        drawPairs(0);
+        ready('完成本課 ✔');
       } else if (s.type === 'recap') {
         body.innerHTML = head + `<h3>本課重點</h3><ol class="lp-recap">${s.points.map(x => `<li>${inl(x)}</li>`).join('')}</ol>` +
           ((s.flash || []).length ? `<div class="lp-flashes">${s.flash.map(f => `<div class="flash" tabindex="0"><div class="f-front">${inl(f.front)}</div><div class="f-back">${inl(f.back)}</div></div>`).join('')}</div><p class="dim small-t center">點卡片翻面。本課的記憶卡會放進「複習」，明天開始提醒你。</p>` : '') +
@@ -2359,6 +2379,13 @@ const LEARN_UI = (() => {
   }
   /* 概念卡的「國考重點」與「示範」：兩者都是選填，寫在同一張卡裡，學習時與筆記頁都會顯示 */
   // 卡片內文：body 裡單獨一行 [[img]] 時，圖片放在那個位置（先讀一句話再看圖）；沒有就照舊放最上面
+  function focusCard(s) {
+    const f = s.focus;
+    const pairs = f.pairs.map(([a,b]) => `<div class="focus-pair"><span>${U.esc(a)}</span><i>→</i><b>${U.esc(b)}</b></div>`).join('');
+    const picture = f.image && s.img ? imgsHTML(s.img) : '';
+    const detail = picture ? md(String(s.body).replace('[[img]]','')) + (s.img_source ? `<p>${U.esc(s.img_source)}</p>` : '') : cardBody(s);
+    return `<section class="focus-card">${picture}${pairs}<div class="focus-memory">🧠 ${U.esc(f.memory)}</div><div class="focus-trap">別搞混　${U.esc(f.trap)}</div><details><summary>為什麼／老師原話／出處</summary>${detail}</details></section>`;
+  }
   function cardBody(s) {
     const pics = imgsHTML(s.img, s.img_source || s.source), parts = String(s.body || '').split(/^[ \t]*\[\[img\]\][ \t]*$/m);
     return parts.length > 1 ? md(parts[0]) + pics + md(parts.slice(1).join('\n')) : pics + md(s.body);

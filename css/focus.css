@@ -1,0 +1,17 @@
+/* 考前配對頁只套用於有 focus 資料的卡片 */
+.focus-card { line-height:1.5; }
+.focus-pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:5px; padding:9px 7px; margin:5px 0; color:#95e7ff; background:#17243b; border-left:4px solid #6bd4ec; }
+.focus-pair i { font-style:normal; color:#fff; }
+.focus-pair b { color:#ffdc77; text-align:center; }
+.focus-memory { margin-top:12px; padding:6px 8px; background:#263e37; color:#b9f7cd; }
+.focus-trap { margin:6px 0 10px; padding:5px 8px; background:#412734; color:#ffc2c7; }
+.focus-card summary { cursor:pointer; padding:7px 0; border-top:1px solid currentColor; }
+.focus-card .lp-img { width:100%; max-height:200px; object-fit:contain; }
+.focus-card details .lp-img { max-height:50vh; }
+html.read-light .focus-pair { background:#e1edf4; border-color:#26769a; color:#145675; }
+html.read-light .focus-pair b { color:#843c00; }
+html.read-light .focus-pair i { color:#432d1b; }
+html.read-light .focus-memory { background:#def0df; color:#155737; }
+html.read-light .focus-trap { background:#fae3df; color:#892737; }
+button.focus-pair { font:inherit; width:100%; border:0; border-left:4px solid #6bd4ec; cursor:pointer; text-align:left; }
+button.focus-pair[aria-expanded=false] b { color:inherit; opacity:.85; font-weight:normal; }
