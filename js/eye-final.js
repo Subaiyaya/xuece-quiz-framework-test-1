@@ -109,7 +109,9 @@ window.EyeFinal = (() => {
       "eye115-retina-110-35",
       "eye115-retina-111-231",
       "eye115-retina-113-35",
-      "eye-moex-115-109-30"
+      "eye-moex-115-109-30",
+      "eye115-retina-106-227",
+      "eye115-retina-106-326"
     ],
     "黃斑、視盤與視野": [
       "s114-eye-ans-exam106-u10-q0027",
@@ -128,7 +130,8 @@ window.EyeFinal = (() => {
       "eyelab-exam-nerve-106-11",
       "eyelab-exam-nerve-106-103",
       "eye-moex-115-109-19",
-      "eye-moex-115-109-28"
+      "eye-moex-115-109-28",
+      "eye115-retina-109-325"
     ],
     "視網膜電生理": [
       "s114-eye-ans-exam107-u12-q0077",
@@ -143,7 +146,8 @@ window.EyeFinal = (() => {
       "eye115-retina-108-133",
       "eye115-retina-111-28",
       "eye115-retina-113-219",
-      "eye-moex-115-109-29"
+      "eye-moex-115-109-29",
+      "eye115-retina-107-323"
     ],
     "剝離、裂孔與病變": [
       "s114-eye-ans-exam106-u10-q0016",
@@ -165,7 +169,8 @@ window.EyeFinal = (() => {
       "eye115-retina-109-235",
       "eye115-retina-109-332",
       "eye115-retina-110-234",
-      "eye115-retina-114-234"
+      "eye115-retina-114-234",
+      "eye-quiz-blood-supply-29"
     ]
   },
   "神經支配與眼生理（一）": {
@@ -194,7 +199,14 @@ window.EyeFinal = (() => {
       "eyelab-s115b-orbit-exam-106-102",
       "eyelab-s115b-orbit-exam-106-112",
       "eyelab-s115b-orbit-exam-109-22",
-      "eyelab-s115b-orbit-exam-113-7"
+      "eyelab-s115b-orbit-exam-113-7",
+      "eye-anat-orbit-49",
+      "eye-anat-orbit-50",
+      "eye-anat-orbit-54",
+      "eye-anat-orbit-55",
+      "eye-anat-orbit-57",
+      "eye-anat-orbit-58",
+      "eyelab-exam-muscle-106-110"
     ],
     "腦幹、神經核與海綿竇": [
       "ans-pathways-q-19",
@@ -205,7 +217,9 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-clinical-106-111",
       "eye115-exam-ans-clinical-108-20",
       "eye115-exam-ans-clinical-110-32",
-      "eye-moex-115-109-21"
+      "eye-moex-115-109-21",
+      "ans-clinical-q-6",
+      "ans-clinical-q-7"
     ],
     "眼外肌與神經分工": [
       "ans-pathways-q-10",
@@ -226,7 +240,8 @@ window.EyeFinal = (() => {
       "eyelab-exam-muscle-106-313",
       "eyelab-exam-muscle-111-214",
       "eyelab-s115b-eom-exam-110-20",
-      "eye-moex-115-109-32"
+      "eye-moex-115-109-32",
+      "eyelab-exam-muscle-113-10"
     ],
     "眼瞼與睜閉眼": [
       "eye115-exam-ans-pathways-107-105",
@@ -237,7 +252,8 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-pathways-111-204",
       "eye115-exam-ans-clinical-111-26",
       "eye115-innervation-108-303",
-      "eyelab-exam-muscle-108-27"
+      "eyelab-exam-muscle-108-27",
+      "ans-pathways-q-22"
     ]
   },
   "神經支配與眼生理（二）": {
@@ -272,8 +288,12 @@ window.EyeFinal = (() => {
       "eyelab-exam-nerve-106-15",
       "eyelab-exam-nerve-109-312",
       "eyelab-exam-nerve-113-212",
-      "eyelab-exam-nerve-114-15",
-      "eye-moex-115-109-18"
+      "eye-moex-115-109-18",
+      "eye115-retina-108-103",
+      "eye-anat-visual-path-25",
+      "eye-anat-visual-path-30",
+      "eye-anat-visual-path-31",
+      "eye-anat-visual-path-34"
     ],
     "動眼、滑車與外旋神經": [
       "ans-clinical-q-11",
@@ -314,7 +334,9 @@ window.EyeFinal = (() => {
       "innervation-2-q-23",
       "eye115-innervation-106-226",
       "optom2-exam-u8-111-43",
-      "eye-moex-115-109-33"
+      "eye-moex-115-109-33",
+      "eye115-exam-ans-clinical-107-134",
+      "eyelab-exam-muscle-108-216"
     ],
     "眼球運動與共軛肌": [
       "eye115-exam-ans-clinical-112-30",
@@ -337,7 +359,10 @@ window.EyeFinal = (() => {
       "eyelab-exam-muscle-112-215",
       "eyelab-exam-muscle-113-214",
       "eyelab-exam-muscle-114-19",
-      "eye-moex-115-109-22"
+      "eye-moex-115-109-22",
+      "eyelab-exam-muscle-108-121",
+      "eyelab-exam-muscle-109-214",
+      "eyelab-exam-muscle-113-21"
     ],
     "三叉神經與角膜感覺": [
       "ans-trigeminal-q-1",
@@ -412,7 +437,8 @@ window.EyeFinal = (() => {
       "cornea-disease-q-12",
       "eye115-exam-cornea-layers-108-205",
       "eye115-exam-cornea-supply-107-206",
-      "eye-moex-115-109-35"
+      "eye-moex-115-109-35",
+      "cornea-layers-q-34"
     ],
     "感染、浸潤與潰瘍": [
       "cornea-layers-q-23",
@@ -424,7 +450,8 @@ window.EyeFinal = (() => {
       "cornea-disease-q-14",
       "cornea-disease-q-15",
       "cornea-disease-q-16",
-      "cornea-disease-q-17"
+      "cornea-disease-q-17",
+      "cornea-layers-q-10"
     ],
     "疼痛、糜爛與暴露": [
       "cornea-layers-q-31",
@@ -472,7 +499,8 @@ window.EyeFinal = (() => {
       "eye115-exam-ans-reflex-111-209",
       "physopt-s115b-u9-109-139",
       "physopt-s115b-u9-111-38",
-      "s114-optometry-exam109-u09-opt-q0269"
+      "s114-optometry-exam109-u09-opt-q0269",
+      "ans-reflex-q-10"
     ],
     "白內障與術後變化": [
       "eye115-lens-106-232",
@@ -501,7 +529,9 @@ window.EyeFinal = (() => {
     "懸韌帶與水晶體異位": [
       "eye115-lens-108-344",
       "eye115-lens-110-227",
-      "eye115-lens-111-227"
+      "eye115-lens-111-227",
+      "eye115-aqueous-108-ts-309",
+      "eye115-lens-113-2"
     ],
     "玻璃體構造與附著": [
       "eye115-lens-106-135",
@@ -606,7 +636,24 @@ window.EyeFinal = (() => {
   "cornea-disease-q-18": "自編",
   "cornea-disease-q-20": "自編",
   "cornea-disease-q-21": "自編",
-  "cornea-disease-q-22": "自編"
+  "cornea-disease-q-22": "自編",
+  "eye-quiz-blood-supply-29": "講義／課堂",
+  "eye-anat-orbit-49": "自編",
+  "eye-anat-orbit-50": "自編",
+  "eye-anat-orbit-54": "自編",
+  "eye-anat-orbit-55": "自編",
+  "eye-anat-orbit-57": "自編",
+  "eye-anat-orbit-58": "自編",
+  "ans-clinical-q-6": "自編",
+  "ans-clinical-q-7": "自編",
+  "ans-pathways-q-22": "自編",
+  "eye-anat-visual-path-25": "自編",
+  "eye-anat-visual-path-30": "自編",
+  "eye-anat-visual-path-31": "自編",
+  "eye-anat-visual-path-34": "自編",
+  "cornea-layers-q-34": "自編",
+  "cornea-layers-q-10": "自編",
+  "ans-reflex-q-10": "自編"
 };
   const scopes = new Map();
   const key = (unit = '', topic = '') => 'eye-final/' + unit + '/' + topic;
