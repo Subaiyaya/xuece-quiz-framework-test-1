@@ -701,12 +701,7 @@ window.EyeFinal = (() => {
   const shelves = [...books.values()].sort((a,b) => (a.year || 999) - (b.year || 999));
   const hasBooks = selected => selected?.some(id => books.has(id));
   const scope = exams => scopes.get(exams?.[0]);
-  function mount(state, update) {
-    const rows = ['#fsj', '#fy'].map(id => U.$(id).closest('.frow'));
-    const box = U.h(`<section class="mb"><button class="px-btn gold" aria-expanded="false" id="eye-final">眼解剖生理學期末考</button><div class="mt" style="border-left:3px solid #ecc359;padding-left:10px" hidden></div></section>`);
-    U.$('#bankFilters, #fsj').closest('.panel').querySelector('h2').after(box);
-    const [toggle, menu] = box.children;
-    let previous;
+  function render(menu, state, update) {
     function select(unit = '', topic = '') {
       state.exams = [key(unit, topic)];
       state.years = [];
@@ -721,19 +716,8 @@ window.EyeFinal = (() => {
       const b = e.target.closest('[data-unit]');
       if (b) select(b.dataset.unit, b.dataset.topic);
     };
-    toggle.onclick = () => {
-      const opening = menu.hidden;
-      menu.hidden = !opening;
-      toggle.setAttribute('aria-expanded', String(opening));
-      rows.forEach(row => row.style.display = opening ? 'none' : '');
-      if (opening) {
-        previous = { subjects: state.subjects, exams: state.exams, years: state.years };
-        select();
-      } else {
-        Object.assign(state, previous);
-        update();
-      }
-    };
+    select();
   }
-  return { mount, scope, sources, books, bookOf, shelves, hasBooks, unitNames: Object.keys(units) };
+  return { render, subject: 'eye_ans', title: '眼解剖生理學期末考', folder: '⭐ 眼解剖期末考',
+    scope, sources, books, bookOf, shelves, hasBooks, unitNames: Object.keys(units) };
 })();

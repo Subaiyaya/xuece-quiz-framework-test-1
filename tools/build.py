@@ -1153,6 +1153,37 @@ def build_patterns(QB):
     return qmap, names, bad
 
 
+def validate_final_refs(qb):
+    """兩份期末樹可共用原題，同一棵樹內不可重複計數。"""
+    questions = {q['id']: q for q in qb['questions']}
+    opt_in = {e['id'] for e in qb['exams'] if e.get('optIn')}
+    for name in ('eye', 'optom'):
+        path = os.path.join(ROOT, 'js', name + '-final.js')
+        with open(path, encoding='utf-8') as fp:
+            units, _ = json.JSONDecoder().raw_decode(fp.read().split('const units = ', 1)[1])
+        seen = set()
+        counts = []
+        for unit, topics in units.items():
+            before = len(seen)
+            for topic, ids in topics.items():
+                for qid in ids:
+                    if qid not in questions or qid in seen:
+                        raise ValueError(f'{name}/{unit}/{topic} 原題不存在或重複：{qid}')
+                    if name == 'optom' and (questions[qid]['exam'] in opt_in) != (unit == '疑義區'):
+                        raise ValueError(f'視光疑義題分區錯誤：{qid}')
+                    seen.add(qid)
+            counts.append(len(seen) - before)
+        if name == 'eye' and len(seen) != 476:
+            raise ValueError('眼解剖期末題數異常')
+        if name == 'optom' and list(units) != [
+                '05 散光', '06 色覺', '07 遮蓋', '08 眼動', '09 特殊檢測',
+                '視野回顧／延伸精選', '另選補充', '疑義區']:
+            raise ValueError('視光期末分區順序異常')
+        if name == 'optom' and counts != [34, 21, 39, 30, 16, 35, 1, 2]:
+            raise ValueError(f'視光期末分區題數異常：{counts}')
+        print(f'{name} 期末原題引用驗證通過：{len(seen)}')
+
+
 def main():
     global BUNDLE
     args = set(sys.argv[1:])
@@ -1163,6 +1194,7 @@ def main():
             pj['subjects'].append({k: sj[k] for k in ('id', 'name', 'theme', 'desc', 'color', 'region', 'words') if sj.get(k)})
     print()
     QB, b1 = build_bank(pj, args)
+    validate_final_refs(QB)
     QB['patterns'], QB['patternNames'], b4 = build_patterns(QB)
     b1 = b1 or b4
     LEARN, b2 = build_learn(pj, QB, args)
