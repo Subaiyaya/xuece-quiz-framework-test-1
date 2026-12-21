@@ -10,6 +10,18 @@
     b.type = 'button'; b.onclick = fn;
     return b;
   };
+  function shuffled(slides, previous) {
+    const deck = slides.slice();
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    if (deck.length > 1 && deck[0] === previous) {
+      const j = 1 + Math.floor(Math.random() * (deck.length - 1));
+      [deck[0], deck[j]] = [deck[j], deck[0]];
+    }
+    return deck;
+  }
   customElements.define('remote-lesson', class extends HTMLElement {
     #root = this.attachShadow({mode:'closed'});
     #request; #release; #timer; #blocked = false;
@@ -84,6 +96,7 @@
       const {signal} = this.#request;
       const urls = new Set();
       const queue = new Map();
+      const started = new WeakSet();
       let active = 0;
       // 每張圖以固定位置等候解碼，移出預讀區的未開始工作直接取消。
       const pump = () => {
@@ -91,6 +104,7 @@
           const [slot, slide] = queue.entries().next().value;
           queue.delete(slot);
           observer?.unobserve(slot);
+          started.add(slot);
           active++;
           this.loadImage(slot, slide, signal, urls).catch(() => {
             if (!signal.aborted) this.clear();
@@ -100,7 +114,7 @@
       const items = new WeakMap();
       const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
         for (const {target,isIntersecting} of entries) {
-          if (isIntersecting) queue.set(target, items.get(target));
+          if (isIntersecting && target.isConnected && !started.has(target)) queue.set(target, items.get(target));
           else queue.delete(target);
         }
         pump();
@@ -123,8 +137,27 @@
       };
       syncMode();
       exit.className = mode.className = 'px-btn small';
-      head.append(exit,title,mode);
-      page.append(head);
+      const action = (text, fn) => {
+        const b = button(text, fn);
+        b.className = 'px-btn';
+        b.style.cssText = 'min-height:48px;min-width:0;white-space:normal;padding:8px';
+        return b;
+      };
+      const toggle = action('🎲 隨機出圖', () => {
+        if (deck) browse();
+        else next();
+      });
+      head.style.flexWrap = 'wrap';
+      toggle.style.flexBasis = '100%';
+      toggle.style.order = '6';
+      head.append(exit,title,toggle,mode);
+      const full = el('div');
+      const slots = new Map();
+      const observe = slot => {
+        if (started.has(slot)) return;
+        if (observer) observer.observe(slot);
+        else queue.set(slot,items.get(slot));
+      };
       for (const slide of lesson.slides) {
         const section = el('section'); section.className = 'lp-body t-card';
         const strip = el('div'); strip.className = 'lp-type-row';
@@ -147,14 +180,73 @@
           row.append(el('b',label.no),info); rows.append(row);
         }
         section.append(rows);
-        page.append(section);
+        full.append(section);
         items.set(slot,slide);
-        if (observer) observer.observe(slot);
-        else queue.set(slot,slide);
+        slots.set(slide,{slot,rows});
       }
       const home = button('回到頁首 ↑', () => window.scrollTo(0,0));
       home.className = 'px-btn small mt';
-      page.append(home);
+      full.append(home);
+      let deck, current, position;
+      const resetView = () => {
+        observer?.disconnect();
+        queue.clear();
+        if (current) {
+          const {slot,rows} = slots.get(current);
+          rows.before(slot);
+          slot.removeAttribute('data-quiz');
+          if (slot.firstChild instanceof HTMLImageElement) slot.firstChild.alt = current.title;
+        }
+        window.scrollTo(0,0);
+      };
+      const browse = () => {
+        resetView();
+        deck = current = null;
+        toggle.textContent = '🎲 隨機出圖';
+        page.replaceChildren(head,full);
+        for (const {slot} of slots.values()) observe(slot);
+        pump();
+      };
+      const next = () => {
+        resetView();
+        if (!deck || position === deck.length) {
+          deck = shuffled(lesson.slides,current);
+          position = 0;
+        }
+        current = deck[position++];
+        toggle.textContent = '📋 返回整頁瀏覽';
+        const section = el('section'); section.className = 'lp-body t-card';
+        const progress = el('div', '第 ' + position + ' / ' + deck.length + ' 張');
+        progress.setAttribute('aria-live','polite');
+        const {slot} = slots.get(current);
+        slot.dataset.quiz = '';
+        if (slot.firstChild instanceof HTMLImageElement) slot.firstChild.alt = '抽考圖片';
+        const rows = el('div'); rows.className = 'lp-steps';
+        const render = visible => {
+          reveal.textContent = visible ? '🙈 隱藏答案' : '👀 看答案';
+          reveal.setAttribute('aria-expanded',String(visible));
+          rows.replaceChildren();
+          for (const label of current.labels) {
+            const row = el('div'); row.className = 'lp-step';
+            row.append(el('b',label.no));
+            if (visible) {
+              const info = el('div');
+              info.append(el('strong',label.zh),el('div',label.en));
+              row.append(info);
+            }
+            rows.append(row);
+          }
+        };
+        const controls = el('div');
+        controls.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px';
+        const reveal = action('', () => render(reveal.getAttribute('aria-expanded') !== 'true'));
+        controls.append(reveal,action('🎲 下一張',next));
+        render(false);
+        section.append(progress,slot,rows,controls);
+        page.replaceChildren(head,section);
+        observe(slot);
+        pump();
+      };
       this.#release = () => {
         observer?.disconnect(); queue.clear();
         this.#root.querySelector('dialog')?.close();
@@ -166,8 +258,7 @@
       body.classList.remove('mt');
       card.hidden = true;
       this.#root.append(page);
-      window.scrollTo(0,0);
-      pump();
+      browse();
     }
     async loadImage(slot,slide,signal,urls) {
       const data = await CLOUD.readLesson('image',signal,slide.image);
@@ -177,7 +268,7 @@
       urls.add(url);
       img.className = 'lp-img';
       img.style.cssText = 'min-height:0;min-width:0;max-height:100%;margin:0;object-fit:contain';
-      img.src = url; img.alt = slide.title; img.title = '點圖放大'; img.tabIndex = 0;
+      img.src = url; img.title = '點圖放大'; img.tabIndex = 0;
       img.setAttribute('role','button');
       await img.decode();
       if (signal.aborted) return;
@@ -189,7 +280,7 @@
         const close = button('✕', () => box.close());
         close.className = 'px-btn small img-zoom-x'; close.setAttribute('aria-label','關閉');
         const stage = el('div'); stage.className = 'img-zoom-in';
-        const large = el('img'); large.src = url; large.alt = slide.title;
+        const large = el('img'); large.src = url; large.alt = img.alt;
         stage.append(large); box.append(close,stage);
         box.onclose = () => { box.remove(); img.focus({preventScroll:true}); };
         stage.onclick = () => box.close();
@@ -197,6 +288,8 @@
         box.showModal();
       };
       img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } };
+      if (slot.hasAttribute('data-quiz')) img.alt = '抽考圖片';
+      else img.alt = slide.title;
       slot.replaceChildren(img);
     }
   });
