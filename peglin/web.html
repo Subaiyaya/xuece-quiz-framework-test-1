@@ -25,9 +25,9 @@ progress { width: min(240px, 70vw); height: 6px; accent-color: #8fbd68; }
 </main>
 <script>
 (() => {
-  const DEFAULT_BASE = 'https://yc0935019269cloud-create.github.io/peglinnnnnnn/';
+  const DEFAULT_BASE = 'https://subaiyaya.github.io/peglinnnnnnn/';
   // 只接受自己的 GitHub Pages 與本機測試伺服器（避免網址參數被拿來載入別人的程式）
-  const ALLOW = /^(https:\/\/yc0935019269cloud-create\.github\.io\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/;
+  const ALLOW = /^(https:\/\/subaiyaya\.github\.io\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/;
   const qs = new URLSearchParams(location.search);
   let base = qs.get('base') || DEFAULT_BASE; if (!base.endsWith('/')) base += '/';
   const debug = qs.get('debug') === '1';

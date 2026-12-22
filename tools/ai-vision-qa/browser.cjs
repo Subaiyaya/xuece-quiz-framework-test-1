@@ -11,7 +11,7 @@ const ok = (name, cond, detail) => { out.checks.push({ name, ok: !!cond }); if (
     let failure = false, hosted = 0;
     page.on('pageerror', e => errors.push(String(e)));
     await page.route('http://127.0.0.1:18769/**', r => r.fulfill({ status: 200, body: '{"ok":false}' }));
-    await page.route('https://yc0935019269cloud-create.github.io/xuece-quiz-framework-test-1/**', r => {
+    await page.route('https://subaiyaya.github.io/xuece-quiz-framework-test-1/**', r => {
       hosted++;
       const rel = decodeURIComponent(new URL(r.request().url()).pathname.split('/xuece-quiz-framework-test-1/')[1]);
       r.fulfill({ path: path.join(ROOT, rel), headers: { 'Access-Control-Allow-Origin': '*' } });

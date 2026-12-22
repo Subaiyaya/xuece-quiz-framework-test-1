@@ -4,7 +4,7 @@
  * 絕對不要放 service_role／secret key。 */
 window.CLOUD_CFG = {
   // file:// 的圖片若受瀏覽器畫布限制，從同一份公開網站讀取；HTTP(S) 一律用目前頁面的圖片。
-  assets: 'https://yc0935019269cloud-create.github.io/xuece-quiz-framework-test-1/',
+  assets: 'https://subaiyaya.github.io/xuece-quiz-framework-test-1/',
   url: 'https://fsfjvflfmpoohgfdzfpm.supabase.co',
   key: 'sb_publishable_fvEvvLuZy_sQYozPN5IH0Q_e0pFps57',
 };

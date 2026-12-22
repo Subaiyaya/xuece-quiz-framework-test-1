@@ -44,7 +44,7 @@ const readSave = page => page.evaluate(() => new Promise(res => { const r = inde
   const device = async name => {
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 800 } });
     await ctx.route(/supabase\.co\//, mockSupabase);
-    await ctx.route(/yc0935019269cloud-create\.github\.io\/peglinnnnnnn\//, r => r.abort());   // 不載入真的遊戲
+    await ctx.route(/subaiyaya\.github\.io\/peglinnnnnnn\//, r => r.abort());   // 不載入真的遊戲
     const page = await ctx.newPage(); page.on('pageerror', e => report.issues.push(name + ' pageerror: ' + e));
     await page.goto(BASE + '/index.html'); await page.waitForFunction(() => typeof PEGLIN !== 'undefined' && typeof CLOUD !== 'undefined');
     await page.evaluate(() => { localStorage.setItem(SKEY('cloud'), JSON.stringify({ sess: { at: 'tok', rt: 'r', exp: 4e9, uid: 'u1', email: 'qa@example.com' }, rev: null })); VOL.set('muted', true); });

@@ -245,8 +245,8 @@ const PEGLIN = (() => {
   /* ======================================================================
    * 網頁版：peglin/web.html 載入 GitHub Pages 上的 WebGL 建置，題目在遊戲外層
    * ====================================================================== */
-  const WEB_DEFAULT = 'https://yc0935019269cloud-create.github.io/peglinnnnnnn/';
-  const WEB_ALLOW = /^(https:\/\/yc0935019269cloud-create\.github\.io\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/;   // 與 peglin/web.html 相同
+  const WEB_DEFAULT = 'https://subaiyaya.github.io/peglinnnnnnn/';
+  const WEB_ALLOW = /^(https:\/\/subaiyaya\.github\.io\/|https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/;   // 與 peglin/web.html 相同
   function webBase() { let b = String(readCfg('peglin-web', {}).base || '').trim(); if (b && !b.endsWith('/')) b += '/'; return b && WEB_ALLOW.test(b) ? b : WEB_DEFAULT; }
   // 外框頁跟著 index.html 的快取版本（js/peglin.js?v=N）
   const hostVer = () => ((document.querySelector('script[src*="js/peglin.js"]') || {}).src || '').match(/[?&]v=(\d+)/)?.[1] || '1';
@@ -761,7 +761,7 @@ const PEGLIN = (() => {
     const saveBase = v => { const c = readCfg('peglin-web', {}); c.base = v; localStorage.setItem(SKEY('peglin-web'), JSON.stringify(c)); webProbe = null; };
     U.$('#pgWebSave').onclick = () => {
       let v = U.$('#pgWebBase').value.trim(); if (v && !v.endsWith('/')) v += '/';
-      if (v && !WEB_ALLOW.test(v)) { U.toast('只接受 https://yc0935019269cloud-create.github.io/… 或本機 localhost'); return; }
+      if (v && !WEB_ALLOW.test(v)) { U.toast('只接受 https://subaiyaya.github.io/… 或本機 localhost'); return; }
       saveBase(v === WEB_DEFAULT ? '' : v); U.$('#pgWebBase').value = webBase(); gate();
     };
     U.$('#pgWebReset').onclick = () => { saveBase(''); U.$('#pgWebBase').value = webBase(); gate(); };
