@@ -269,6 +269,7 @@ window.OptomFinal = (() => {
         <div class="row" style="flex-wrap:wrap">${unitNames.slice(0, 6).map(chip).join('')}</div>
         <div class="mt small-t">${['核心','全精選'].includes(name) ? '<label><input type="checkbox" data-bonus ' + (add ? 'checked' : '') + '>另加霧視補充 1 題</label>' : chip(bonus)}
         ${chip(disputed)}</div><p class="dim small-t">疑義題另刷，講義推算與官方答案有差異。再按期末考可返回一般篩選。</p>`;
+      OptomMock.mount(menu);
       menu.onchange = e => { if (e.target.matches('[data-bonus]')) select(name, e.target.checked); };
       update();
     }

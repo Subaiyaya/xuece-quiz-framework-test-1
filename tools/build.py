@@ -1205,6 +1205,16 @@ def main():
     if '--check' not in args:
         os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
         write_js(os.path.join(ROOT, 'data', 'bank.js'), 'QB', QB)
+        # 獨立模考不加入 QB，避免改動一般題池與進度分母。
+        with open(os.path.join(ROOT, 'content', 'mock', 'optom2-mock25.json'), encoding='utf-8') as fp:
+            mock = json.load(fp)
+        rows = mock['questions']
+        if (mock['schema'] != 'xd-bank/1' or not mock['set']['optIn']
+                or [q['n'] for q in rows] != list(range(1, 26))
+                or any(q['type'] != 'single' or len(q['choices']) != 4 or len(set(q['choices'])) != 4
+                       or q['answer'] not in list('ABCD') or not q['explain'] for q in rows)):
+            raise ValueError('視光學二模考格式錯誤')
+        write_js(os.path.join(ROOT, 'data', 'optom2-mock25.js'), 'OptomMockBank', mock)
         write_js(os.path.join(ROOT, 'data', 'learn.js'), 'LEARN', LEARN)
         build_prompts()
     return 1 if (b1 or b2) else 0
