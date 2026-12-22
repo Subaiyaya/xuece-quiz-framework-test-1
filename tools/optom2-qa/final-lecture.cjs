@@ -36,9 +36,9 @@ async function run(browser,width,height,web){
  await page.reload();await page.waitForSelector('#screen .panel');
  await page.evaluate(()=>App.go('learn',{pack:'optom2-rescue'}));
  const play=i=>page.locator('[data-play="'+i+'"]');
- await page.locator('.lles-launch').first().waitFor();assert.equal(await page.locator('.lles-launch').count(),5);
+ await page.locator('.lles-launch').first().waitFor();assert.equal(await page.locator('.lles-launch').count(),6);
  assert.equal(await page.locator('.lles:not(.lles-launch)').count(),10);
- assert.match(await play(12).innerText(),/繼續/);assert.match(await play(10).innerText(),/重溫/);
+ assert.match(await play(13).innerText(),/繼續/);assert.match(await play(11).innerText(),/重溫/);
  await page.locator('.lles-launch').first().evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-62));await shot('00-list');
  const session=await ctx.newCDPSession(page);
  async function drag(n,fx,fy,tx,ty){
@@ -53,7 +53,7 @@ async function run(browser,width,height,web){
  }
  for(const u of [5,6,7,8,9]){
   console.log(width,height,web,u);
-  await click(play(u-5));
+  await click(play(u-4));
   const f=page.frameLocator('.launch-frame'),tab=f.locator('[role=tab]'),cards=f.locator('article');
   await tab.first().waitFor();
   assert.equal(await tab.first().getAttribute('aria-selected'),'true');
@@ -158,12 +158,12 @@ async function run(browser,width,height,web){
   if(u===7){await center(f.locator('details').nth(6));await shot('07-B')}
   if(u===9)assert.match(await f.locator('main').innerText(),/可略讀/);
   await click(f.locator('footer button'));await page.locator('.launch-frame').waitFor({state:'detached'});
-  assert.match(await page.locator('.lles-launch').nth(u-5).innerText(),/已看過/);
-  await click(play(u-5));await tab.last().waitFor();assert.equal(await tab.last().getAttribute('aria-selected'),'true');
+  assert.match(await page.locator('.lles-launch').nth(u-4).innerText(),/已看過/);
+  await click(play(u-4));await tab.last().waitFor();assert.equal(await tab.last().getAttribute('aria-selected'),'true');
   await tab.last().press('ArrowLeft');await cards.first().waitFor();await click(page.locator('.launch-x'));
   await page.locator('.launch-frame').waitFor({state:'detached'})
  }
- await click(play(12));assert.equal(await page.evaluate(()=>LEARN_UI.curPage().i),4);
+ await click(play(13));assert.equal(await page.evaluate(()=>LEARN_UI.curPage().i),4);
  console.log('主站外連（隔離）',[...external],errors);assert.deepEqual(errors,[]);
  await ctx.close()
 }

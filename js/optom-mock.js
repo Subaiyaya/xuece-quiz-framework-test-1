@@ -3,7 +3,7 @@ window.OptomMock = (() => {
   const { set, questions } = OptomMockBank;
   const letters = 'ABCD';
   function mount(menu) {
-    const key = SKEY(set.id);
+    const key = SKEY(set.id + '-final');
     let saved = JSON.parse(localStorage.getItem(key) || '{"wrong":[]}');
     const bar = U.h('<div class="row mt" style="flex-wrap:wrap"></div>');
     menu.append(bar);
@@ -67,7 +67,7 @@ window.OptomMock = (() => {
           if (color) p.style.color = color;
           main.append(p);
         }
-        line((review ? '錯題複習 ' : '') + (i+1) + ' / ' + list.length + '　原題 ' + q.n + (q.tags.length ? '　★ 雙模型必看' : ''), '#ffdb82');
+        line((review ? '錯題複習 ' : '') + (i+1) + ' / ' + list.length + '　原題 ' + q.n, '#ffdb82');
         line(q.stem);
         q.choices.forEach((text,j) => {
           const letter = letters[j];
@@ -82,7 +82,7 @@ window.OptomMock = (() => {
           b.style.width = '100%';
           b.style.marginBottom = '8px';
           b.disabled = done || !!answer;
-          b.style.opacity = '1';
+          b.style.filter = 'none';
           if (letter === answer) b.classList.add('gold');
         });
         const nav = U.h('<div class="row" style="flex-wrap:wrap"></div>');
@@ -96,6 +96,7 @@ window.OptomMock = (() => {
         if (done || answer) {
           line('你的答案 ' + (answer || '未答') + '　正解 ' + q.answer, answer === q.answer ? '#8cf2c4' : '#ffac99');
           q.explain.forEach(t => line(t));
+          line('B1 分類與目的｜B2 流程排序｜B3 階段與操作｜B4 改條件重推圖像｜B5 基準與數值｜B6 限制與對象｜B7 下一步｜B8 工具與名詞', '#b8bfd7');
           line(set.source, '#b8bfd7');
         }
         if (done && saved.wrong.length) button(main,'複習錯題',() => { dialog.close(); open(true); });
@@ -109,3 +110,13 @@ window.OptomMock = (() => {
   }
   return { mount };
 })();
+
+addEventListener('message', e => {
+  if (e.data?.type !== 'optom2-mock-open') return;
+  const frame = document.querySelector('.launch-frame[src="lab/optom2/z2h.html"]');
+  if (!frame || frame.contentWindow !== e.source || (location.protocol !== 'file:' && e.origin !== location.origin)) return;
+  document.querySelector('.launch-x').click();
+  const box = document.createElement('div');
+  OptomMock.mount(box);
+  box.querySelector('button').click();
+});

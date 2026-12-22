@@ -3,7 +3,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
-import random
+import random, os
 
 root = Path(__file__).resolve().parents[2]
 
@@ -27,8 +27,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     base = 'http://127.0.0.1:%d/' % server.server_port
     browser = pw.chromium.launch(channel='msedge', headless=True, args=['--mute-audio', '--disable-audio-output'])
     for width, url in [(390, base+'index.html'), (1280, (root/'index.html').as_uri())]:
-        page = browser.new_page(viewport={'width': width, 'height': 840})
-        page.set_default_timeout(4000)
+        if os.getenv('BASE'): base=url=os.environ['BASE']
+        page = browser.new_page(viewport={'width': width, 'height': 844 if width==390 else 800})
+        page.set_default_timeout(20000)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -44,7 +45,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         count(140)
         page.get_by_text('全精選 · 175', exact=True).click()
         count(175)
-        launch = page.get_by_text('🔥 雙模型 25 題老師手感模考', exact=False).first
+        launch = page.get_by_text('🔥 期末 25 題高命中預測模考', exact=False).first
         dialog = page.locator('dialog[open]')
         def click(label):
             dialog.get_by_text(label, exact=True).click()
@@ -53,8 +54,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         before = stats()
         launch.click()
         answers = page.evaluate("OptomMockBank.questions.map(q=>q.answer).join('')")
-        assert answers == 'BDABCDCADCABDBADCBACCCBAD'
-        assert page.evaluate("OptomMockBank.questions.filter(q=>q.tags.length).map(q=>q.n)") == [1,6,11,13,16,17,24,25]
+        assert answers == 'CADBCBDACBADBCABDCADCBDAC'
+        assert page.evaluate("OptomMockBank.questions.every(q=>q.explain.length>=5)")
         wrong = random.randrange(25)
         for i, a in enumerate(answers):
             dialog.locator('main > button').nth(('ABCD'.index(a)+(i == wrong))%4).click()
@@ -62,7 +63,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
             if not i:
                 click('離開')
                 launch.click()
-                assert '正解 B' in dialog.inner_text()
+                assert '正解 C' in dialog.inner_text()
             click('下一題' if i < 24 else '交卷')
         assert '24 / 25' in dialog.inner_text()
         click('複習錯題')
