@@ -1,0 +1,388 @@
+{
+  "at": "2026-12-23T07:02:40.640Z",
+  "checks": [
+    {
+      "name": "1280x800 core1 舊存檔：金幣 0、魂晶 137、作答與錯題不變",
+      "pass": true,
+      "details": {
+        "gold": 0,
+        "gems": 137,
+        "top": 137,
+        "disk": {
+          "gold": 0,
+          "gems": 137
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 舊存檔：金幣 0、魂晶 137、作答與錯題不變",
+      "pass": true,
+      "details": {
+        "gold": 0,
+        "gems": 137,
+        "top": 137,
+        "disk": {
+          "gold": 0,
+          "gems": 137
+        }
+      }
+    },
+    {
+      "name": "1280x800 core1 0 金幣：四顆按鈕都禁用",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 0 金幣：四顆按鈕都禁用",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 開場就撤退：起始金幣不入帳",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 開場就撤退：起始金幣不入帳",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 結算入帳 253（扣掉起始 20）並寫入存檔",
+      "pass": true,
+      "details": {
+        "gold": 253,
+        "gems": 137,
+        "top": 137,
+        "disk": {
+          "gold": 253,
+          "gems": 137
+        }
+      }
+    },
+    {
+      "name": "1280x800 core1 結算後單場存檔已清除",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 同一場重複清檔不會重複入帳",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 結算入帳 253（扣掉起始 20）並寫入存檔",
+      "pass": true,
+      "details": {
+        "gold": 253,
+        "gems": 137,
+        "top": 137,
+        "disk": {
+          "gold": 253,
+          "gems": 137
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 結算後單場存檔已清除",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 同一場重複清檔不會重複入帳",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 結算面板：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 390,
+        "cw": 390,
+        "out": 0
+      }
+    },
+    {
+      "name": "1280x800 core1 結算面板：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 1280,
+        "cw": 1280,
+        "out": 0
+      }
+    },
+    {
+      "name": "1280x800 core1 預設全部：預覽 253→3、+25",
+      "pass": true,
+      "details": "遠征結束時沒花完的金幣會存在這裡。匯率 10 金幣 ＝ 1 魂晶\n\n換 1 顆\n換 5 顆\n全部 25 顆\n金幣\n253 → 3\n魂晶\n137 → 162\n\n不足 10 的零頭會留著，下次再換。\n\n用 250 金幣換 25 顆魂晶"
+    },
+    {
+      "name": "390x844 core0 預設全部：預覽 253→3、+25",
+      "pass": true,
+      "details": "遠征結束時沒花完的金幣會存在這裡。匯率 10 金幣 ＝ 1 魂晶\n\n換 1 顆\n換 5 顆\n全部 25 顆\n金幣\n253 → 3\n魂晶\n137 → 162\n\n不足 10 的零頭會留著，下次再換。\n\n用 250 金幣換 25 顆魂晶"
+    },
+    {
+      "name": "1280x800 core1 換 1 顆預覽 253→243",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 兌換視窗：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 1280,
+        "cw": 1280,
+        "out": 0
+      }
+    },
+    {
+      "name": "390x844 core0 換 1 顆預覽 253→243",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 兌換視窗：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 390,
+        "cw": 390,
+        "out": 0
+      }
+    },
+    {
+      "name": "1280x800 core1 同步連點 20 下只換 1 顆",
+      "pass": true,
+      "details": {
+        "gold": 243,
+        "gems": 138,
+        "top": 138,
+        "disk": {
+          "gold": 243,
+          "gems": 138
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 同步連點 20 下只換 1 顆",
+      "pass": true,
+      "details": {
+        "gold": 243,
+        "gems": 138,
+        "top": 138,
+        "disk": {
+          "gold": 243,
+          "gems": 138
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 換 5 顆：剩 193 金幣",
+      "pass": true,
+      "details": {
+        "gold": 193,
+        "gems": 143,
+        "top": 143,
+        "disk": {
+          "gold": 193,
+          "gems": 143
+        }
+      }
+    },
+    {
+      "name": "1280x800 core1 換 5 顆：剩 193 金幣",
+      "pass": true,
+      "details": {
+        "gold": 193,
+        "gems": 143,
+        "top": 143,
+        "disk": {
+          "gold": 193,
+          "gems": 143
+        }
+      }
+    },
+    {
+      "name": "1280x800 core1 全部兌換：剩 3 零頭、+19 顆、寫入存檔",
+      "pass": true,
+      "details": {
+        "gold": 3,
+        "gems": 162,
+        "top": 162,
+        "disk": {
+          "gold": 3,
+          "gems": 162
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 全部兌換：剩 3 零頭、+19 顆、寫入存檔",
+      "pass": true,
+      "details": {
+        "gold": 3,
+        "gems": 162,
+        "top": 162,
+        "disk": {
+          "gold": 3,
+          "gems": 162
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 不足 10：按鈕全禁用並提示",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 不足 10：按鈕全禁用並提示",
+      "pass": true
+    },
+    {
+      "name": "390x844 core0 營地：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 390,
+        "cw": 390,
+        "out": 0
+      }
+    },
+    {
+      "name": "390x844 core0 營地顯示剩餘金幣",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 營地：無水平溢出",
+      "pass": true,
+      "details": {
+        "sw": 1280,
+        "cw": 1280,
+        "out": 0
+      }
+    },
+    {
+      "name": "1280x800 core1 營地顯示剩餘金幣",
+      "pass": true
+    },
+    {
+      "name": "1280x800 core1 重整後金幣、魂晶、作答與錯題都在",
+      "pass": true,
+      "details": {
+        "gold": 3,
+        "gems": 162,
+        "top": 162,
+        "disk": {
+          "gold": 3,
+          "gems": 162
+        }
+      }
+    },
+    {
+      "name": "1280x800 core1 零 JS 錯誤",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "390x844 core0 重整後金幣、魂晶、作答與錯題都在",
+      "pass": true,
+      "details": {
+        "gold": 3,
+        "gems": 162,
+        "top": 162,
+        "disk": {
+          "gold": 3,
+          "gems": 162
+        }
+      }
+    },
+    {
+      "name": "390x844 core0 非法數量與超額一律拒絕",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 存檔寫不進去時整筆還原",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 別的分頁先花掉時以最新餘額為準",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 損壞的金幣欄位當 0",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 小數金幣取整，不產生浮點餘額",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 匯出／匯入保留金幣",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 舊備份沒有金幣欄位可匯入",
+      "pass": true,
+      "details": {
+        "bad": true,
+        "quota": true,
+        "tab": true,
+        "corrupt": true,
+        "float": true,
+        "roundtrip": true,
+        "oldBackup": true
+      }
+    },
+    {
+      "name": "390x844 core0 零 JS 錯誤",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "零本機 404",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "issues": []
+}

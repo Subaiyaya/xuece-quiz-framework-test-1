@@ -576,6 +576,14 @@
 - 防刷：學習模式回顧頁不 tally、不計分；複習盒不變（每 5 張 1）。彈珠：答錯、閱讀頁、回顧頁、課後複習輪、`test: true` 都不給；同場同題一次；12 小時內已在彈珠拿過的題目（`profile.peglinGem`）不再給。彈珠 HUD「💎 魂晶 +N」、結束畫面、完成一課提示會顯示。本機啟動器舊流程仍答對 +1。
 - QA：`tools/peglin-web-qa/gems.cjs`（離線、模擬登入、不載入真遊戲）13／13，結果 `docs/peglin-web/gems-qa.json`；`learn-nav.cjs`、`learn-battle-pin-qa/check.cjs` 回歸通過。每分鐘收益是估算，沒有用真玩家實測。
 
+## 剩餘金幣換魂晶（2026-12-23，v277）
+
+- 匯率 10 金幣＝1 魂晶（`js/store.js` 的 `GOLD_RATE`），只換整顆、零頭保留。入口：營地「角色與收藏 → 金幣兌換」、遠征結算畫面「換魂晶」；畫面在 `js/exchange.js`。
+- 遠征金幣（`run.p.gold`）仍是單場的；結算時 `Store.saveRun(null)` 觸發 `bankGold`，把 min(剩餘金幣, 本場賺到的金幣) 存進 `profile.gold`。起始金幣不算（防開場撤退刷錢），`settled.gold` 記號防重複入帳。舊存檔沒有 `gold` 欄位＝0，以前結算掉的金幣沒有紀錄、不能補發。
+- `Store.exchangeGold(n)`：先 `pull()` 讀別分頁的最新餘額，只收正整數且不超過餘額，存檔失敗整筆還原。介面按下後鎖 0.5 秒防連點，不播音效。
+- `shared/game/*` 有 `shared/lock.json` 雜湊鎖定（與刷框架共用），結算面板改用 `goldbanked` 事件插入，不要直接改那幾個檔。
+- QA：`tools/gold-exchange-qa/check.cjs`（單一靜音無頭 Edge，兩種核心、390／1280），結果 `docs/gold-exchange/qa.json`。匯率依規則層模擬與估算訂的，沒有真玩家實測。
+
 ## AI-Brain 知識庫指引
 - 改程式或內容前，先讀 E:\AI-Brain\02-Projects\刷題庫框架\index.md，依「需求 → 去哪裡」只讀需要的檔案片段；細節查同資料夾的 auto-* 索引。
 - 完成修改後：

@@ -6,10 +6,10 @@ const Store = (() => {
     try { const v = localStorage.getItem(k); seen[k] = v; return v ? JSON.parse(v) : def; } catch (e) { return def; }
   }
   function save(k, v) {
-    try { const t = JSON.stringify(v); localStorage.setItem(k, t); seen[k] = t; } catch (e) { console.warn('save failed', e); }
+    try { const t = JSON.stringify(v); localStorage.setItem(k, t); seen[k] = t; return true; } catch (e) { console.warn('save failed', e); return false; }
   }
   const defProfile = () => ({
-    gems: 0, accXp: 0, accLv: 1, hero: 97, upg: {},
+    gems: 0, gold: 0, accXp: 0, accLv: 1, hero: 97, upg: {},
     relicsUnlocked: C.RELICS.filter(r => !r.locked && !r.boss && !r.secret).map(r => r.id),
     classes: { knight: { lv: 1, xp: 0 } }, activeClass: 'knight', bestiary: {},
     abyss: { maxDiff: 0, clears: 0, runs: 0, bestAct: 0, bossKills: 0, best: {} },
@@ -72,7 +72,7 @@ const Store = (() => {
   }
   reindex();
 
-  function saveProfile() { save(K.profile, profile); UI_refreshTop && UI_refreshTop(); }
+  function saveProfile() { const ok = save(K.profile, profile); UI_refreshTop && UI_refreshTop(); return ok; }
   function saveQs() { save(K.qs, qs); }
   function saveWrong() { save(K.wrong, wrong); }
   function saveFavorites() { save(K.favorites, favorites); document.dispatchEvent(new Event('favoriteschange')); }
@@ -220,6 +220,33 @@ const Store = (() => {
   }
 
   function addGems(n) { profile.gems += n; saveProfile(); }
+  /* ---- 剩餘金幣換魂晶（畫面在 js/exchange.js） ----
+     遠征裡的金幣是單場的（run.p.gold）；結算時把「這場賺到、又沒花完」的部分存進 profile.gold。
+     起始金幣不算，否則一開場就撤退也能一直領。GOLD_RATE 金幣＝1 魂晶，全程整數。
+     舊存檔沒有 gold 欄位＝0；欄位壞掉時當 0 讀，不影響其他進度。 */
+  const GOLD_RATE = 10;
+  const wholeGold = v => Number.isFinite(v) && v > 0 ? Math.min(Math.floor(v), Number.MAX_SAFE_INTEGER) : 0;
+  const gold = () => wholeGold(profile.gold);
+  const goldMax = () => Math.floor(gold() / GOLD_RATE);
+  function bankGold(r) {
+    if (!r || !r.settled || r.settled.gold !== undefined) return;   // 沒結算、或這場已經存過
+    const n = Math.min(wholeGold(r.p && r.p.gold), wholeGold(r.stats && r.stats.gold));
+    r.settled.gold = n;
+    if (!n) return;
+    profile.gold = wholeGold(gold() + n); saveProfile();
+    document.dispatchEvent(new CustomEvent('goldbanked', { detail: { gained: n } }));
+  }
+  /* 換 n 顆魂晶。先讀回別的分頁的最新餘額再檢查；存檔寫不進去就整筆還原，不會只扣一邊 */
+  function exchangeGold(n) {
+    pull();
+    if (!Number.isSafeInteger(n) || n < 1 || n > goldMax()) return { ok: false, reason: 'gold' };
+    const old = { gold: profile.gold, gems: profile.gems, earned: profile.stats.gemsEarned };
+    profile.gold = gold() - n * GOLD_RATE; profile.gems += n; profile.stats.gemsEarned += n;
+    if (saveProfile()) return { ok: true };
+    profile.gold = old.gold; profile.gems = old.gems; profile.stats.gemsEarned = old.earned;
+    UI_refreshTop && UI_refreshTop();
+    return { ok: false, reason: 'save' };
+  }
   function accNeed(lv) { return Math.round(120 * Math.pow(lv, 1.35)); }
   function addAccXp(n) {
     profile.accXp += n; let ups = 0;
@@ -277,7 +304,7 @@ const Store = (() => {
   }
 
   /* 遠征存檔 */
-  function saveRun(r) { if (r) save(K.run, r); else localStorage.removeItem(K.run); }
+  function saveRun(r) { if (r) return save(K.run, r); bankGold(window.CUR && window.CUR.s); localStorage.removeItem(K.run); }
   function loadRun() { return load(K.run, null); }
 
   function exportAll() {
@@ -328,7 +355,7 @@ const Store = (() => {
   return {
     get profile() { return profile; }, get qs() { return qs; }, get wrong() { return wrong; }, get settings() { return settings; }, get favorites() { return favorites; },
     isFavorite, setFavorite, setFavoriteFolders, createFavoriteFolder, renameFavoriteFolder, deleteFavoriteFolder, favoriteCount,
-    Q, EX, partKey, partsAnswered, smartWeight, typeKey, typesAnswered, typeFactor, inWrongbook, setWrongbook, reindex, addClassXp, heroTile, heroSkinId, daily, touchStreak, petName, petHTML, record, status, filter, examStats, addGems, addAccXp, accNeed, upg, petXp, saveProfile, saveWrong, saveRun, loadRun,
+    Q, EX, partKey, partsAnswered, smartWeight, typeKey, typesAnswered, typeFactor, inWrongbook, setWrongbook, reindex, addClassXp, heroTile, heroSkinId, daily, touchStreak, petName, petHTML, record, status, filter, examStats, addGems, GOLD_RATE, gold, goldMax, exchangeGold, addAccXp, accNeed, upg, petXp, saveProfile, saveWrong, saveRun, loadRun,
     exportAll, importAll, resetAll, saveSettings,
     onTop(fn) { UI_refreshTop = fn; }
   };

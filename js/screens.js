@@ -429,6 +429,7 @@ const Screens = (() => {
       { id: 'classes', g: 'col', icon: C.cls(p.activeClass).tile, t: '職業殿堂', d: `目前：${C.cls(p.activeClass).name} Lv.${(p.classes[p.activeClass] || { lv: 1 }).lv}・切換/解鎖職業` },
       { id: 'decor', g: 'col', icon: 89, t: '背景商店', d: '買／抽營地布置與場景，自己布置營地' },
       { id: 'pets', g: 'col', icon: 'heart', t: '寵物小屋', d: '培養夥伴、買造型與配件' },
+      { id: 'exchange', g: 'col', icon: 'coin', t: '金幣兌換', d: `遠征剩下的金幣換魂晶・<span data-gold-bal>${Store.gold().toLocaleString('en-US')}</span> 金幣` },
       { id: 'upg', g: 'col', icon: 74, t: '永久強化', d: '用魂晶提升能力' },
       { id: 'relics', g: 'col', icon: 91, t: '遺物圖鑑', d: '解鎖更強的遺物' },
       { id: 'bestiary', g: 'col', icon: 'eye', t: '怪物圖鑑', d: `怪物 ${C.MONSTERS.filter(m => !m.secret).length} 種、首領 ${Object.values(C.BOSS_DEFS).flat().length} 位` },
@@ -474,7 +475,8 @@ const Screens = (() => {
         ${giftsHTML}
         ${pet ? `<p class="small-t mt">夥伴：<b>${U.esc(Store.petName(p.activePet))}</b>（${pet.kind}）Lv.${pl.lv}<br><span class="dim">${pet.desc(pl.lv)}</span></p>` : ''}
         <hr class="px">
-        <div class="stat-line"><span>魂晶</span><b class="purple-t">${p.gems}</b></div>
+        <div class="stat-line"><span>魂晶</span><b class="purple-t" data-gem-bal>${p.gems}</b></div>
+        <div class="stat-line"><span>剩餘金幣</span><b class="gold-t" data-gold-bal>${Store.gold().toLocaleString('en-US')}</b></div>
         <div class="stat-line"><span>總作答 / 命中率</span><b>${p.stats.answered}・${acc}%</b></div>
         <div class="stat-line"><span>遠征 / 通關</span><b>${p.stats.runs} / ${p.stats.wins}</b></div>
         <div class="stat-line"><span>錯題未掌握</span><b class="red-t">${wrongN}</b></div>
@@ -489,6 +491,7 @@ const Screens = (() => {
       const g = b.dataset.go;
       if (g === 'continue') App.go('run', new Run(Store.loadRun()));
       else if (g === 'ai') AI.open();
+      else if (g === 'exchange') EXCHANGE.open();
       else App.go(g);
     });
     U.$$('[data-tod]').forEach(b => b.onclick = () => { Store.settings.campTime = b.dataset.tod; Store.saveSettings(); SFX.play('click'); hub(); });

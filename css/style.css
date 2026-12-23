@@ -1846,3 +1846,14 @@ html.read-light .nv-audio { background: rgba(0,0,0,.05); }
 .news-pet { display: flex; justify-content: center; margin-bottom: 4px; }
 .news-gal { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; margin-top: 6px; }
 .news-gal img { width: 40px; height: 40px; image-rendering: pixelated; }
+
+/* 金幣換魂晶（js/exchange.js） */
+.gx-amounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.gx-amounts .px-btn { min-height: 48px; padding: 6px 4px; font-size: 15px; }
+.gx-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 2px dotted #4a3d62; }
+.gx-row b { font-size: 20px; overflow-wrap: anywhere; text-align: right; }
+.gx-note { min-height: 20px; margin: 10px 0; }
+.gx-go { width: 100%; min-height: 52px; font-size: 17px; }
+.gold-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gold-bank .grow { flex: 1 1 220px; }
+.gold-bank .px-btn { min-height: 44px; }
