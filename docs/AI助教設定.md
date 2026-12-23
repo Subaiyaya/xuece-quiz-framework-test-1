@@ -65,7 +65,7 @@ npx supabase functions deploy ai-chat --project-ref <你的 project ref> --no-ve
 | 名稱 | 來源 | 免費額度（2026-10 實測／官方說明） |
 |---|---|---|
 | `GEMINI_API_KEY` | Google AI Studio | 有免費方案；次數依模型而定，以 AI Studio 顯示為準 |
-| `GROQ_API_KEY` | console.groq.com | 免費；gpt-oss-120b 每天約 1,000 次、每分鐘約 8,000 tokens |
+| `GROQ_API_KEY` | console.groq.com | 免費；2026-12-23 官方頁列每天 100 次、每分鐘 8,000 tokens，以後台顯示為準 |
 | `OPENROUTER_API_KEY` | openrouter.ai | 免費模型每分鐘 20 次；每天 50 次（累計儲值滿 10 美元後 1,000 次） |
 | `NVIDIA_API_KEY` | build.nvidia.com | 依 NVIDIA 帳號的額度 |
 
@@ -84,7 +84,7 @@ npx supabase functions deploy ai-chat --project-ref <你的 project ref> --no-ve
   on conflict (email) do update set daily_limit = excluded.daily_limit;
   ```
 - **停用某人**：同一列把 `blocked` 設為 true；刪掉那一列就恢復不限次數。
-- **換服務順序或模型**：改 `supabase/functions/ai-chat/index.ts` 最上面的 `CHAIN`，重新部署。目前順序：Google（gemini-3.5-flash → gemini-2.5-flash → gemini-3.5-flash-lite）→ Groq（qwen3.8-27b → gpt-oss-120b）→ OpenRouter（nemotron-3-ultra → gemma-4-31b → openrouter/free）→ NVIDIA（glm-5.3-flash → nemotron-3-super）。
+- **換服務順序或模型**：改 `supabase/functions/ai-chat/index.ts` 最上面的 `CHAIN`，重新部署。目前順序：Google（gemini-3.8-flash → gemini-3.6-flash → gemini-3.5-flash-lite；都有免費方案）→ Groq（qwen3.8-27b → gpt-oss-120b）→ OpenRouter（nemotron-3-ultra → gemma-4-31b → openrouter/free）→ NVIDIA（glm-5.3-flash → nemotron-3-super）。
 - **免費模型會變動**：某個模型下架時，回答會自動改用下一個；想換掉就改 `CHAIN`。
 
 ## 常見問題

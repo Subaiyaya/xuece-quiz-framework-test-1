@@ -1319,6 +1319,7 @@ select.px-in.small { padding: 0 4px; font-size: 13px; }
 .ai-bub.err { border-color: #a33; color: #f0b3a8; }
 .ai-bub .md p, .ai-bub .md ul, .ai-bub .md ol { margin: 4px 0; }
 .ai-bub .md table { font-size: 13px; }
+.ai-badcite { color: var(--red); font-size: 12px; }
 .ai-cite { color: var(--gold); cursor: pointer; text-decoration: none; font-size: 12px; vertical-align: super; }
 .ai-refs { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; border-top: 2px dashed var(--hi); padding-top: 6px; }
 .ai-ref { text-align: left; background: none; border: 0; color: var(--dim); font: inherit; font-size: 12px; cursor: pointer; padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

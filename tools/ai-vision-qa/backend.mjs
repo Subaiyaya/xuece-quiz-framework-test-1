@@ -28,7 +28,9 @@ try {
   check('multimodal request accepted', r.status === 200 && r.body.images === 1);
   check('pixel bytes reach provider unchanged', calls.find(x => x.url.includes('googleapis')).body.messages.at(-1).content[1].image_url.url === image);
   check('usage charged exactly once after success', calls.filter(x => x.url.endsWith('/ai_take')).length === 1);
+  check('gemini-3.8-flash is tried first', calls.find(x => x.url.includes('googleapis')).body.model === 'gemini-3.8-flash');
   mock({ googleFail: true }); r = await send(payload());
+  check('Google fallback order', calls.filter(x => x.url.includes('googleapis')).map(x => x.body.model).join() === 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite');
   check('vision fallback succeeds', r.status === 200 && r.body.model === 'google/gemma-4-31b-it:free');
   check('vision never sent to text-only providers', calls.every(x => !/groq|nvidia\.com/.test(x.url)));
   check('router receives original images', calls.find(x => x.url.includes('openrouter')).body.messages.at(-1).content[1].image_url.url === image);

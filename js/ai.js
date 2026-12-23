@@ -47,6 +47,9 @@ const AI = (() => {
   const plain = s => String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/<[^>]+>/g, '').replace(/\*\*|__|`/g, '').replace(/[ \t]+/g, ' ').trim();
   // 問句裡常見、對檢索沒幫助的雙字詞
   const STOP = new Set('什麼 為什 麼是 答案 選項 其他 哪裡 在哪 錯在 這題 這個 請問 解釋 可以 一下 下列 何者 正確 錯誤 敘述 如何 怎麼 為何 是否 還是 請你 告訴 說明 以及 因為 所以 如果 的是 是什 有什 一個 不是 沒有'.split(' '));
+  // 學生問句裡的客套與泛用說法先拿掉再切詞，剩下的才是真正要查的主題
+  const ASK_FILL = /這一?[題頁張格步個]|圖上的?|為什麼|為何|什麼|怎麼|如何|哪[裡個些一]|其他選項|答案是?\s*[A-Ea-e]?|錯在|請問|請你?|幫我|告訴我|可以|解釋|說明|意思|關係|旁邊|重點|整理|比較|表格|流程圖?|一下|簡單|詳細|編號|是否|以及|還有|[嗎呢吧啊]/g;
+  const askTerms = s => [...new Set(qterms(String(s || '').replace(ASK_FILL, ' ')))];
   const qterms = s => terms(s).filter(t => !STOP.has(t));
   function terms(s) {
     s = String(s || '').normalize('NFKC').toLowerCase();
@@ -79,16 +82,44 @@ const AI = (() => {
     });
     KB = { docs, post, len, avg: len.reduce((a, b) => a + b, 0) / Math.max(1, len.length), packN: packs.length };
   }
-  function search(query, subj, skip) {
+  /* 長段落只取最相關的部分：保留第一行（標題／題幹開頭），再從命中最多的那一行往前後擴到字數上限 */
+  function excerpt(text, weight) {
+    if (text.length <= PER_DOC) return text;
+    const parts = text.split('\n').flatMap(l => l.length > 240 ? l.match(/[^。；！？]{1,240}[。；！？]?/g) : [l]).filter(Boolean);
+    const head = parts[0].slice(0, 160), rest = parts.slice(1);
+    if (!rest.length) return text.slice(0, PER_DOC) + '…';
+    const sc = rest.map(l => [...new Set(terms(l))].reduce((n, t) => n + (weight.get(t) || 0), 0));
+    let a = sc.indexOf(Math.max(...sc)), b = a, used = head.length + rest[a].length;
+    for (;;) {
+      const up = a > 0 && used + rest[a - 1].length < PER_DOC, down = b < rest.length - 1 && used + rest[b + 1].length < PER_DOC;
+      if (!up && !down) break;
+      if (up && (!down || sc[a - 1] > sc[b + 1])) used += rest[--a].length; else used += rest[++b].length;
+    }
+    return head + (a > 0 ? '\n…\n' : '\n') + rest.slice(a, b + 1).join('\n') + (b < rest.length - 1 ? '\n…' : '');
+  }
+  /* query：目前頁面／題目的內容；ask：學生打的那句話。兩邊各自算分、除以自己的最高分再相加，
+     頁面文字很長也不會把問題蓋掉；問句越具體（有效詞越多）權重越高，只問「這是什麼」時就以頁面為主。 */
+  function search(query, subj, skip, ask) {
     if (!(skip instanceof Set)) skip = new Set(skip ? [skip] : []);
     // 學習單元可能稍後才載入（導入素材在 IndexedDB），數量變了就重建
     if (!KB || KB.packN !== (typeof LEARN_UI !== 'undefined' ? LEARN_UI.packs.length : 0)) buildKB();
-    const qt = [...new Set(qterms(query))], N = KB.docs.length, sc = new Float64Array(N);
-    qt.forEach(t => {
-      const a = KB.post.get(t); if (!a) return;
-      const df = a.length / 2, idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
-      for (let i = 0; i < a.length; i += 2) { const d = a[i], f = a[i + 1]; sc[d] += idf * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * KB.len[d] / KB.avg)); }
-    });
+    const N = KB.docs.length, weight = new Map();
+    const score = (ts, w) => {
+      const out = new Float64Array(N); let hit = 0;
+      ts.forEach(t => {
+        const a = KB.post.get(t); if (!a) return;
+        const df = a.length / 2, idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+        hit++; weight.set(t, Math.max(weight.get(t) || 0, idf * w));
+        for (let i = 0; i < a.length; i += 2) { const d = a[i], f = a[i + 1]; out[d] += idf * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * KB.len[d] / KB.avg)); }
+      });
+      return { out, hit };
+    };
+    const base = score([...new Set(qterms(query))], 1), sc = base.out;
+    if (ask) {
+      const own = score(askTerms(ask), 3), w = Math.min(2, own.hit * 0.4);
+      const top = x => x.reduce((m, v) => Math.max(m, v), 0) || 1, mb = top(sc), mo = top(own.out);
+      for (let i = 0; i < N; i++) sc[i] = sc[i] / mb + w * own.out[i] / mo;
+    }
     const idx = [];
     for (let i = 0; i < N; i++) if (sc[i] > 0 && !skip.has(KB.docs[i].id) && !skip.has(KB.docs[i].sid)) idx.push(i);
     if (subj) idx.forEach(i => { if (KB.docs[i].subj === subj) sc[i] *= 1.3; });
@@ -99,7 +130,7 @@ const AI = (() => {
     const pick = cards.concat(qs).slice(0, TOP * 2);
     const out = []; let used = 0;
     for (const i of pick) {
-      const d = KB.docs[i], txt = d.text.length > PER_DOC ? d.text.slice(0, PER_DOC) + '…' : d.text;
+      const d = KB.docs[i], txt = excerpt(d.text, weight);
       if (used + txt.length > MAX_CTX || out.length >= TOP) break;
       used += txt.length; out.push({ ...d, text: txt });
     }
@@ -111,7 +142,11 @@ const AI = (() => {
 規則：
 1. 一律用繁體中文（台灣用語），專有名詞可以附英文。
 2. 先根據使用者訊息裡的【參考資料】回答，用到哪一筆就在句尾標 [1]、[2]。參考資料是這門課的題庫與教材；彼此衝突時以老師講義與題庫詳解為準。
-3. 參考資料不夠時可以用一般專業知識補充，但那一段開頭要標「（補充，非課程教材）」。不確定的事直接說不確定，不要編造數值、年份或出處。
+3. 只根據使用者訊息裡附的內容回答（參考資料、學習頁面、題目與詳解、附圖、外部資料、學生自己給的條件）。先判斷這些內容夠不夠回答：
+   - 不夠時，第一句就直接說「教材沒有寫到」並講清楚缺哪一部分；有寫到的部分照樣回答，沒寫到的不要猜。
+   - 絕對不要編造數值、年份、人名、儀器型號、考古題或出處；只能使用【參考資料】裡真的有的編號。
+   - 學生明確要求補充（例如「請補充」「用一般知識回答」）時，才可以用一般專業知識，那一段開頭要標「（補充，非課程教材）」；沒把握的仍然直接說不確定。
+   - 參考資料是自動找的，可能和問題無關；無關的就不要用，也不要硬標編號。
 4. 計算題寫出公式、代入過程與單位，一步一步算，注意正負號慣例。
 5. 不要用 LaTeX 或 $ 符號；公式用一般文字寫，例如 P = P₁ + P₂、V = U + P、f = 1/P。
 6. 要好懂：先一句話講結論，再分點說明，需要時舉生活例子；精簡，不要重抄題目。
@@ -209,11 +244,11 @@ const AI = (() => {
     // 附上的題目：手動附的那題，加上學習頁面正在做的題庫題（同一題只附一次）
     const qs = opt.noCtx ? [] : [...new Set([pg && pg.qid, S.q].filter(Boolean))].map(id => Store.Q[id]).filter(Boolean);
     const q = qs[0] || null;
-    // 附了題目時，以題幹與考點為主去找參考資料（問句裡的「為什麼答案是」不參與檢索）；附了學習頁面時以頁面內容為主，並略過頁面本身那張卡
+    // 頁面／題目內容與學生的問句分開計分（見 search）；「講得更好懂」這種固定按鈕沒有自己的主題，只用頁面。略過頁面本身那張卡
     const subj = pg ? pg.subj : q && Store.EX[q.exam] && Store.EX[q.exam].subj;
-    const query = [pg && pg.query, ...qs.map(x => `${plain(x.stem)}\n${x.tag || ''}\n${x.tag || ''}`), pg ? '' : text].filter(Boolean).join('\n');
-    const refs = opt.noCtx ? [] : search(query, subj, new Set([...qs.map(x => x.id), ...(pg ? pg.skip : [])]));
-    const ref = refs.length ? '【參考資料】\n' + refs.map((r, i) => `[${i + 1}]（${r.k === 'q' ? '題庫' : '教材'}｜${r.title}）\n${r.text}`).join('\n\n') + '\n\n' : '';
+    const query = [pg && pg.query, ...qs.map(x => `${plain(x.stem)}\n${x.tag || ''}\n${x.tag || ''}`)].filter(Boolean).join('\n') || text;
+    const refs = opt.noCtx ? [] : search(query, subj, new Set([...qs.map(x => x.id), ...(pg ? pg.skip : [])]), query === text || opt.page ? '' : text);
+    const ref = refs.length ? '【參考資料】\n' + refs.map((r, i) => `[${i + 1}]（${r.k === 'q' ? '題庫' : '教材'}｜${r.title}）\n${r.text}`).join('\n\n') + '\n\n' : opt.noCtx ? '' : '【參考資料】\n（這次在題庫與教材裡沒有找到相關內容。）\n\n';
     const pgText = pg ? plain(pg.text) + (pg.todo && !pg.qid ? '\n' + TODO : '') + '\n\n' : '';
     const full = (opt.raw ? text : `${ref}${pgText}${qs.map(x => qBlock(x, pg && pg.todo && x.id === pg.qid) + '\n\n').join('')}【問題】\n${text}`) + (opt.table || (!opt.flow && wantsTable(text)) ? '\n\n' + TABLE_INSTRUCTION : (opt.flow || wantsFlow(text) ? '\n\n' + FLOW_INSTRUCTION : ''));
     // 之前的對話（只帶成功的一問一答，問題不含參考資料，省字數）
@@ -308,7 +343,7 @@ const AI = (() => {
   }
 
   /* ---------- 畫面 ---------- */
-  const cite = (html, n) => html.replace(/\[(\d{1,2})\]/g, (s, k) => +k >= 1 && +k <= n ? `<a class="ai-cite" data-ref="${k}">[${k}]</a>` : s);
+  const cite = (html, n) => html.replace(/\[(\d{1,2})\]/g, (s, k) => +k >= 1 && +k <= n ? `<a class="ai-cite" data-ref="${k}">[${k}]</a>` : `<span class="ai-badcite" title="AI 標了不存在的出處，這句請自行查證">[${k}？無此出處]</span>`);
   function msgHTML(m, i) {
     if (m.role === 'user') return `<div class="ai-msg me"><div class="ai-bub">${U.esc(m.show)}${m.pageLabel ? `<div class="ai-pg dim">📖 ${U.esc(m.pageLabel)}${m.imageCount ? `・附 ${m.imageCount} 張圖片` : '・附文字'}</div>` : ''}</div></div>`;
     if (m.pending) return `<div class="ai-msg bot"><div class="ai-bub dim">思考中…<span class="ai-sec" data-t0="${m.t0}"></span><br><small>忙碌時會自動換下一個 AI 服務</small></div></div>`;
@@ -333,6 +368,7 @@ const AI = (() => {
     list.innerHTML = S.msgs.length ? S.msgs.map(msgHTML).join('') : `<div class="ai-empty dim small-t">
       <p>可以問觀念、問題目為什麼選這個答案、請它出類似題或整理重點。</p>
       <p>回答會先參考這個遊戲裡的題庫與教材，並標出處 [1]；點出處可以直接打開那一題或那一課。</p>
+      <p>教材沒寫到的，它會直接說「教材沒有寫到」；想聽一般知識就回「請補充」。</p>
       <p>AI 也會出錯，重要的內容請對照講義，或按 🔎 查證。</p></div>`;
     if (typeof GLOSS !== 'undefined') list.querySelectorAll('.ai-msg.bot[data-i] .ai-bub').forEach(el => GLOSS.scan(el));
     list.scrollTop = list.scrollHeight;

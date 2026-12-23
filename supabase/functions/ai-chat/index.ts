@@ -15,7 +15,7 @@ type Provider = { name: string; url: string; key: string; models: string[]; visi
 // 依序嘗試；同一家內也依序換模型（額度用完、太忙、逾時、空白回答都會換下一個）
 const CHAIN: Provider[] = [
   { name: 'Google', url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', key: 'GEMINI_API_KEY',
-    models: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'], visionModels: ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'], extra: { reasoning_effort: 'low' } },
+    models: ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], visionModels: ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'], extra: { reasoning_effort: 'low' } },
   { name: 'Groq', url: 'https://api.groq.com/openai/v1/chat/completions', key: 'GROQ_API_KEY',
     models: ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b'] },
   { name: 'OpenRouter', url: 'https://openrouter.ai/api/v1/chat/completions', key: 'OPENROUTER_API_KEY',

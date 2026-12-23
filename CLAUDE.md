@@ -584,6 +584,13 @@
 - `shared/game/*` 有 `shared/lock.json` 雜湊鎖定（與刷框架共用），結算面板改用 `goldbanked` 事件插入，不要直接改那幾個檔。
 - QA：`tools/gold-exchange-qa/check.cjs`（單一靜音無頭 Edge，兩種核心、390／1280），結果 `docs/gold-exchange/qa.json`。匯率依規則層模擬與估算訂的，沒有真玩家實測。
 
+## AI 助教：新模型與開書強化（2026-12-23，v278）
+
+- Google 順序改為 `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite`（2.5／3.5 Flash 已被 Google 改道）；其他家備援不變。改 `CHAIN` 後要另外部署 Edge Function，推 GitHub 不會更新它。
+- `js/ai.js` 的 `search(query, subj, skip, ask)`：頁面／題目與學生問句分開計分再相加，問句越具體權重越高（`ASK_FILL` 先去掉客套詞）；「講得更好懂」按鈕只用頁面。長段落用 `excerpt` 取命中處前後，不再只取前 700 字。
+- 系統規則 3：只依附上的內容回答，不夠時第一句說「教材沒有寫到」，不編造；學生說「請補充」才用一般知識並標示。不存在的出處編號在畫面上標「無此出處」。系統提示要維持在 6000 字內（轉送程式會截斷）。
+- QA：`tools/ai-ground-qa/check.cjs`（在淚膜課問 10 個別的主題，舊版 0／10、新版 10／10；390／1280），`tools/ai-vision-qa/backend.mjs` 檢查模型順序。模型回應是假的，**沒有用真實模型重考正確率**。
+
 ## AI-Brain 知識庫指引
 - 改程式或內容前，先讀 E:\AI-Brain\02-Projects\刷題庫框架\index.md，依「需求 → 去哪裡」只讀需要的檔案片段；細節查同資料夾的 auto-* 索引。
 - 完成修改後：
