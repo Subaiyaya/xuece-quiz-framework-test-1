@@ -2509,6 +2509,7 @@ const LEARN_UI = (() => {
       ${noteList.length ? '<p class="dim small-t">考前必看與公式統整可隨時查閱；課程概念卡仍依學習進度收錄。</p>' : ''}
       ${tree.map(sn => { const S = C.SUBJECTS[sn.s]; return `<h3 class="mt ltree-subj" style="color:${S.color}">${U.esc(S.name)} <span class="dim small-t">${count(sn)} 則筆記</span></h3>
         ${sn.kids.map(c => dirNode(c, 'n:' + sn.s, 0)).join('')}${sn.packs.map(pk => packNode(pk, 'n:' + sn.s)).join('')}`; }).join('') || '<p class="dim">找不到符合的筆記。</p>'}`;
+    CARDS.mount(body);
     const fill = d => { const x = LES[d.dataset.les]; const inn = d.querySelector('.ltree-in'); if (x && !inn.childElementCount) inn.innerHTML = x.cards.map(s => noteCard(x.p, x.l, s)).join(''); };
     U.$$('.note-related', body).forEach(d => d.addEventListener('toggle', () => {
       const list = d.querySelector('.cram-related-list');

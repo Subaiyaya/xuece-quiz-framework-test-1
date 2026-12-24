@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "protocolVersion": "1.0",
+  "title": "刷題地牢 AI 助教互動卡",
+  "catalogId": "quiz-dungeon:tutor-cards:1",
+  "description": "只供閱讀的步驟卡與三種可調光學圖。",
+  "instructions": "一則回答最多一個畫面；圖只給起始值，不要給算好的答案。",
+  "components": {
+    "Column": {
+      "type": "object",
+      "description": "由上到下排列其他元件。",
+      "properties": {
+        "component": {
+          "const": "Column"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "元件 id 陣列；不支援樣板寫法。"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    },
+    "Text": {
+      "type": "object",
+      "description": "一段文字，只認 **粗體** 與 [出處]。",
+      "properties": {
+        "component": {
+          "const": "Text"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "文字"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ]
+    },
+    "StepCard": {
+      "type": "object",
+      "description": "一步一步看的卡片，只供閱讀，沒有作答或計分。",
+      "properties": {
+        "component": {
+          "const": "StepCard"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "標題"
+        },
+        "steps": {
+          "description": "2 到 12 步，或用 @path 綁到步驟陣列。",
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/Step"
+              }
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            }
+          ]
+        },
+        "note": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "全部看完後出現的一句重點"
+        }
+      },
+      "required": [
+        "component",
+        "title",
+        "steps"
+      ]
+    },
+    "ThinLensDiagram": {
+      "type": "object",
+      "description": "空氣中薄透鏡成像圖。數值由網頁計算。",
+      "properties": {
+        "component": {
+          "const": "ThinLensDiagram"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "標題"
+        },
+        "power": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "屈光力，D，−20 到 20"
+        },
+        "objectDistance": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "物距，cm，−200 到 60，不可為 0，實物為負"
+        }
+      },
+      "required": [
+        "component",
+        "power",
+        "objectDistance"
+      ]
+    },
+    "VertexDistanceDiagram": {
+      "type": "object",
+      "description": "眼鏡換算隱形眼鏡圖。數值由網頁計算。",
+      "properties": {
+        "component": {
+          "const": "VertexDistanceDiagram"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "標題"
+        },
+        "spectaclePower": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "眼鏡度數，D，−20 到 20"
+        },
+        "vertexDistance": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "頂點距離，mm，0 到 20"
+        }
+      },
+      "required": [
+        "component",
+        "spectaclePower",
+        "vertexDistance"
+      ]
+    },
+    "RefractionDiagram": {
+      "type": "object",
+      "description": "平面介面的折射與全反射圖。數值由網頁計算。",
+      "properties": {
+        "component": {
+          "const": "RefractionDiagram"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "標題"
+        },
+        "n1": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "入射側折射率，1 到 2.5"
+        },
+        "n2": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "折射側折射率，1 到 2.5"
+        },
+        "incidenceAngle": {
+          "$ref": "common_types.json#/$defs/DynamicNumber",
+          "description": "入射角，度，0 到 89，從法線量"
+        }
+      },
+      "required": [
+        "component",
+        "n1",
+        "n2",
+        "incidenceAngle"
+      ]
+    }
+  },
+  "functions": {},
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/StepCard"
+        },
+        {
+          "$ref": "#/components/ThinLensDiagram"
+        },
+        {
+          "$ref": "#/components/VertexDistanceDiagram"
+        },
+        {
+          "$ref": "#/components/RefractionDiagram"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    },
+    "Step": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "這一步，一句話"
+        },
+        "why": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "為什麼（可省略）"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  }
+}

@@ -159,9 +159,31 @@ const AI = (() => {
   const TODO = '※ 學生還沒作答這題：除非學生明確要答案，否則不要說出正確答案。';
   const TABLE_INSTRUCTION = '【本次表格格式】請輸出一個 Markdown pipe 表格：比較項目為欄、比較面向為列，第一欄是面向名稱；每格簡短（約 25 個中文字以內），格內不要換行。表格之後最多列出 3 點「易混淆提醒」。使用參考資料時在對應儲存格內標註 [n]。使用繁體中文。';
   const FLOW_INSTRUCTION = '【本次流程圖格式】請用一個或多個 ::: flow 區塊呈現途徑，每行一站、依順序排列，每站不超過 12 個中文字，區塊以 ::: 結尾。分支或平行路徑各用獨立區塊，前面各加一行粗體標籤，例如 **交感路徑**。突觸或中繼站標示換元，例如上頸神經節（換元）。流程後最多列 3 點「考點提醒」，使用參考資料處標註 [n]。使用繁體中文。';
+  // 互動卡：A2UI v1.0 訊息格式＋自己的小目錄（docs/a2ui/README.md）。數字由網頁的固定公式計算，模型只選圖和起始值
+  const CARD_INSTRUCTION = `【本次互動卡格式】先用一兩句話直接回答；如果分步驟或看圖真的比較好懂，再接一個互動卡，最多一個。只是一般觀念、教材不足或缺少數值時就不要用互動卡，照常用文字回答。
+互動卡是一個 \`\`\`a2ui 區塊，裡面只放一則合法 JSON（A2UI 1.0），不要寫 HTML 或程式。範例：
+\`\`\`a2ui
+{"version":"1.0","createSurface":{"surfaceId":"card","catalogId":"quiz-dungeon:tutor-cards:1","components":[{"id":"root","component":"StepCard","title":"標題","steps":[{"text":"這一步做什麼、得到什麼 [1]","why":"為什麼這樣做"},{"text":"下一步"}],"note":"最後一句重點"}]}}
+\`\`\`
+root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","component":"Column","children":["a","b"]}，再另外列出 a、b。
+- StepCard：流程或計算。2 到 8 步，每步 text 一句話（計算要寫算式與單位）；why 可省略；note 可省略。
+- ThinLensDiagram：空氣中薄透鏡成像。power（D，−20 到 20）、objectDistance（cm，−200 到 60，不可為 0，實物為負）。
+- VertexDistanceDiagram：眼鏡換算隱形眼鏡。spectaclePower（D，−20 到 20）、vertexDistance（mm，0 到 20）。
+- RefractionDiagram：光線折射與全反射。n1、n2（1 到 2.5）、incidenceAngle（度，0 到 89，從法線量）。
+圖的數值直接寫數字、負號用 -，不要寫算好的答案，網頁會自己算。卡片裡的內容一樣只能根據參考資料，不要出題或計分。`;
   // 明確要求表格時優先，否則依途徑關鍵字套用流程格式。
   const wantsTable = text => /表格|比較表|列表比較|做成表/.test(text);
   const wantsFlow = text => /途徑|路徑|流程圖|路線|傳導路|反射弧|怎麼走|流向/.test(text);
+  const asksCard = text => /步驟卡|互動卡|互動圖|一步一步|一步步|逐步|分步|拉桿|拉拉看/.test(text);
+  const wantsCalc = text => /怎麼算|如何算|計算|換算|算給我|幾度|多少\s*(?:D|度|公分|cm|mm)|像距|成像|臨界角|全反射|折射角/i.test(text);
+  /* 這次要附哪一種格式說明：表格 → 指名要卡片 → 流程圖 → 計算題的卡片；還沒作答的題目不給卡片，避免圖直接算出答案 */
+  function formatFor(text, opt, todo) {
+    if (opt.table || (!opt.flow && wantsTable(text))) return TABLE_INSTRUCTION;
+    const card = !opt.flow && !opt.raw && !opt.page && !todo;
+    if (card && asksCard(text)) return CARD_INSTRUCTION;
+    if (opt.flow || wantsFlow(text)) return FLOW_INSTRUCTION;
+    return card && wantsCalc(text) ? CARD_INSTRUCTION : '';
+  }
   function qBlock(q, todo) {
     const ex = Store.EX[q.exam];
     const ch = (q.choices || []).map((c, i) => `${QV.labelOf(q, i)}. ${plain(c)}`).join('\n');
@@ -225,7 +247,7 @@ const AI = (() => {
     .replace(/\\times/g, '×').replace(/\\cdot/g, '·').replace(/\\approx/g, '≈').replace(/\\pm/g, '±').replace(/\\(?:to|rightarrow)/g, '→')
     .replace(/_\{?(\d)\}?/g, (a, d) => SUB[d]).replace(/\^\{?2\}?/g, '²').replace(/[{}\\]/g, '').trim());
   function splitKw(text) {
-    text = deTex(text);
+    text = text.split(/(^[ \t]*```a2ui[\s\S]*?(?:^[ \t]*```[ \t]*$|(?![\s\S])))/m).map((x, i) => i % 2 ? x : deTex(x)).join('');   // 互動卡的 JSON 不動
     const m = text.match(/\n?[ \t*#>]*查證關鍵字[:：]\s*([^\n]*)\s*$/);
     if (!m) return { text: text.trim(), kw: null };
     const [zh, en] = m[1].replace(/\*+/g, '').split(/[｜|]/);
@@ -250,12 +272,13 @@ const AI = (() => {
     const refs = opt.noCtx ? [] : search(query, subj, new Set([...qs.map(x => x.id), ...(pg ? pg.skip : [])]), query === text || opt.page ? '' : text);
     const ref = refs.length ? '【參考資料】\n' + refs.map((r, i) => `[${i + 1}]（${r.k === 'q' ? '題庫' : '教材'}｜${r.title}）\n${r.text}`).join('\n\n') + '\n\n' : opt.noCtx ? '' : '【參考資料】\n（這次在題庫與教材裡沒有找到相關內容。）\n\n';
     const pgText = pg ? plain(pg.text) + (pg.todo && !pg.qid ? '\n' + TODO : '') + '\n\n' : '';
-    const full = (opt.raw ? text : `${ref}${pgText}${qs.map(x => qBlock(x, pg && pg.todo && x.id === pg.qid) + '\n\n').join('')}【問題】\n${text}`) + (opt.table || (!opt.flow && wantsTable(text)) ? '\n\n' + TABLE_INSTRUCTION : (opt.flow || wantsFlow(text) ? '\n\n' + FLOW_INSTRUCTION : ''));
+    const fmt = formatFor(text, opt, pg && pg.todo);
+    const full = (opt.raw ? text : `${ref}${pgText}${qs.map(x => qBlock(x, pg && pg.todo && x.id === pg.qid) + '\n\n').join('')}【問題】\n${text}`) + (fmt && '\n\n' + fmt);
     // 之前的對話（只帶成功的一問一答，問題不含參考資料，省字數）
     let hist = [];
     for (let i = 0; i < S.msgs.length - 1; i++) {
       const u = S.msgs[i], a = S.msgs[i + 1];
-      if (u.role === 'user' && a.role === 'assistant' && !a.err && !a.pending) { hist.push({ role: 'user', content: u.plain }, { role: 'assistant', content: a.text }); i++; }
+      if (u.role === 'user' && a.role === 'assistant' && !a.err && !a.pending) { hist.push({ role: 'user', content: u.plain }, { role: 'assistant', content: CARDS.plain(a.text) }); i++; }
     }
     hist = hist.slice(-HISTORY);
     const userMsg = { role: 'user', show: opt.show || text, plain: pg ? `${pgText}【問題】\n${text}` : text, q: q && q.id, pageLabel: pg && pg.label, lessonCtx: typeof LEARN_UI !== 'undefined' && LEARN_UI.curPage(), imageCount: 0 };
@@ -368,10 +391,13 @@ const AI = (() => {
     list.innerHTML = S.msgs.length ? S.msgs.map(msgHTML).join('') : `<div class="ai-empty dim small-t">
       <p>可以問觀念、問題目為什麼選這個答案、請它出類似題或整理重點。</p>
       <p>回答會先參考這個遊戲裡的題庫與教材，並標出處 [1]；點出處可以直接打開那一題或那一課。</p>
+      <p>想一步一步看，就說「一步一步算給我看」；想自己拉數值，就說「給我互動圖」（薄透鏡成像、眼鏡換隱形眼鏡、光線折射）。</p>
       <p>教材沒寫到的，它會直接說「教材沒有寫到」；想聽一般知識就回「請補充」。</p>
       <p>AI 也會出錯，重要的內容請對照講義，或按 🔎 查證。</p></div>`;
     if (typeof GLOSS !== 'undefined') list.querySelectorAll('.ai-msg.bot[data-i] .ai-bub').forEach(el => GLOSS.scan(el));
     list.scrollTop = list.scrollHeight;
+    // 每則回答記住自己的卡片看到哪裡，重畫後接著看
+    list.querySelectorAll('.ai-msg.bot[data-i]').forEach(el => { const m = S.msgs[+el.dataset.i]; if (m) CARDS.mount(el, { states: m.cards ||= {}, refs: (m.refs || []).length, after: () => { if (el.isConnected && m === S.msgs[S.msgs.length - 1]) list.scrollTop = list.scrollHeight; } }); });
     sendBtn.disabled = S.busy;
     const q = S.q && Store.Q[S.q];
     ctxEl.hidden = !q;
@@ -447,10 +473,10 @@ const AI = (() => {
         case 'new': S.msgs = []; S.q = null; draw(); return;
         case 'unq': S.q = null; draw(); return;
         case 'star': return m && bookmark(m, +mEl.dataset.i);
-        case 'picture': return m && PICFIND.choose(m.text, m.ask || S.msgs[+mEl.dataset.i - 1]?.show || '');
+        case 'picture': return m && PICFIND.choose(CARDS.plain(m.text), m.ask || S.msgs[+mEl.dataset.i - 1]?.show || '');
         case 'verify': return m && verify(m);
         case 'compare': return m && compare(m);
-        case 'copy': if (m) navigator.clipboard && navigator.clipboard.writeText(m.text).then(() => U.toast('已複製'), () => U.toast('無法複製')); return;
+        case 'copy': if (m) navigator.clipboard && navigator.clipboard.writeText(CARDS.plain(m.text)).then(() => U.toast('已複製'), () => U.toast('無法複製')); return;
         case 'copy-flow': { if (!navigator.clipboard) { U.toast('無法複製'); return; } const flows = [...mEl.querySelectorAll('.md-flow')].map(flow => { const prev = flow.previousElementSibling; const label = prev && prev.tagName === 'P' && prev.children.length === 1 && prev.firstElementChild.tagName === 'STRONG' ? prev.innerText.trim() + '：' : ''; return label + [...flow.querySelectorAll('.md-fstep')].map(step => step.innerText.trim()).join(' → '); }); navigator.clipboard.writeText(flows.join('\n')).then(() => U.toast('已複製流程'), () => U.toast('無法複製')); return; }
         case 'copy-table': { const table = mEl.querySelector('table'); if (!table || !navigator.clipboard) { U.toast('無法複製'); return; } const tsv = [...table.rows].map(row => [...row.cells].map(cell => cell.innerText.replace(/[\t\r\n]+/g, ' ').trim()).join('\t')).join('\n'); navigator.clipboard.writeText(tsv).then(() => U.toast('已複製表格'), () => U.toast('無法複製')); return; }
       }

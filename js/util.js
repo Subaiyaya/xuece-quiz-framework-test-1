@@ -104,7 +104,10 @@ const U = (() => {
       if (/^\s*```/.test(l)) {
         i++; let b = [];
         while (i < lines.length && !/^\s*```/.test(lines[i])) { b.push(lines[i]); i++; }
-        i++; out += `<pre><code>${esc(b.join('\n'))}</code></pre>`; continue;
+        i++;
+        // AI 回答裡的互動卡（js/cards.js）：先放文字版，畫面再接成卡片
+        if (opt.scrollTables && typeof CARDS !== 'undefined' && CARDS.isCard(l.trim().slice(3), b.join('\n'))) { out += CARDS.slot(b.join('\n'), md); continue; }
+        out += `<pre><code>${esc(b.join('\n'))}</code></pre>`; continue;
       }
       if (/^\s*(---|\*\*\*)\s*$/.test(l)) { out += '<hr class="px">'; i++; continue; }
       let p = [];

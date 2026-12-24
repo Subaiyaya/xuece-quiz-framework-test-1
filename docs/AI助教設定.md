@@ -8,6 +8,8 @@ AI 助教是遊戲裡的聊天視窗（營地「AI 助教」、頂部 ☰ 選單
 
 含圖時只嘗試 Google Gemini 與 OpenRouter 的 `google/gemma-4-31b-it:free` 視覺模型，保留原圖文後再備援；不可把圖片丟掉後降成純文字服務。視覺服務都失敗時回覆明確錯誤，不扣次數。文字提問仍沿用原有完整服務鏈。標準格式依 [Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai) 與 [Gemma 4 31B 模型說明](https://openrouter.ai/google/gemma-4-31b-it:free)。
 
+說「一步一步」「互動圖」或問計算題時，回答可能附一張互動卡（步驟卡或可調光學圖），格式與支援範圍見 `docs/a2ui/README.md`。轉送程式不用改。
+
 ## 安全設計
 
 ```
