@@ -65,5 +65,5 @@ const CARDS = (() => {
     if (typeof A2UI !== 'undefined') return Promise.resolve(run());
     return load().then(() => { const n = run(); if (n && opt.after) opt.after(); return n; }, () => 0);
   }
-  return { isCard, toText, plain, has, slot, mount };
+  return { isCard, toText, plain, has, slot, mount, ready: load };
 })();

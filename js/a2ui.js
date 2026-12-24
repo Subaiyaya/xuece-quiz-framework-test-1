@@ -172,8 +172,10 @@ const A2UI = (() => {
     return card;
   }
 
+  const SPECS = {};
   /* ---------- 可調圖：拉桿＋數字框，改了就重算、重畫 ---------- */
-  function diagram(spec) {
+  function diagram(name, spec) {
+    SPECS[name] = spec;
     const make = (ctx, c) => {
       const title = str(ctx, c.title, 'title') || spec.title, st = ctx.state(c.id), id = 'a2c' + (++uid);
       const start = {};
@@ -188,7 +190,7 @@ const A2UI = (() => {
       const ui = spec.params.map(p => {
         const unit = p.unit || '', name = `${p.label}${unit ? `（${unit}）` : ''}`;
         const range = el('input', 'a2c-range'), num = el('input', 'px-in a2c-num'), msg = el('span', 'a2c-err'); msg.id = `${id}${p.key}`; msg.hidden = true;
-        range.type = 'range'; num.type = 'number'; num.inputMode = 'decimal';
+        range.type = 'range'; num.type = 'number';
         for (const e of [range, num]) { e.min = p.min; e.max = p.max; }
         range.step = p.step; num.step = 'any'; range.setAttribute('aria-label', name); num.setAttribute('aria-label', name + ' 數值'); num.setAttribute('aria-describedby', msg.id);
         msg.textContent = `請填 ${neg(p.min)} 到 ${neg(p.max)} 的數字`;
@@ -221,7 +223,7 @@ const A2UI = (() => {
   const arrow = (x, y0, y1, cls) => { const d = y1 < y0 ? 1 : -1, a = Math.min(6, Math.abs(y1 - y0)); return svg('path', { d: `M${x} ${y0}V${y1}M${x - 4} ${y1 + d * a}L${x} ${y1}L${x + 4} ${y1 + d * a}`, class: cls }); };
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  const thinLens = diagram({
+  const thinLens = diagram('ThinLensDiagram', {
     title: '薄透鏡成像', foot: '空氣中的薄透鏡，光由左往右；透鏡左邊的距離為負。綠線過透鏡中心，紅線先平行光軸；虛線是反向延長線。圖會自動縮放。',
     params: [{ key: 'power', label: '屈光力 P', unit: 'D', min: -20, max: 20, step: 0.25 }, { key: 'objectDistance', label: '物距 u', unit: 'cm', min: -200, max: 60, step: 1, nonzero: true }],
     solve(a) {
@@ -256,7 +258,7 @@ const A2UI = (() => {
     },
   });
 
-  const vertex = diagram({
+  const vertex = diagram('VertexDistanceDiagram', {
     title: '眼鏡換成隱形眼鏡', foot: '示意圖，距離沒有照比例。眼鏡和隱形眼鏡的焦點要落在同一點（眼睛的遠點），只是改從角膜量。',
     params: [{ key: 'spectaclePower', label: '眼鏡度數 Fs', unit: 'D', min: -20, max: 20, step: 0.25 }, { key: 'vertexDistance', label: '頂點距離 d', unit: 'mm', min: 0, max: 20, step: 1 }],
     solve(a) {
@@ -282,7 +284,7 @@ const A2UI = (() => {
     },
   });
 
-  const refraction = diagram({
+  const refraction = diagram('RefractionDiagram', {
     title: '光線折射與全反射', foot: '角度一律從法線（直的虛線）量。上面是入射側，下面是折射側；反射光的強弱沒有畫出來。',
     params: [{ key: 'n1', label: '入射側折射率 n₁', min: 1, max: 2.5, step: 0.01 }, { key: 'n2', label: '折射側折射率 n₂', min: 1, max: 2.5, step: 0.01 }, { key: 'incidenceAngle', label: '入射角 θ₁', unit: '°', min: 0, max: 89, step: 1 }],
     solve(a) {
@@ -318,6 +320,15 @@ const A2UI = (() => {
     const c = ctx.s.comps.get(id) || bad('缺少元件 ' + id);
     return COMPONENTS[c.component](ctx, c, depth);
   }
+  /* 算好的結果，給 AI 當固定事實、也用來核對 AI 的文字 */
+  function facts(component, values) {
+    const spec = Object.hasOwn(SPECS, component) ? SPECS[component] : bad('不認識的圖'), r = spec.solve(values), given = spec.params.map(p => `${p.label} = ${neg(values[p.key])}${p.unit ? ' ' + p.unit : ''}`).join('、');
+    const P = values.power, u = values.objectDistance, f = P > 0 ? 100 / P : 0, d = -u;
+    const region = component === 'ThinLensDiagram' && f && d > 0 ? Math.abs(d - f) < EPS ? '正好在 F' : Math.abs(d - 2 * f) < EPS ? '正好在 2F' : d < f ? 'F 以內' : d < 2 * f ? 'F 與 2F 之間' : '2F 以外' : '';
+    const lines = [given, ...(component === 'ThinLensDiagram' && P ? [`焦距 f = 100/P = ${sgn(100 / P, 1)} cm`] : []), ...(region ? [`物體位置：${region}`] : []), ...r.rows.map(([k, v]) => `${k}：${v}`), r.say];
+    const text = component === 'ThinLensDiagram' && !r.atLens && !r.infinite ? { v: sgn(r.v, 1) + ' cm', m: sgn(r.m, 2) } : component === 'VertexDistanceDiagram' ? { Fc: sgn(r.Fc, 2) + ' D' } : component === 'RefractionDiagram' ? { angle: r.total ? '沒有折射光' : fix(r.angle, 1) + '°', critical: r.critical == null ? '沒有' : fix(r.critical, 1) + '°' } : {};
+    return { component, values, r, region, lines, text };
+  }
   /* raw：```a2ui 區塊裡的原文。成功回傳 DOM，任何不合格都丟錯 */
   function render(raw, opt = {}) {
     const box = el('div', 'a2c-root'), all = opt.state || {};
@@ -326,6 +337,6 @@ const A2UI = (() => {
     box.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); });
     return box;
   }
-  return { VERSION, CATALOG, calc, parse, build, render };
+  return { VERSION, CATALOG, calc, facts, parse, build, render };
 })();
 if (typeof module !== 'undefined') module.exports = A2UI;

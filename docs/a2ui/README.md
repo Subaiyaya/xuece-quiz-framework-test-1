@@ -19,6 +19,17 @@
 
 沒有用官方網頁套件：`@a2ui/web_core` 0.19.1 解開約 12 MB，還要 lit、zod 等相依套件與打包流程，這個站是不打包的靜態網頁。
 
+## 網頁自己放圖（v280）
+
+三種圖不靠 AI 決定。`js/cards-ask.js` 從問句讀出種類與數值，網頁馬上放圖；AI 沒回、回錯或斷線，圖都在。
+
+- 讀得懂：`5D`、`+5D`、`-3.00D`、全形與中文數字、公分／公尺／mm、焦距、近視幾度、前面／前方／左邊。沒寫的用預設並在圖下說明；讀到互相衝突的也會寫出來。超出範圍不放圖、說明原因。
+- 沒有指名要圖時，數值齊全且在問結果才放；反推題、厚透鏡、面鏡、組合透鏡等一律維持文字。學習頁上還沒作答的題目，學生自己開口要圖才放。
+- `A2UI.facts` 把算好的結果交給 AI 當固定事實；`CARDASK.check` 核對回答，不一致就顯示「以上面的圖為準」。核對只抓常見寫法，不保證抓到每一種錯。
+- 「👣 步驟卡」「🔭 互動圖」按鈕直接指定；AI 只用編號列步驟時，網頁把它轉成步驟卡。
+
+`js/version.js`：載入、切回分頁、開助教、AI 回答後向網站問最新版本。剛打開還沒碰過就自動換新，否則顯示「更新」提示。改版時 `index.html` 所有 `?v=` 要一起加，包含 `js/version.js`；v279 以前沒有這個檢查，要手動重新整理一次。
+
 ## 安全與退回
 
 - `js/cards.js`（約 5 KB，每頁載入）先把區塊換成文字版；頁面上真的有卡片才載入 `js/a2ui.js`、`css/a2ui.css`。
@@ -42,6 +53,9 @@
 ```bash
 python tools/ai-card-qa/make_catalog.py <官方 specification/v1_0 資料夾>
 node tools/ai-card-qa/unit.cjs
+node tools/ai-card-qa/ask.cjs      # 問句、核對、編號轉步驟
+node tools/ai-card-qa/site.cjs     # 網頁放圖與按鈕；後面加網址可測正式站（AI 用假資料）
+node tools/ai-card-qa/update.cjs   # v278 快取 → 新版
 python tools/ai-card-qa/make_demo.py <示範頁.html>
 node tools/ai-card-qa/check.cjs <示範頁.html>
 ```

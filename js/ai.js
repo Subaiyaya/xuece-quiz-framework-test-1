@@ -171,6 +171,7 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
 - VertexDistanceDiagram：眼鏡換算隱形眼鏡。spectaclePower（D，−20 到 20）、vertexDistance（mm，0 到 20）。
 - RefractionDiagram：光線折射與全反射。n1、n2（1 到 2.5）、incidenceAngle（度，0 到 89，從法線量）。
 圖的數值直接寫數字、負號用 -，不要寫算好的答案，網頁會自己算。卡片裡的內容一樣只能根據參考資料，不要出題或計分。`;
+  const STEPS_INSTRUCTION = '【本次一定要分步】學生要一步一步看：請用 StepCard 互動卡回答；做不到時，改用 1. 2. 3. 編號逐步列出，每步一行。教材不足時照規則直說。';
   // 明確要求表格時優先，否則依途徑關鍵字套用流程格式。
   const wantsTable = text => /表格|比較表|列表比較|做成表/.test(text);
   const wantsFlow = text => /途徑|路徑|流程圖|路線|傳導路|反射弧|怎麼走|流向/.test(text);
@@ -180,9 +181,26 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
   function formatFor(text, opt, todo) {
     if (opt.table || (!opt.flow && wantsTable(text))) return TABLE_INSTRUCTION;
     const card = !opt.flow && !opt.raw && !opt.page && !todo;
-    if (card && asksCard(text)) return CARD_INSTRUCTION;
+    if (card && (opt.steps || CARDASK.wantsSteps(text))) return CARD_INSTRUCTION + '\n' + STEPS_INSTRUCTION;
+    if (card && (opt.diagram || asksCard(text))) return CARD_INSTRUCTION;
     if (opt.flow || wantsFlow(text)) return FLOW_INSTRUCTION;
     return card && wantsCalc(text) ? CARD_INSTRUCTION : '';
+  }
+  /* ---------- 網頁自己放的圖：讀得出數值就先畫，不等 AI ---------- */
+  const askDiagram = (text, opt) => opt.diagram || /互動圖|互動卡|拉桿|可調/.test(text);
+  function siteCard(text, opt, todo) {
+    if (opt.raw || opt.page || opt.noCtx || opt.table || opt.flow || wantsTable(text)) return null;
+    if (todo && !askDiagram(text, opt)) return null;   // 還沒作答的題目：學生自己開口要圖才畫
+    const prev = S.msgs[S.msgs.length - 1]?.site, r = CARDASK.read(text, { explicit: opt.diagram, prev: prev && prev.card ? prev : null });
+    if (r) r.md = [r.card ? CARDASK.block(r.card) : '', ...r.notes.map(n => '📌 ' + n)].filter(Boolean).join('\n\n');
+    return r;
+  }
+  const factsBlock = f => `【網頁已算好的結果】\n${f.lines.map(x => '- ' + x).join('\n')}\n網頁已經把這張可以拉的互動圖放在你的回答上方。以上數字是固定事實，請直接照抄來說明，不要自己重算出別的數字；不要說你無法提供圖，也不要再輸出同一種圖。`;
+  /* 把 AI 的文字和網頁的圖組成一則回答：數字對不上時明講以圖為準 */
+  function compose(site, facts, body) {
+    if (site && site.card) body = CARDASK.dropDiagrams(body);
+    const bad = facts ? CARDASK.check(CARDS.plain(body), facts) : [];
+    return { bad, text: [site && site.md, bad.length ? `⚠️ **以上面的圖為準。**下面 AI 的文字和網頁算的不一樣：${bad.join('；')}。` : '', body].filter(Boolean).join('\n\n') };
   }
   function qBlock(q, todo) {
     const ex = Store.EX[q.exam];
@@ -281,12 +299,15 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
       if (u.role === 'user' && a.role === 'assistant' && !a.err && !a.pending) { hist.push({ role: 'user', content: u.plain }, { role: 'assistant', content: CARDS.plain(a.text) }); i++; }
     }
     hist = hist.slice(-HISTORY);
+    const site = siteCard(text, opt, pg && pg.todo);
     const userMsg = { role: 'user', show: opt.show || text, plain: pg ? `${pgText}【問題】\n${text}` : text, q: q && q.id, pageLabel: pg && pg.label, lessonCtx: typeof LEARN_UI !== 'undefined' && LEARN_UI.curPage(), imageCount: 0 };
     S.msgs.push(userMsg);
-    const pending = { role: 'assistant', pending: true, t0: Date.now() };
+    const pending = { role: 'assistant', pending: true, t0: Date.now(), site };
     S.msgs.push(pending); S.busy = true; draw();
     try {
-      const content = await pageContent(full, pg);
+      let facts = null;
+      if (site && site.card) try { await CARDS.ready(); facts = A2UI.facts(site.component, site.values); } catch (e) {}
+      const content = await pageContent(facts ? full + '\n\n' + factsBlock(facts) : full, pg);
       userMsg.imageCount = pg?.images?.length || 0;
       const currentChars = typeof content === 'string' ? content.length : content.reduce((n, part) => n + (part.text?.length || 0), 0);
       while (hist.length && hist.reduce((n, m) => n + m.content.length, 0) + currentChars + SYSTEM().length > 39500) hist.splice(0, 2);
@@ -300,16 +321,20 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
         Object.assign(pending, { pending: false, err: true, text: msg, detail: j.tried });
         if (j.error === 'login' || j.error === 'blocked' || j.error === 'quota') refreshStatus();
       } else {
-        const { text: body, kw } = splitKw(String(j.text || ''));
-        Object.assign(pending, { pending: false, text: body, kw, refs, provider: j.provider, model: j.model, truncated: j.truncated, q: q && q.id, ask: text });
+        let { text: body, kw } = splitKw(String(j.text || ''));
+        if ((opt.steps || CARDASK.wantsSteps(text)) && !opt.raw && !opt.page && !opt.table && !opt.flow && !wantsTable(text)) body = CARDASK.steps(body, (opt.topic || text).slice(0, 40)) || body;
+        const made = compose(site, facts, body);
+        if (!site && askDiagram(text, opt) && !opt.raw && !opt.page && !CARDS.has(body)) made.text += '\n\n📌 這次沒有放互動圖：網頁只會畫薄透鏡成像、眼鏡換隱形眼鏡、光線折射這三種。可以按下面的「🔭 互動圖」選一種、填數值。';
+        Object.assign(pending, { pending: false, text: made.text, mismatch: made.bad.length, kw, refs, provider: j.provider, model: j.model, truncated: j.truncated, q: q && q.id, ask: text });
         if (S.st && S.st.allowed) { S.st.remaining = j.remaining; S.st.limit = j.limit; if (j.used != null) S.st.used = j.used; paintStatus(); }
       }
     } catch (e) {
       Object.assign(pending, { pending: false, err: true, text: '這次未送出或連線未完成：' + e.message });
     }
-    const pictureTerm = !pending.err && /長怎樣|長什麼樣|的圖|看圖|照片/.test(text) ? PICFIND.findTerms(text)[0] : null;
+    const pictureTerm = !pending.err && !site && /長怎樣|長什麼樣|的圖|看圖|照片/.test(text) ? PICFIND.findTerms(text)[0] : null;
     if (pictureTerm) pending.pictureNote = pictureTerm.zh || pictureTerm.en;
     S.busy = false; draw();
+    if (typeof FRESH !== 'undefined') FRESH.check();
     if (pictureTerm) PICFIND.open(pictureTerm);
   }
 
@@ -369,8 +394,10 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
   const cite = (html, n) => html.replace(/\[(\d{1,2})\]/g, (s, k) => +k >= 1 && +k <= n ? `<a class="ai-cite" data-ref="${k}">[${k}]</a>` : `<span class="ai-badcite" title="AI 標了不存在的出處，這句請自行查證">[${k}？無此出處]</span>`);
   function msgHTML(m, i) {
     if (m.role === 'user') return `<div class="ai-msg me"><div class="ai-bub">${U.esc(m.show)}${m.pageLabel ? `<div class="ai-pg dim">📖 ${U.esc(m.pageLabel)}${m.imageCount ? `・附 ${m.imageCount} 張圖片` : '・附文字'}</div>` : ''}</div></div>`;
+    const own = m.site ? U.md(m.site.md, { scrollTables: true }) : '';
+    if (m.pending && own) return `<div class="ai-msg bot" data-i="${i}"><div class="ai-bub">${own}<p class="dim">圖由網頁直接算好；AI 說明思考中…<span class="ai-sec" data-t0="${m.t0}"></span></p></div></div>`;
     if (m.pending) return `<div class="ai-msg bot"><div class="ai-bub dim">思考中…<span class="ai-sec" data-t0="${m.t0}"></span><br><small>忙碌時會自動換下一個 AI 服務</small></div></div>`;
-    if (m.err) return `<div class="ai-msg bot"><div class="ai-bub err">${U.esc(m.text)}${m.detail && m.detail.length ? `<details class="small-t"><summary>詳細</summary>${m.detail.map(U.esc).join('<br>')}</details>` : ''}</div></div>`;
+    if (m.err) return `${own ? `<div class="ai-msg bot" data-i="${i}"><div class="ai-bub">${own}<p class="dim small-t">圖由網頁直接計算，不受下面的連線問題影響。</p></div></div>` : ''}<div class="ai-msg bot"><div class="ai-bub err">${U.esc(m.text)}${m.detail && m.detail.length ? `<details class="small-t"><summary>詳細</summary>${m.detail.map(U.esc).join('<br>')}</details>` : ''}</div></div>`;
     const refs = m.refs || [];
     const ver = m.ver;
     return `<div class="ai-msg bot" data-i="${i}"><div class="ai-bub">${cite(U.md(m.text, { scrollTables: true }), refs.length)}${m.truncated ? '<p class="dim small-t">（回答太長被截斷了，可以請它「繼續」）</p>' : ''}
@@ -386,18 +413,23 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
         <div class="dim">外部資料可能用簡體、英文或不同教科書的用語；考試以老師講義為準。</div></div>` : ''}
     </div></div>`;
   }
+  /* 平常捲到最底；最後一則是網頁放的圖時，停在問題那裡，一眼就看到圖 */
+  function settle() {
+    const m = S.msgs[S.msgs.length - 1], me = m && m.site && !m.ver && [...list.querySelectorAll('.ai-msg.me')].pop();
+    list.scrollTop = me ? list.scrollTop + me.getBoundingClientRect().top - list.getBoundingClientRect().top - 4 : list.scrollHeight;
+  }
   function draw() {
     if (!panel) return;
     list.innerHTML = S.msgs.length ? S.msgs.map(msgHTML).join('') : `<div class="ai-empty dim small-t">
       <p>可以問觀念、問題目為什麼選這個答案、請它出類似題或整理重點。</p>
       <p>回答會先參考這個遊戲裡的題庫與教材，並標出處 [1]；點出處可以直接打開那一題或那一課。</p>
-      <p>想一步一步看，就說「一步一步算給我看」；想自己拉數值，就說「給我互動圖」（薄透鏡成像、眼鏡換隱形眼鏡、光線折射）。</p>
+      <p>想一步一步看，就說「一步一步算給我看」；想自己拉數值，就按「互動圖」或直接說「給我互動圖，薄透鏡 5D，物體在前面 35 公分」（薄透鏡成像、眼鏡換隱形眼鏡、光線折射）。</p>
       <p>教材沒寫到的，它會直接說「教材沒有寫到」；想聽一般知識就回「請補充」。</p>
       <p>AI 也會出錯，重要的內容請對照講義，或按 🔎 查證。</p></div>`;
     if (typeof GLOSS !== 'undefined') list.querySelectorAll('.ai-msg.bot[data-i] .ai-bub').forEach(el => GLOSS.scan(el));
-    list.scrollTop = list.scrollHeight;
+    settle();
     // 每則回答記住自己的卡片看到哪裡，重畫後接著看
-    list.querySelectorAll('.ai-msg.bot[data-i]').forEach(el => { const m = S.msgs[+el.dataset.i]; if (m) CARDS.mount(el, { states: m.cards ||= {}, refs: (m.refs || []).length, after: () => { if (el.isConnected && m === S.msgs[S.msgs.length - 1]) list.scrollTop = list.scrollHeight; } }); });
+    list.querySelectorAll('.ai-msg.bot[data-i]').forEach(el => { const m = S.msgs[+el.dataset.i]; if (m) CARDS.mount(el, { states: m.cards ||= {}, refs: (m.refs || []).length, after: () => { if (el.isConnected && m === S.msgs[S.msgs.length - 1]) settle(); } }); });
     sendBtn.disabled = S.busy;
     const q = S.q && Store.Q[S.q];
     ctxEl.hidden = !q;
@@ -442,19 +474,42 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
   }
   function build() {
     panel = U.h(`<div id="aiPanel" class="aip" hidden tabindex="-1">
-      <div class="aip-head"><span>💬 AI 助教</span><span class="grow"></span><button class="aip-btn" data-act="new" title="新對話">🗑</button><button class="aip-btn" data-act="close" title="關閉（Esc）">✕</button></div>
+      <div class="aip-head"><span>💬 AI 助教${typeof FRESH !== 'undefined' && FRESH.cur ? ` <small class="dim aip-ver">v${FRESH.cur}</small>` : ''}</span><span class="grow"></span><button class="aip-btn" data-act="new" title="新對話">🗑</button><button class="aip-btn" data-act="close" title="關閉（Esc）">✕</button></div>
       <div class="aip-st small-t"></div>
       <div class="aip-list"></div>
       <div class="aip-ctx small-t" hidden></div>
       <div class="aip-page small-t" hidden></div>
       <form class="ai-table-form" hidden><label>要比較的東西</label><div class="ai-table-items"><input class="px-in" placeholder="項目 1" required><input class="px-in" placeholder="項目 2" required></div><button type="button" class="px-btn small" data-act="table-add">＋ 新增項目</button><label>比較哪些面向（可留空，讓 AI 決定）<input class="px-in" name="aspects"></label><button class="px-btn small gold" type="submit">做表格 ▶</button></form>
       <form class="ai-flow-form" hidden><label>要畫什麼的途徑／流程<input class="px-in" name="topic" placeholder="例如：瞳孔光反射" required></label><label>起點（可留空）<input class="px-in" name="start"></label><label>終點（可留空）<input class="px-in" name="end"></label><button class="px-btn small gold" type="submit">畫流程圖 ▶</button></form>
-      <div class="aip-in"><textarea rows="2" placeholder="輸入問題（Enter 送出，Shift+Enter 換行）"></textarea><button class="px-btn small" data-act="table">📊 比較表</button><button class="px-btn small" data-act="flow">➜ 流程圖</button><button class="px-btn gold" data-act="send">送出</button></div>
+      <form class="ai-card-form ai-steps-form" hidden><label>想一步一步看什麼<input class="px-in" name="topic" placeholder="例如：瞳孔光反射、−10 D 換隱形眼鏡" required></label><button class="px-btn small gold" type="submit">做步驟卡 ▶</button></form>
+      <form class="ai-card-form ai-diagram-form" hidden><label>要哪一種圖<select class="px-in" name="kind"></select></label><div class="ai-diagram-fields"></div><p class="dim small-t">空白的欄位會用預設值，畫好後還可以自己拉。</p><button class="px-btn small gold" type="submit">畫互動圖 ▶</button></form>
+      <div class="aip-in"><textarea rows="2" placeholder="輸入問題（Enter 送出，Shift+Enter 換行）"></textarea><button class="px-btn gold" data-act="send">送出</button><div class="aip-tools"><button class="px-btn small" data-act="table">📊 比較表</button><button class="px-btn small" data-act="flow">➜ 流程圖</button><button class="px-btn small" data-act="steps">👣 步驟卡</button><button class="px-btn small" data-act="diagram">🔭 互動圖</button></div></div>
     </div>`);
     document.body.appendChild(panel);
     list = U.$('.aip-list', panel); inp = U.$('textarea', panel); sendBtn = U.$('[data-act="send"]', panel); stEl = U.$('.aip-st', panel); ctxEl = U.$('.aip-ctx', panel); pageEl = U.$('.aip-page', panel);
     const tableForm = U.$('.ai-table-form', panel), tableItems = U.$('.ai-table-items', panel);
-    const flowForm = U.$('.ai-flow-form', panel);
+    const flowForm = U.$('.ai-flow-form', panel), stepsForm = U.$('.ai-steps-form', panel), diagramForm = U.$('.ai-diagram-form', panel), forms = [tableForm, flowForm, stepsForm, diagramForm];
+    // 四個小表單一次只開一個；回傳現在是不是打開的
+    const openForm = f => { const show = f.hidden; forms.forEach(x => { x.hidden = x !== f || !show; }); return show; };
+    let draft = '';   // 表單從輸入框帶入的字，送出後清掉輸入框
+    const usedDraft = () => { if (draft && inp.value.trim() === draft) inp.value = ''; draft = ''; };
+    stepsForm.onsubmit = e => { e.preventDefault(); if (S.busy) return; const topic = stepsForm.elements.topic.value.trim(); if (!topic) return; stepsForm.hidden = true; usedDraft(); stepsForm.reset(); send(`請一步一步說明：${topic}`, { steps: true, topic }); };
+    // 物體一律填「透鏡前方幾公分」的正數，不用自己想正負號
+    const KINDS = {
+      ThinLensDiagram: { name: '薄透鏡成像', fields: [['power', '透鏡屈光力（D，凹透鏡填負的）', '5'], ['objectDistance', '物體在透鏡前方幾公分', '30']], say: v => ['薄透鏡', v.power && `${v.power} D`, v.objectDistance && (/^-/.test(v.objectDistance) ? `虛物在透鏡後方 ${v.objectDistance.slice(1)} 公分` : `物體在透鏡前方 ${v.objectDistance} 公分`)] },
+      VertexDistanceDiagram: { name: '眼鏡換隱形眼鏡', fields: [['spectaclePower', '眼鏡度數（D，近視填負的）', '-10'], ['vertexDistance', '頂點距離（mm）', '12']], say: v => ['眼鏡換隱形眼鏡', v.spectaclePower && `${/^[+-]/.test(v.spectaclePower) ? '' : '+'}${v.spectaclePower} D`, v.vertexDistance && `頂點距離 ${v.vertexDistance} mm`] },
+      RefractionDiagram: { name: '光線折射與全反射', fields: [['n1', '光從哪裡來：折射率', '1.33'], ['n2', '進到哪裡：折射率', '1'], ['incidenceAngle', '入射角（度，從法線量）', '30']], say: v => ['光線折射', v.n1 && `n1 = ${v.n1}`, v.n2 && `n2 = ${v.n2}`, v.incidenceAngle && `入射角 ${v.incidenceAngle} 度`] },
+    };
+    const kindSel = diagramForm.elements.kind, fieldsEl = U.$('.ai-diagram-fields', panel);
+    kindSel.innerHTML = Object.entries(KINDS).map(([k, x]) => `<option value="${k}">${x.name}</option>`).join('');
+    const drawFields = (values = {}) => { fieldsEl.innerHTML = KINDS[kindSel.value].fields.map(([k, label, eg]) => `<label>${label}<input class="px-in" name="${k}" autocomplete="off" placeholder="預設 ${eg}" value="${values[k] ?? ''}"></label>`).join(''); };
+    kindSel.onchange = () => drawFields(); drawFields();
+    diagramForm.onsubmit = e => {
+      e.preventDefault(); if (S.busy) return;
+      const kind = KINDS[kindSel.value], v = {};
+      for (const [k, label] of kind.fields) { const el = diagramForm.elements[k], x = CARDASK.norm(el.value).trim().replace(/\s*(?:D|cm|mm|公分|度|°)$/i, ''); if (x && !/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(x)) { U.toast(`「${label}」請填數字`); el.focus(); return; } v[k] = x; }
+      diagramForm.hidden = true; usedDraft(); send(`給我互動圖：${kind.say(v).filter(Boolean).join('，')}`, { diagram: true }); drawFields();
+    };
     flowForm.onsubmit = e => { e.preventDefault(); if (S.busy) return; const topic = flowForm.elements.topic.value.trim(); if (!topic) return; const start = flowForm.elements.start.value.trim(), end = flowForm.elements.end.value.trim(); flowForm.hidden = true; send(`請畫出${topic}的途徑／流程${start ? `，起點：${start}` : ''}${end ? `，終點：${end}` : ''}`, { flow: true }); };
     tableForm.onsubmit = e => { e.preventDefault(); if (S.busy) return; const items = [...tableItems.querySelectorAll('input')].map(x => x.value.trim()).filter(Boolean); if (items.length < 2) { U.toast('請輸入至少兩個比較項目'); return; } const aspects = tableForm.elements.aspects.value.trim(); tableForm.hidden = true; send(`請用表格比較：${items.join('、')}${aspects ? `（面向：${aspects}）` : ''}`, { table: true }); };
     panel.addEventListener('click', e => {
@@ -464,8 +519,14 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
       if (a.dataset.ai === 'login') return CLOUD.open();
       switch (a.dataset.act) {
         case 'send': return go();
-        case 'flow': flowForm.hidden = !flowForm.hidden; if (!flowForm.hidden) { tableForm.hidden = true; flowForm.elements.topic.focus(); } return;
-        case 'table': tableForm.hidden = !tableForm.hidden; if (!tableForm.hidden) { flowForm.hidden = true; tableItems.querySelector('input').focus(); } return;
+        case 'flow': if (openForm(flowForm)) flowForm.elements.topic.focus(); return;
+        case 'table': if (openForm(tableForm)) tableItems.querySelector('input').focus(); return;
+        case 'steps': if (openForm(stepsForm)) { draft = inp.value.trim(); if (draft) stepsForm.elements.topic.value = draft; stepsForm.elements.topic.focus(); } return;
+        case 'diagram': if (openForm(diagramForm)) {
+          draft = inp.value.trim(); const r = draft && CARDASK.read(draft, { explicit: true });
+          if (r) { kindSel.value = r.component; const v = { ...r.values }; if ('objectDistance' in v) v.objectDistance = -v.objectDistance; drawFields(v); } else draft = '';
+          kindSel.focus();
+        } return;
         case 'table-add': { const n = tableItems.children.length; if (n >= 6) return; const input = document.createElement('input'); input.className = 'px-in'; input.placeholder = `項目 ${n + 1}`; tableItems.appendChild(input); if (n + 1 === 6) a.disabled = true; input.focus(); return; }
         case 'page': return askPage();
         case 'quick': return send(a.dataset.q);
@@ -514,6 +575,7 @@ root 只能是下面其中一種；兩種都要時，root 用 {"id":"root","comp
     panel.hidden = !show;
     const b = document.getElementById('aiMini'); if (b) b.classList.toggle('on', show);
     if (show && S.owner !== CLOUD.email) { S.owner = CLOUD.email; S.msgs = []; }   // 換了帳號就清掉上一個人的對話
+    if (show && typeof FRESH !== 'undefined') FRESH.check();
     if (show) { refreshStatus(); draw(); if (!matchMedia('(pointer:coarse)').matches) inp.focus(); }
   }
   /* 從題目詳解開啟：附上這題，並預填一個常見問法 */
